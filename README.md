@@ -11,6 +11,7 @@ A sandbox for testing Claude Code skills and building UI/UX projects with them.
 | `Design2/` | React Native / Expo and Apple-style UI | `animate-expo`, `apple-design` |
 | `Anthropic-Design/` | Anthropic's official frontend design skill | `frontend-design` |
 | `Impeccable_Design/` | Impeccable design toolkit (24 commands, slop detector) | `impeccable` |
+| `traveling-app/` | **Active project:** travel-planning app, Figma → frontend | `figma-designer` + `CLAUDE.md` routing |
 | `.mcp.json` | UI Skills registry MCP (`list_skills`, `get_skill`) | — |
 
 Skills inside a folder's own `.claude/skills/` load when Claude Code works in that folder.
