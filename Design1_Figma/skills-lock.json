@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "figma-designer": {
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "computedHash": "7dd0425720ec529650af8fc6840eb7c02ae1721dd895dcfbc68b4c741658f607",
+      "installMode": "copy",
+      "skillPath": "skills/figma-designer/SKILL.md",
+      "source": "elayadesign/ai-design-skills",
+      "sourceType": "github"
+    },
+    "figma-generate-design": {
+      "commit": "e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e",
+      "computedHash": "29cb6da82ac461925387059c4b1b8442dff4dee9e554821d9f549b4c7f085fe1",
+      "installMode": "copy",
+      "skillPath": "skills/figma-generate-design/SKILL.md",
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
