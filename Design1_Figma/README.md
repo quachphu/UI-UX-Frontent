@@ -2,6 +2,9 @@
 
 Workspace for designing in Figma through Claude Code and the Figma MCP.
 
+- **[GUIDE.md](GUIDE.md):** the full guide (how it works, which skill when, big-project playbook, improvement loop, prompts, troubleshooting)
+- **[PROJECT.md](PROJECT.md):** project log to fill in (brief, file links, screen and component inventory, decisions)
+
 ## Skills available here
 
 **Installed in this folder** (`.claude/skills/`)
