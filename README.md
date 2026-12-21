@@ -11,8 +11,10 @@ A sandbox for testing Claude Code skills and building UI/UX projects with them.
 | `Design2/` | React Native / Expo and Apple-style UI | `animate-expo`, `apple-design` |
 | `Anthropic-Design/` | Anthropic's official frontend design skill | `frontend-design` |
 | `Impeccable_Design/` | Impeccable design toolkit (24 commands, slop detector) | `impeccable` |
-| `traveling-app/` | **Active project:** travel-planning app, Figma → frontend | `figma-designer` + `CLAUDE.md` routing |
-| `.mcp.json` | UI Skills registry MCP (`list_skills`, `get_skill`) | — |
+| `Design1_Figma/project/traveling-app/` | **Active project:** travel-planning app, Figma → frontend | inherits `Design1_Figma` skills + its own `CLAUDE.md` routing |
+| `Taste_Design/` | Taste Skill 2.6 (compact build): distinctive pages + copywriting | `design-taste-frontend`, `taste-copywriting` |
+| `Browser_Testing/` | Chrome DevTools MCP + Playwright MCP for testing the frontend | 8 Chrome DevTools skills |
+| `.mcp.json` | MCP servers: UI Skills registry, `chrome-devtools`, `playwright` | — |
 
 Skills inside a folder's own `.claude/skills/` load when Claude Code works in that folder.
 For the cleanest test, start Claude Code from the folder itself (for example `cd Design2 && claude`).
