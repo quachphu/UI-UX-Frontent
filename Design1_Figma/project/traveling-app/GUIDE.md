@@ -82,7 +82,7 @@ Things that help Claude most:
 **Tomotabi's own terms**
 - **Station sign:** the day header, styled like a platform name sign with the previous and next day.
 - **Station marker:** the small numbered badge for a stop (`D2 03` = day 2, stop 3).
-- **Day line:** the colour that belongs to one day.
+- **Day line:** the color that belongs to one day.
 - **Stamp:** the round ink mark for a visited place or a paid ticket.
 
 **Prototype**
@@ -100,7 +100,7 @@ Things that help Claude most:
 
 ## 4. Step-by-step setup
 
-Steps 1 to 4 are done, and steps 5 and 6 have a first version. `PROJECT.md` has the current status and links.
+Steps 1 to 6 are done. The next one is step 7, the code. `PROJECT.md` has the current status and links.
 
 ### Step 1: Brief (done)
 See `PROJECT.md` → *Brief* and *Direction*.
@@ -110,11 +110,11 @@ Pages in Travel-Planning-App:
 
 | Page | Holds |
 |---|---|
-| `📄 Cover` | File title, status, version |
+| `📄 Cover` | File title, version, and the route map: every user route drawn as a train line |
 | `🎨 Foundations` | Color, type, spacing, radius, elevation specimens |
 | `🧩 Components` | All components with their variants |
-| `📱 Mobile` | App screens, dark examples in the second row |
-| `🖥 Website` | Website pages at 1440 wide |
+| `📱 Mobile` | 159 app screens in numbered rows, dark examples in the last row |
+| `🖥 Website` | Website pages at 1440, 834 and 390 wide |
 | `🧪 Playground` | Experiments; anything can be deleted here |
 
 ### Step 3: Foundations
@@ -124,13 +124,14 @@ Color (primitives + semantic, Light/Dark), type scale, spacing (4-point scale), 
 Station sign, Route/Stop, Ticket and Stamp carry the Japanese railway look. The full list is in `PROJECT.md` → *Components*.
 
 ### Step 5: Screens
-13 app screens and 4 website pages have a first pass. `PROJECT.md` → *Status* lists what is missing.
+Done: 159 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
 
 ### Step 6: Prototype
-First version done. Main flow: Home → Day 4 plan → Place details → Get tickets → Ticket paid. The link is in `PROJECT.md` → *Prototype*.
+Done. Every button leads somewhere. The links are in `PROJECT.md` → *Prototype*.
 
 ### Step 7: Frontend
-Scaffold the app (stack in `PROJECT.md`), export tokens into code, build components,
+Read `SPEC.md` first. It has the routes, data, rules, states and build order.
+Scaffold the app (stack in `PROJECT.md`), load `tokens.json`, build components,
 then screens with `figma-design-to-code`. Link components with Code Connect.
 
 ### Step 8: Review and iterate

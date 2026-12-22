@@ -40,10 +40,14 @@ The user describes ideas in plain language. Claude's job is to:
 - Build order: **foundations → components → screens → prototype → code**. Don't skip ahead.
 - Designs bind to semantic tokens only (`Surface/Primary`), never raw hex. Tokens are in the `Color System`, `spacing` and `radius` collections.
 - Auto layout on every container; no absolutely positioned children unless intentional (map pins, overlays).
-- App frames are 390 wide; website frames are 1440 wide.
+- App frames are 390 wide. Website frames are 1440, 834 and 390 wide, so change all three.
+- App screens are named `8.2 Get tickets` (part, then number). Sheets are separate frames opened as overlays.
+- Cloning a frame that is a prototype starting point adds a second starting point. Save `flowStartingPoints` first and restore it after.
 - Keep the railway idea consistent: day = line, place = numbered station, paid or visited = stamp. Reuse the existing components first.
 - Never present sample prices, hours, news or company facts as real.
 - A `use_figma` script that throws changes nothing, so rerun the whole script after fixing it.
 - Name layers and components in `Category/Name` form (`Card/Destination`, `Route/Stop`).
 - Every screen needs its states: default, empty, loading, error.
+- Before writing code, read `SPEC.md` (behavior, data, money rules) and `SCREENS.md` (all frames). Use `tokens.json`, and export it again if variables change in Figma.
+- Rules marked *(proposed)* in `SPEC.md` need the user's yes before they are built.
 - Record each decision and each new frame link in `PROJECT.md`.
