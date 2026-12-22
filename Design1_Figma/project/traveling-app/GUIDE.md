@@ -16,7 +16,7 @@ This file explains that process. `PROJECT.md` tracks the plan and progress.
  ② Components    Button, Input, Card/Trip, Chip, Nav bar, Sheet …              figma-generate-library
  ③ Screens       Home, Search, Trip detail, Itinerary, Map, Profile …          figma-generate-design
  ④ Prototype     clickable flows between screens                               figma-add-prototyping
- ⑤ Frontend      React app that reuses the same tokens and components          figma-design-to-code
+ ⑤ Frontend      Expo app + website that reuse the same tokens                  figma-design-to-code
  ⑥ Link          Code Connect: Figma component ↔ code component                figma-code-connect
    │
    └──► Review → fix → save version → next feature
@@ -38,7 +38,7 @@ Plain language is fine. Claude will translate. Examples:
 | "Make the home page" | Compose the Home screen from existing components, section by section | `figma-generate-design` |
 | "When I tap a trip it should open the details" | Add a prototype interaction: On tap → Navigate to Trip detail, Smart animate | `figma-add-prototyping` |
 | "It looks too crowded" | Increase spacing tokens or padding, reduce visual density, fix hierarchy | `figma-generate-design` |
-| "Make it real / build the app" | Implement frames as React components with the same tokens | `figma-design-to-code` |
+| "Make it real / build the app" | Implement frames as React Native (app) or React (website) components with the same tokens | `figma-design-to-code` |
 
 Things that help Claude most:
 - **A frame link** (right-click a frame → *Copy link to selection*) when you're talking about something specific.
@@ -58,10 +58,10 @@ Things that help Claude most:
 - **Safe area:** the space not covered by the notch, status bar and home indicator.
 
 **Design system**
-- **Token / variable:** a named value (`color/surface/primary`, `spacing/16`) used instead of raw numbers.
-- **Primitive vs semantic token:** primitives are raw values (`blue/500`); semantic tokens describe a role (`color/action/primary`) and point to a primitive.
+- **Token / variable:** a named value (`Surface/Primary`, `spacing/200`) used instead of raw numbers.
+- **Primitive vs semantic token:** primitives are raw values (`Primary/500`); semantic tokens describe a role (`Action/Primary`) and point to a primitive.
 - **Mode:** a set of values for a token collection, such as **Light** and **Dark**.
-- **Text style:** a saved font, size, weight and line height (`Heading/2`, `Body/1`).
+- **Text style:** a saved font, size, weight and line height (`Heading/Heading 2`, `Body/Body 1`).
 - **Elevation:** shadow depth that shows what's on top (cards, sheets, modals).
 - **Component:** a reusable master element. Its copies are **instances**.
 - **Variant:** a version of a component (`Button`: primary/secondary × sm/md/lg × default/pressed/disabled).
@@ -72,12 +72,18 @@ Things that help Claude most:
 - **Hero:** the large first section of a screen (destination photo with a title).
 - **Search bar / filters / chips:** chips are small pill buttons for filters ("Beach", "Under $500").
 - **Bottom sheet:** a panel that slides up from the bottom (filters, booking summary).
-- **Tab bar:** the bottom navigation (Home, Trips, Map, Profile).
+- **Tab bar:** the bottom navigation (Home, Explore, Plan, Chat, Profile).
 - **Carousel:** a horizontally scrolling row of cards.
 - **Empty state:** what a screen shows when there's no data yet ("No trips planned").
 - **Skeleton:** gray placeholder shapes while content loads.
 - **Itinerary / timeline:** day-by-day list of activities.
 - **CTA (call to action):** the main button on a screen ("Book trip").
+
+**Tomotabi's own terms**
+- **Station sign:** the day header, styled like a platform name sign with the previous and next day.
+- **Station marker:** the small numbered badge for a stop (`D2 03` = day 2, stop 3).
+- **Day line:** the color that belongs to one day.
+- **Stamp:** the round ink mark for a visited place or a paid ticket.
 
 **Prototype**
 - **Interaction:** trigger (on tap, on drag, after delay) + action (navigate, open overlay, scroll to).
@@ -94,37 +100,38 @@ Things that help Claude most:
 
 ## 4. Step-by-step setup
 
-### Step 1: Brief (done in `PROJECT.md`)
-Answer the open questions in `PROJECT.md` → *Brief*: audience, main features, mood, platform.
+Steps 1 to 6 are done. The next one is step 7, the code. `PROJECT.md` has the current status and links.
+
+### Step 1: Brief (done)
+See `PROJECT.md` → *Brief* and *Direction*.
 
 ### Step 2: File structure in Figma
-Pages to create in Travel-Planning-App:
+Pages in Travel-Planning-App:
 
 | Page | Holds |
 |---|---|
-| `📄 Cover` | File title, status, version |
+| `📄 Cover` | File title, version, and the route map: every user route drawn as a train line |
 | `🎨 Foundations` | Color, type, spacing, radius, elevation specimens |
 | `🧩 Components` | All components with their variants |
-| `📱 Screens` | Final screens, grouped by feature in Sections |
-| `🔀 Flows` | User flow diagrams and the prototype starting points |
+| `📱 Mobile` | 159 app screens in numbered rows, dark examples in the last row |
+| `🖥 Website` | Website pages at 1440, 834 and 390 wide |
 | `🧪 Playground` | Experiments; anything can be deleted here |
 
 ### Step 3: Foundations
 Color (primitives + semantic, Light/Dark), type scale, spacing (4-point scale), radius, elevation, icon size.
 
-### Step 4: Components (in this order)
-Icon → Button → Input/Search bar → Chip → Avatar → Badge → Card/Destination → Card/Trip →
-List item → Tab bar → Top bar → Bottom sheet → Date picker → Map pin.
+### Step 4: Components
+Station sign, Route/Stop, Ticket and Stamp carry the Japanese railway look. The full list is in `PROJECT.md` → *Components*.
 
-### Step 5: Screens (MVP)
-Onboarding → Home/Explore → Search & results → Destination detail → Trip planner (itinerary)
-→ Map → Saved/My trips → Profile. Each with empty, loading and error states.
+### Step 5: Screens
+Done: 159 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
 
 ### Step 6: Prototype
-Main flow: Home → Search → Destination → Add to trip → Itinerary.
+Done. Every button leads somewhere. The links are in `PROJECT.md` → *Prototype*.
 
 ### Step 7: Frontend
-Scaffold the app (stack in `PROJECT.md`), export tokens into code, build components,
+Read `SPEC.md` first. It has the routes, data, rules, states and build order.
+Scaffold the app (stack in `PROJECT.md`), load `tokens.json`, build components,
 then screens with `figma-design-to-code`. Link components with Code Connect.
 
 ### Step 8: Review and iterate
