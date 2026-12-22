@@ -1,6 +1,6 @@
 # Design1_Figma
 
-Workspace for designing in Figma through Claude Code and the Figma MCP.
+Workspace for designing in Figma through Claude Code and the Figma MCP. Real projects live in [`project/`](project/), and they inherit this folder's skills.
 
 - **[GUIDE.md](GUIDE.md):** the full guide (how it works, which skill when, big-project playbook, improvement loop, prompts, troubleshooting)
 - **[PROJECT.md](PROJECT.md):** project log to fill in (brief, file links, screen and component inventory, decisions)
