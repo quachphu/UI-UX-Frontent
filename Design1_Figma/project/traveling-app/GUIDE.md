@@ -100,7 +100,7 @@ Things that help Claude most:
 
 ## 4. Step-by-step setup
 
-Steps 1 to 4 and the first pass of step 5 are done. `PROJECT.md` has the current status and links.
+Steps 1 to 4 are done, and steps 5 and 6 have a first version. `PROJECT.md` has the current status and links.
 
 ### Step 1: Brief (done)
 See `PROJECT.md` → *Brief* and *Direction*.
@@ -124,10 +124,10 @@ Color (primitives + semantic, Light/Dark), type scale, spacing (4-point scale), 
 Station sign, Route/Stop, Ticket and Stamp carry the Japanese railway look. The full list is in `PROJECT.md` → *Components*.
 
 ### Step 5: Screens
-11 app screens and 4 website pages have a first pass. `PROJECT.md` → *Status* lists what is missing.
+13 app screens and 4 website pages have a first pass. `PROJECT.md` → *Status* lists what is missing.
 
 ### Step 6: Prototype
-Main flow: Home → Day plan → Place details → Get tickets → Ticket paid → Budget.
+First version done. Main flow: Home → Day 4 plan → Place details → Get tickets → Ticket paid. The link is in `PROJECT.md` → *Prototype*.
 
 ### Step 7: Frontend
 Scaffold the app (stack in `PROJECT.md`), export tokens into code, build components,

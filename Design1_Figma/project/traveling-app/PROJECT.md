@@ -4,10 +4,10 @@ Claude reads this at the start of each session. Keep it current.
 
 ## Status
 
-**Phase:** 3, first full design pass done (2026-12-22), waiting for feedback
-**Next step:** the user reviews the screens. Then fix what they flag, make the main flow clickable, and start the code.
+**Phase:** 4, first design pass done and the app is clickable (2026-12-22), waiting for feedback
+**Next step:** the user reviews the screens. Then fix what they flag, design the missing screens, and start the code.
 
-**Not designed yet:** sign up and onboarding, starting a new trip, Explore and search, the trips list, adding or editing a stop, the add expense form, loading / empty / error states, dark versions of 7 screens, tablet and phone layouts of the website.
+**Not designed yet:** sign up and onboarding, starting a new trip, Explore and search, the trips list, adding or editing a stop, the add expense form, loading / empty / error states, plans and maps for days other than 2 and 4, dark versions of the other screens, tablet and phone layouts of the website.
 
 ## Figma
 
@@ -17,6 +17,16 @@ Claude reads this at the start of each session. Keep it current.
 | File key | `2GXPRMNjRs6gipi75OTIpS` |
 | Account | Student (education) Figma account (the personal account can't open this file) |
 | Pages | Cover, [Foundations](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=25-2), Components, Mobile, Website, Playground |
+
+## Prototype
+
+[Open the clickable app](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=18-357&starting-point-node-id=18-357&page-id=11-4&scaling=scale-down). It starts at Home.
+
+- **Main flow:** Home → Day 4 plan → Place details → Get tickets → Ticket paid → Day 4 plan (paid).
+- The bottom tabs work on every screen that shows them. Explore opens the group vote and Plan opens day 2.
+- Only the light screens are linked. 67 links were read back by script and all lead to a real screen; nobody has clicked through it yet.
+- Not linked: voting, reminders, sending a message, choosing a payment method, adding a stop or expense, sharing, profile rows, and the Day 4 map.
+- The bottom tabs scroll with the page instead of staying fixed.
 
 ## Brief
 
@@ -56,6 +66,7 @@ The idea comes from Japanese railways. A day is a train line, a place is a numbe
 | [Home](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=18-357) | Next trip as a station sign, days as stops, things that need you | light, [dark](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=20-1019) |
 | [Choose a destination](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=17-153) | Group vote with cost per person | light |
 | [Day plan](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=17-309) | One day as a numbered train line | light, [dark](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=20-1062) |
+| [Day 4 plan](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=31-146) | Day with the museum, [after paying](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=31-442) | light |
 | [Route map](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=19-347) | Best route and best food on the way | light |
 | [Place details](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=19-450) | Hours, why it fits, ticket, official link, food nearby | light |
 | [Get tickets](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=19-553) | Pay own share, pay for everyone, or decide later | light, [dark](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=20-1085) |
@@ -105,6 +116,7 @@ The idea comes from Japanese railways. A day is a train line, a place is a numbe
 ## Placeholder content to replace
 
 - Prices, opening hours, distances and travel times are sample data and were not checked. The restaurants and cafes are invented.
+- Exception: the Kyoto Railway Museum's hours, Wednesday closing and ¥1,500 adult price matched its [official site](https://kyotorailwaymuseum.jp/en/guide) on 2026-12-22. The distances on that screen were not checked.
 - On the website, the news items, open roles, hiring steps, press email, press reply time, Kyoto office and the group limit of ten people are all drafts.
 - The store buttons are placeholders. Use the official Apple and Google badges before launch.
 - The entry codes are icons and can't be scanned.
@@ -125,8 +137,8 @@ The idea comes from Japanese railways. A day is a train line, a place is a numbe
 | 0 | Setup | Brief, Figma pages | done |
 | 1 | Foundations | Variables, text styles, Light/Dark | done |
 | 2 | Components | Component library page | done for the first pass |
-| 3 | Screens | 11 app screens, 4 web pages | first pass done, in review |
-| 4 | Prototype | Main flow clickable | todo |
+| 3 | Screens | 13 app screens, 4 web pages | first pass done, in review |
+| 4 | Prototype | App clickable from Home | first version done, in review |
 | 5 | Frontend | Running app and website | todo |
 | 6 | Review | Critique and accessibility fixes | todo |
 
@@ -137,7 +149,7 @@ The idea comes from Japanese railways. A day is a train line, a place is a numbe
 | 2026-12-20 | Use the student Figma account | The file lives there |
 | 2026-12-20 | Mobile frames 390 wide | Planning happens mostly on phones |
 | 2026-12-22 | Railway concept, working name Tomotabi | Days, stops, routes, tickets and stamps all map to real features |
-| 2026-12-22 | Own status bar and home indicator | Components from the iOS 27 kit could not be imported ("Not permitted to upsert from library") |
+| 2026-12-22 | Own status bar and home indicator | Figma refused imports from the Community version of the iOS 27 kit. The user's own copy opens but is not published as a library. The user chose to keep our version |
 | 2026-12-22 | Headings are Bold, semibold maps to Bold | Differs from the `figma-designer` rule; the font has no semibold |
 | 2026-12-22 | Main buttons use 12/24 padding, 48 high | Differs from the `figma-designer` rule (8/12); easier to tap |
 | 2026-12-22 | Extra tokens: `Line/*`, `Member/*`, `Surface/Canvas`, `Text/On-*`, `Icon/On-*`, `Border/Focus` | Needed for day lines, people and text on colour |
@@ -158,3 +170,4 @@ Run 2026-12-22 by script on every page:
 |---|---|---|
 | 2026-12-22 | v0.1 Foundations, components, 11 mobile screens | First app pass |
 | 2026-12-22 | v0.2 First full design pass, app and website | Website, Foundations sheet, cover, image library |
+| 2026-12-22 | v0.3 Clickable app prototype | Tap links, Day 4 plan before and after paying |
