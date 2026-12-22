@@ -1,6 +1,7 @@
 # traveling-app
 
-A travel-planning app designed in Figma and built as a frontend with Claude Code.
+A group travel app (React Native) and its information website, designed in Figma and built with Claude Code.
+Working name: Tomotabi. Status: first design pass done, no code yet.
 
 | File | What it's for |
 |---|---|

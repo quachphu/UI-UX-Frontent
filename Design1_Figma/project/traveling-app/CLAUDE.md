@@ -1,6 +1,7 @@
 # traveling-app: instructions for Claude
 
-This folder is a travel-planning app built design-first in Figma, then implemented as a frontend.
+This folder is a group travel product built design-first in Figma, then implemented in code:
+a React Native mobile app (all functions) and an information-only website. Read `PROJECT.md` → *Direction* before designing.
 The user describes ideas in plain language. Claude's job is to:
 1. Translate the idea into correct design terms (see `GUIDE.md` → Glossary) and say back what will be built.
 2. Pick the right skill(s) and name them in one line before starting.
@@ -37,9 +38,12 @@ The user describes ideas in plain language. Claude's job is to:
 ## Conventions
 
 - Build order: **foundations → components → screens → prototype → code**. Don't skip ahead.
-- Designs bind to semantic tokens only (`color/surface/primary`), never raw hex.
+- Designs bind to semantic tokens only (`Surface/Primary`), never raw hex. Tokens are in the `Color System`, `spacing` and `radius` collections.
 - Auto layout on every container; no absolutely positioned children unless intentional (map pins, overlays).
-- Mobile-first frames at 390 × 844 (iPhone 14/15). Add 1440 desktop frames only when asked.
-- Name layers and components in `Category/Name` form (`Card/Trip`, `Button/Primary`).
+- App frames are 390 wide; website frames are 1440 wide.
+- Keep the railway idea consistent: day = line, place = numbered station, paid or visited = stamp. Reuse the existing components first.
+- Never present sample prices, hours, news or company facts as real.
+- A `use_figma` script that throws changes nothing, so rerun the whole script after fixing it.
+- Name layers and components in `Category/Name` form (`Card/Destination`, `Route/Stop`).
 - Every screen needs its states: default, empty, loading, error.
 - Record each decision and each new frame link in `PROJECT.md`.
