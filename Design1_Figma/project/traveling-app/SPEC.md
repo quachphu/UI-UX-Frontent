@@ -10,11 +10,11 @@ Screen numbers such as `8.2` match the frame names on the Mobile page in Figma.
 
 | Part | Size | Stack |
 |---|---|---|
-| Mobile app | 159 screens and sheets, light and dark | React Native, Expo and TypeScript *(Expo is proposed)* |
+| Mobile app | 169 screens and sheets, light and dark | React Native, Expo and TypeScript *(Expo is proposed)* |
 | Website | 21 pages plus a phone menu, in 3 widths | React, Vite and TypeScript *(proposed)* |
 | Shared | `tokens.json` | One file, read by both |
 
-Many of the 159 screens are the same screen with other data. For example, 18 place details screens are one `PlaceDetails` route.
+Many of the 169 screens are the same screen with other data. For example, 21 place details screens are one `PlaceDetails` route.
 
 ## 2. App routes
 
@@ -24,16 +24,22 @@ Five tabs stay mounted: **Home, Explore, Plan, Chat, Profile**. Each tab keeps i
 |---|---|
 | `/welcome`, `/sign-up/email`, `/sign-up/code`, `/sign-up/name`, `/sign-up/food`, `/sign-up/notifications` | 1.1 to 1.7 |
 | `/join/:inviteToken`, `/join/code`, `/join/scan` | 2.1 to 2.5 |
-| `/trips/new/where`, `/dates`, `/budget`, `/review`, `/done` | 3.1 to 3.6 |
-| `/` (Home tab), `/today`, `/notifications` | 1.8, 4.1 to 4.9 |
+| `/trips/new/where`, `/dates`, `/budget`, `/review`, `/done` | 3.1 to 3.5 |
+| `/` (Home tab), `/today`, `/notifications` | 1.8, 4.1 to 4.13 |
 | `/explore`, `/explore/search`, `/explore/saved`, `/destinations/:id` | 5.1 to 5.10 |
 | `/trips/:id/vote` | 6.1 to 6.4 |
-| `/trips`, `/trips/:id`, `/trips/:id/days/:n`, `/trips/:id/days/:n/map`, `/trips/:id/days/:n/edit`, `/trips/:id/add-stop`, `/stops/:id`, `/stops/:id/directions` | 7.1 to 7.39, 8.1 |
+| `/trips`, `/trips/:id`, `/trips/:id/days/:n`, `/trips/:id/days/:n/map`, `/trips/:id/days/:n/edit`, `/trips/:id/add-stop`, `/stops/:id`, `/stops/:id/directions` | 7.1 to 7.45, 8.1 |
 | `/stops/:id/tickets`, `/tickets`, `/tickets/:id`, `/cards/new` | 8.2 to 8.15 |
-| `/trips/:id/budget`, `/budget/edit`, `/expenses/new`, `/expenses/:id`, `/settle/:personId` | 9.1 to 9.13 |
+| `/trips/:id/budget`, `/budget/edit`, `/expenses/new`, `/expenses/:id`, `/settle/:personId` | 9.1 to 9.16 |
 | `/chats`, `/chats/new`, `/chats/:id`, `/chats/:id/vote/new` | 10.1 to 10.12 |
 | `/trips/:id/people`, `/people/add`, `/people/:id`, `/trips/:id/settings` | 11.1 to 11.11 |
-| `/profile` and one route for each of its rows | 12.1 to 12.27 |
+| `/profile` and one route for each of its rows | 12.1 to 12.25 |
+
+**Which home to show.** The Home tab is one route with four faces: 1.8 with no trip, 4.2 on a travel day, and 4.1 or 4.10 for a trip that is coming. With several trips, show the one that starts first, with a link to the next one.
+
+**Movement.** Forward slides in from the right. Back slides out to the right. Tabs fade. A new task, such as starting a trip, rises from the bottom. Sheets open over the screen.
+
+**Do not build** the "Jump to Sunday, April 4" button on 4.11. It only moves time in the prototype.
 
 **Links from outside.** An invite link opens `/join/:inviteToken`. With no app installed it opens the website page Join a trip, and the link must still work after install. A message link opens the related screen.
 
@@ -134,6 +140,24 @@ Result: Elise pays Kenji 54,000. Tomás pays Kenji 47,850. Priya pays Kenji 12,1
 - Leaving shows open money first and does not block. The ticket is refunded if it can be.
 - Deleting an account needs the typed word DELETE. The name becomes "Former traveler" in old trips.
 
+### What must carry over
+
+One change shows everywhere at once. The prototype already works this way, so use it as the reference.
+
+| When this happens | These change |
+|---|---|
+| The budget is set or edited | Review, vote filter and prices over budget, Home, Budget, trip overview |
+| The vote closes | Plan, Home and Explore lead to the chosen place |
+| Something is shared or someone runs late | The right chat, the chat list, and the new time on Home |
+| Tickets are paid | Place, day, My tickets, Budget, Get ready, and the task leaves Home |
+| A card is saved | Every payment screen and the profile |
+| A stamp is collected | Stamp book, Home and the stop |
+| Everyone has paid | Budget and Home, and the trip can be finished |
+| Someone signs out | Nothing is lost. The same account finds its trips again |
+| A new account is made | Everything is empty |
+
+After the example in Money, paying ¥7,500 for all five museum tickets gives a second unit test: Elise pays Kenji 55,500. Tomás pays Kenji 49,350. Priya pays Kenji 7,650 and Mai 22,850.
+
 ## 5. States
 
 | State | What to show | Example |
@@ -143,7 +167,7 @@ Result: Elise pays Kenji 54,000. Tomás pays Kenji 47,850. Priya pays Kenji 12,1
 | No internet | `Banner` with the time of the saved copy, and what still works | 4.6, 10.7 |
 | Our fault | `Empty state` with Try again and Get help | 4.7 |
 | Form error | Red border, text under the field, focus moves to it | 1.4, 2.3 |
-| Done | `Toast` for 4 seconds, or a full page for payments | 9.12, 8.8 |
+| Done | `Toast` for 3 seconds, or a full page for payments | 9.12, 8.8 |
 | Cannot be undone | A sheet that says what happens. The safe choice is the second button | 9.5, 11.4 |
 
 **Works without internet:** all days, addresses, tickets with codes, and saved maps. **Needs internet:** payments, search and live votes.

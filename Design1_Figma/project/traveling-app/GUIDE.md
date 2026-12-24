@@ -90,6 +90,7 @@ Things that help Claude most:
 - **Smart animate:** Figma animates matching layers between two screens.
 - **Overlay:** a frame shown on top of the current one (modal, sheet, menu).
 - **Flow:** a named starting point for a click-through prototype.
+- **Prototype variable (app memory):** a value Figma keeps while you click, such as the budget. It lets one screen know what happened on another.
 
 **Handoff and code**
 - **Dev Mode:** Figma's developer view, with measurements, tokens and code.
@@ -113,7 +114,7 @@ Pages in Travel-Planning-App:
 | `📄 Cover` | File title, version, and the route map: every user route drawn as a train line |
 | `🎨 Foundations` | Color, type, spacing, radius, elevation specimens |
 | `🧩 Components` | All components with their variants |
-| `📱 Mobile` | 159 app screens in numbered rows, dark examples in the last row |
+| `📱 Mobile` | 169 app screens in numbered rows, dark examples in the last row |
 | `🖥 Website` | Website pages at 1440, 834 and 390 wide |
 | `🧪 Playground` | Experiments; anything can be deleted here |
 
@@ -124,10 +125,15 @@ Color (primitives + semantic, Light/Dark), type scale, spacing (4-point scale), 
 Station sign, Route/Stop, Ticket and Stamp carry the Japanese railway look. The full list is in `PROJECT.md` → *Components*.
 
 ### Step 5: Screens
-Done: 159 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
+Done: 169 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
 
 ### Step 6: Prototype
-Done. Every button leads somewhere. The links are in `PROJECT.md` → *Prototype*.
+Done. The app runs from sign up to a finished trip as one app, and it remembers what you did.
+
+To test it, open the first link in `PROJECT.md` → *Prototype*. It starts at sign up. Then use it like a normal app:
+- Go anywhere with the five tabs at the bottom.
+- On *Get ready for Kyoto*, tap *Jump to Sunday, April 4* to move to the travel day.
+- Press `R` to start again with an empty app.
 
 ### Step 7: Frontend
 Read `SPEC.md` first. It has the routes, data, rules, states and build order.
