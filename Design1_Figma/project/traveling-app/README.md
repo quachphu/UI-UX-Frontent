@@ -1,7 +1,7 @@
 # traveling-app
 
 A group travel app (React Native) and its information website, designed in Figma and built with Claude Code.
-Working name: Tomotabi. Status: design complete (159 app screens, 64 website frames), no code yet.
+Working name: Tomotabi. Status: design complete (169 app screens, 64 website frames), no code yet.
 
 | File | What it's for |
 |---|---|

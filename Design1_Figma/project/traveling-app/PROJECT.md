@@ -4,12 +4,12 @@ Claude reads this at the start of each session. Keep it current.
 
 ## Status
 
-**Phase:** 4, the design is complete and ready to build (2026-12-22)
-**Next step:** the user looks at the design and decides the open points in [SPEC.md](SPEC.md#9-needs-a-decision-before-launch). Then the code starts, in the order given in SPEC.md, section 10.
+**Phase:** 4, the design is complete and the prototype runs as one connected app (2026-12-24)
+**Next step:** the user tests the prototype from sign up and decides the open points in [SPEC.md](SPEC.md#9-needs-a-decision-before-launch). Then the code starts, in the order given in SPEC.md, section 10.
 
 | Part | Amount |
 |---|---|
-| App | 159 screens and sheets, 16 dark examples |
+| App | 169 screens and sheets, 16 dark examples |
 | Website | 21 pages in 3 sizes and a phone menu, 64 frames |
 | Library | 39 components, 80 icons, light and dark tokens |
 
@@ -26,10 +26,20 @@ Claude reads this at the start of each session. Keep it current.
 
 ## Prototype
 
-- [Click-through page with a Play button](https://claude.ai/artifact/3aiGQsfvVxB2aErsyAwykN) (private to the user). It shows the real screens and plays 45 user routes.
-- [App in Figma](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=18-357&starting-point-node-id=18-357&page-id=11-4&scaling=scale-down). It starts at Home and has 14 starting points, such as sign up, an invite, no internet and over budget.
+- [App in Figma, from sign up](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=38-1565&starting-point-node-id=38-1565&page-id=11-4&scaling=scale-down). This is the one to test. It runs from sign up to a finished trip without going back to the start.
+- Two more starting points: [a friend opens an invite link](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=40-2031&starting-point-node-id=40-2031&page-id=11-4&scaling=scale-down) and [someone who already uses the app](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=18-357&starting-point-node-id=18-357&page-id=11-4&scaling=scale-down).
+- [Click-through page with a Play button](https://claude.ai/artifact/3aiGQsfvVxB2aErsyAwykN) (private to the user). It plays one run of 73 steps, from sign up to signing back in, and says what the app remembers at each step.
 - [Website in Figma](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=22-2&starting-point-node-id=22-2&page-id=11-5&scaling=scale-down), with 12 starting points for the three sizes.
 - The top bar, tab bar and bottom buttons stay fixed while the page scrolls. Sheets open over the screen.
+
+**What the prototype remembers.** Figma variables in the collection "App memory" hold it, and it lasts until someone restarts the prototype or makes a new account.
+
+- Which trips the person has, and which one they are looking at. Kyoto and the Summer trip never mix.
+- The budget they chose, their vote, the closed vote and the planned day.
+- Tickets, the saved card, shared places, chat messages, running late, stamps and settled money.
+- The day: before the trip, day 2, or after the trip. The countdown follows it.
+
+**How screens move.** One set of movements for the whole app: forward slides in from the right, back slides out to the right, tabs and changes in place fade, a new task rises from the bottom, and sheets open over the screen.
 
 ## Brief
 
@@ -64,22 +74,22 @@ The idea comes from Japanese railways. A day is a train line, a place is a numbe
 
 ## Mobile screens
 
-All 159 are in [SCREENS.md](SCREENS.md). They are numbered by part of the app:
+All 169 are in [SCREENS.md](SCREENS.md). They are numbered by part of the app:
 
 | No. | Part | Screens |
 |---|---|---|
 | 1 | Sign up | 8 |
 | 2 | Join a trip | 5 |
-| 3 | Start a trip | 6 |
-| 4 | Home and travel day | 9 |
+| 3 | Start a trip | 5 |
+| 4 | Home and travel day | 13 |
 | 5 | Explore | 10 |
 | 6 | Vote | 4 |
-| 7 | Plan and places | 39 |
+| 7 | Plan and places | 45 |
 | 8 | Tickets and payment | 15 |
-| 9 | Budget and paying back | 13 |
+| 9 | Budget and paying back | 16 |
 | 10 | Chat | 12 |
 | 11 | People and trip settings | 11 |
-| 12 | Profile, settings and help | 27 |
+| 12 | Profile, settings and help | 25 |
 
 ## Website pages
 
@@ -147,8 +157,8 @@ Home, About, Press with 3 articles, Careers with 4 jobs, Job sent, Get the app, 
 | 0 | Setup | Brief, Figma pages | done |
 | 1 | Foundations | Variables, text styles, Light/Dark | done |
 | 2 | Components | Component library page | done |
-| 3 | Screens | 159 app screens, 64 website frames | done |
-| 4 | Prototype | App and website fully clickable | done |
+| 3 | Screens | 169 app screens, 64 website frames | done |
+| 4 | Prototype | App and website fully clickable, app connected from end to end | done |
 | 5 | Frontend | Running app and website | todo |
 | 6 | Review | Critique and accessibility fixes | todo |
 
@@ -168,21 +178,28 @@ Home, About, Press with 3 articles, Careers with 4 jobs, Job sent, Get the app, 
 | 2026-12-22 | Trips have organizers, travelers and guests | Someone has to decide dates, budget and ties |
 | 2026-12-22 | "Decide later" on every payment, and a confirm step | Each person decides whether to pay, as the brief says |
 | 2026-12-22 | Status bar is solid above photos | The clock was hard to read on a photo |
+| 2026-12-24 | One prototype with memory, 3 starting points instead of 14 | The user found that journeys worked one by one but did not connect |
+| 2026-12-24 | Confirmations are toasts on the same screen for 3 seconds, not separate screens | A real app stays where you are |
+| 2026-12-24 | Screen 4.11 has a button that jumps to the travel day | The prototype needs a way to move time. Do not build it |
 
 ## Checks
 
-Run 2026-12-22.
+Run 2026-12-24, on the links and variables read from Figma.
 
 | Check | App | Website |
 |---|---|---|
-| Buttons and links clicked by a test program | 877, 0 wrong | 1,075, 0 wrong |
-| User routes finished | 45 of 45 | 30 of 30 (10 at each size) |
-| Screens that cannot be reached | 0 of 159 | 0 of 64 |
+| Links, and links that lead nowhere | 1,175, 0 broken | 1,139, 0 broken |
+| Screens that cannot be reached | 0 of 169 | 0 of 64 |
+| One run from sign up to signing back in | 72 taps, nothing lost | |
+| Random taps, starting at sign up | 1,630,800, never stuck, Back always correct | |
+| Overlapping text and buttons | 0 in 389 screen states | 0 in 64 pages |
 | Colors not tied to a token | 0 | 0 |
-| Text below the contrast limit | 0 of 3,806, dark examples included | 0 of 2,702, light and dark |
+| Text below the contrast limit (run 2026-12-22) | 0, dark examples included | 0, light and dark |
 
-- As a control, one website link was broken on purpose. The test found it.
-- The test ran on exported pictures of the Figma screens with the real link positions from Figma. It did not run inside Figma's own player.
+- **The first version of this check was too weak.** It played 45 journeys one at a time, each from its own starting point, so it could not see that they did not connect.
+- The tests follow the real links and memory, but they do not run inside Figma's own Present window. How the movement feels has to be judged there.
+- The paid stamp lies over the ticket on 8.8 and 8.9 on purpose.
+- The contrast check has not been repeated on the 10 newest screens. They use the same color tokens.
 - Not tested: links to other sites, and closing a sheet by tapping outside it.
 - Disabled states are below the contrast limit on purpose. Text over the website hero photo was measured separately, at about 7:1.
 - `Button/Small` (36 high) and `Chip` (38 high) need a larger touch area in code. See SPEC.md, section 7.
@@ -196,3 +213,4 @@ Run 2026-12-22.
 | 2026-12-22 | v0.3 Clickable app prototype | Tap links, Day 4 plan before and after paying |
 | 2026-12-22 | v0.4 App screens for every journey | More app screens and components |
 | 2026-12-22 | v1.0 Full app and website, ready to build | 159 app screens, 64 website frames, route map, all links |
+| 2026-12-24 | v1.1 One connected app | App memory, bridge screens, standard movement, 169 app screens, overlaps fixed, new route map |
