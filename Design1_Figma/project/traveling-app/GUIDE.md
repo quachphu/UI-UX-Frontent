@@ -114,7 +114,7 @@ Pages in Travel-Planning-App:
 | `📄 Cover` | File title, version, and the route map: every user route drawn as a train line |
 | `🎨 Foundations` | Color, type, spacing, radius, elevation specimens |
 | `🧩 Components` | All components with their variants |
-| `📱 Mobile` | 169 app screens in numbered rows, dark examples in the last row |
+| `📱 Mobile` | A **Start here** board, then one section for each of the 12 journeys: 178 app screens with arrows from the real buttons. Section 13 has dark examples |
 | `🖥 Website` | Website pages at 1440, 834 and 390 wide |
 | `🧪 Playground` | Experiments; anything can be deleted here |
 
@@ -125,18 +125,22 @@ Color (primitives + semantic, Light/Dark), type scale, spacing (4-point scale), 
 Station sign, Route/Stop, Ticket and Stamp carry the Japanese railway look. The full list is in `PROJECT.md` → *Components*.
 
 ### Step 5: Screens
-Done: 169 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
+Done: 178 app screens and 64 website frames. `SCREENS.md` lists them all with links. To ask for a change, name the number, such as "make 8.2 calmer".
 
 ### Step 6: Prototype
 Done. The app runs from sign up to a finished trip as one app, and it remembers what you did.
 
-To test it, open the first link in `PROJECT.md` → *Prototype*. It starts at sign up. Then use it like a normal app:
+To test it, open the first link in `PROJECT.md` → *Prototype*. It starts at sign up. Then use it like a normal app. Click the buttons on the phone screen. Do not use the arrow keys or the arrows in Figma's bottom bar, because they jump by page order:
 - Go anywhere with the five tabs at the bottom.
 - On *Get ready for Kyoto*, tap *Jump to Sunday, April 4* to move to the travel day.
 - Press `R` to start again with an empty app.
 
+**Read the arrows on the Mobile page:** a blue arrow is a tap and starts at the button. A dashed arrow happens by itself. A red arrow is a problem or a cancel. The small text under a screen lists its other links; click a name to jump there.
+
+**Does this help AI build the code?** Yes. Clear section, screen and layer names, real components and tokens help most. The arrows help people more. AI gets the same facts from `navigation.json`, which lists every button, its condition and what it changes.
+
 ### Step 7: Frontend
-Read `SPEC.md` first. It has the routes, data, rules, states and build order.
+Read `SPEC.md` first. It has the routes, data, rules, states and build order. Use `navigation.json` for every link.
 Scaffold the app (stack in `PROJECT.md`), load `tokens.json`, build components,
 then screens with `figma-design-to-code`. Link components with Code Connect.
 
@@ -158,7 +162,7 @@ Critique, accessibility check, fix, save a Figma version, update `PROJECT.md`.
 Two places decide whether Claude asks before it uses a Figma tool:
 
 1. **This repo:** `.claude/settings.json` allows 18 tools of the `Figma_b12850e8` server (the student account) for reading, inspecting, exporting and prototype work. Everything else keeps its normal check, such as making new files, uploading, generating images and the Weave tools.
-2. **The connector:** https://claude.ai/customize/connectors has its own setting for each tool, and it wins over the repo file. On 2026-12-25 `use_figma` was set to ask there. That one tool caused almost every prompt (235 one-time approvals). Only the account owner can change it.
+2. **The connector:** https://claude.ai/customize/connectors has its own setting for each tool, and it wins over the repo file. `use_figma` was set to ask there and caused almost every prompt (235 one-time approvals). On 2026-12-25 the user allowed it. Only the account owner can change it.
 
 Good to know:
 

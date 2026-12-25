@@ -1,6 +1,6 @@
 # Build spec
 
-How Tomotabi behaves, for whoever builds it. The screens are in [SCREENS.md](SCREENS.md), the values are in [tokens.json](tokens.json), and the reasons are in [PROJECT.md](PROJECT.md).
+How Tomotabi behaves, for whoever builds it. The screens are in [SCREENS.md](SCREENS.md), the values are in [tokens.json](tokens.json), every button and where it leads is in [navigation.json](navigation.json), and the reasons are in [PROJECT.md](PROJECT.md).
 
 Screen numbers such as `8.2` match the frame names on the Mobile page in Figma.
 
@@ -10,30 +10,30 @@ Screen numbers such as `8.2` match the frame names on the Mobile page in Figma.
 
 | Part | Size | Stack |
 |---|---|---|
-| Mobile app | 169 screens and sheets, light and dark | React Native, Expo and TypeScript *(Expo is proposed)* |
+| Mobile app | 178 screens and sheets, light and dark | React Native, Expo and TypeScript *(Expo is proposed)* |
 | Website | 21 pages plus a phone menu, in 3 widths | React, Vite and TypeScript *(proposed)* |
 | Shared | `tokens.json` | One file, read by both |
 
-Many of the 169 screens are the same screen with other data. For example, 21 place details screens are one `PlaceDetails` route.
+Many of the 178 screens are the same screen with other data. For example, 21 place details screens are one `PlaceDetails` route.
 
 ## 2. App routes
 
-Five tabs stay mounted: **Home, Explore, Plan, Chat, Profile**. Each tab keeps its own back history. A tab tap on the active tab goes to its first screen *(proposed)*.
+Five tabs stay mounted: **Home, Explore, Plan, Chat, Profile**. **Back always returns to the screen the person came from.** A tab starts a new history, and a tab's first screen has no Back button. After a finished task (paid, sent, saved), Back skips the form. With no history, for example after opening a link, use `backDefault` in `navigation.json`. A tab tap on the active tab goes to its first screen *(proposed)*.
 
 | Route | Screens |
 |---|---|
 | `/welcome`, `/sign-up/email`, `/sign-up/code`, `/sign-up/name`, `/sign-up/food`, `/sign-up/notifications` | 1.1 to 1.7 |
-| `/join/:inviteToken`, `/join/code`, `/join/scan` | 2.1 to 2.5 |
+| `/join/:inviteToken`, `/join/code`, `/join/scan` | 2.1 to 2.6 |
 | `/trips/new/where`, `/dates`, `/budget`, `/review`, `/done` | 3.1 to 3.5 |
 | `/` (Home tab), `/today`, `/notifications` | 1.8, 4.1 to 4.13 |
-| `/explore`, `/explore/search`, `/explore/saved`, `/destinations/:id` | 5.1 to 5.10 |
+| `/explore`, `/explore/search`, `/explore/saved`, `/destinations/:id` | 5.1 to 5.12 |
 | `/trips/:id/vote` | 6.1 to 6.4 |
 | `/trips`, `/trips/:id`, `/trips/:id/days/:n`, `/trips/:id/days/:n/map`, `/trips/:id/days/:n/edit`, `/trips/:id/add-stop`, `/stops/:id`, `/stops/:id/directions` | 7.1 to 7.45, 8.1 |
-| `/stops/:id/tickets`, `/tickets`, `/tickets/:id`, `/cards/new` | 8.2 to 8.15 |
-| `/trips/:id/budget`, `/budget/edit`, `/expenses/new`, `/expenses/:id`, `/settle/:personId` | 9.1 to 9.16 |
+| `/stops/:id/tickets`, `/tickets`, `/tickets/:id`, `/cards/new` | 8.2 to 8.18 |
+| `/trips/:id/budget`, `/budget/edit`, `/expenses/new`, `/expenses/:id`, `/settle/:personId` | 9.1 to 9.17 |
 | `/chats`, `/chats/new`, `/chats/:id`, `/chats/:id/vote/new` | 10.1 to 10.12 |
 | `/trips/:id/people`, `/people/add`, `/people/:id`, `/trips/:id/settings` | 11.1 to 11.11 |
-| `/profile` and one route for each of its rows | 12.1 to 12.25 |
+| `/profile` and one route for each of its rows | 12.1 to 12.26 |
 
 **Which home to show.** The Home tab is one route with four faces: 1.8 with no trip, 4.2 on a travel day, and 4.1 or 4.10 for a trip that is coming. With several trips, show the one that starts first, with a link to the next one.
 
@@ -105,6 +105,7 @@ interface Stamp    { personId; stopId; date }
 - "Each pays their own" charges one person and sends the others a request in chat. "I pay for everyone" charges one card and adds one expense, split equally.
 - **Decide later** is always there. The ticket stays on hold and the due date shows on the day.
 - Use an idempotency key for each payment so that a second tap cannot charge twice. The button is locked while 8.13 shows.
+- A payment can end in five ways: paid (8.8, 8.9, 9.8), failed (8.6), canceled by the person (8.16), on the way by bank (8.17), or not confirmed because the connection dropped (8.18). For 8.18, ask the server for the result before you allow a new payment.
 - After a failure nothing changes on the trip. The screen says the card was not charged, why, and what to do.
 - A refund goes back to the same card. A canceled ticket leaves its stop on the day.
 
@@ -162,28 +163,45 @@ After the example in Money, paying ¥7,500 for all five museum tickets gives a s
 
 | State | What to show | Example |
 |---|---|---|
-| Loading | `Loading row`, only after 300 ms *(proposed)* | 4.5 |
+| Loading | `Loading row`, only after 300 ms *(proposed)* | 2.6, 4.5, 5.11, 8.13 |
 | Empty | `Empty state` with one action | 1.8, 4.9, 5.4, 7.11, 9.11, 10.9 |
-| No internet | `Banner` with the time of the saved copy, and what still works | 4.6, 10.7 |
+| No internet | `Banner` with the time of the saved copy, and what still works | 4.6, 5.12, 8.18, 10.7 |
 | Our fault | `Empty state` with Try again and Get help | 4.7 |
 | Form error | Red border, text under the field, focus moves to it | 1.4, 2.3 |
-| Done | `Toast` for 3 seconds, or a full page for payments | 9.12, 8.8 |
+| Done | `Toast` for 2 seconds, or a full page for payments | 0.1, 8.8 |
+| Canceled | A full page that says nothing was charged | 8.16 |
+| Waiting | A full page that says when it arrives | 8.17 |
 | Cannot be undone | A sheet that says what happens. The safe choice is the second button | 9.5, 11.4 |
+
+**States by feature.** A dash means the feature does not need that state.
+
+| Feature | Loading | Empty | Error | No internet | Done |
+|---|---|---|---|---|---|
+| Sign up and join | 2.6 | – | 1.4, 2.3, 2.5 | same as 4.7 *(proposed)* | 1.8, 4.1 |
+| Home | 4.5 | 1.8 | 4.7 | 4.6 | – |
+| Explore | 5.11 | 5.4, empty list in 5.8 | same as 4.7 *(proposed)* | 5.12 | 0.1 |
+| Vote | – | – | 6.4 tie | live votes pause *(proposed)* | 6.3 |
+| Plan | – | 7.11 | 7.19 | saved copy | 0.1 |
+| Payment | 8.13 | – | 8.6, 8.16 | 8.18 | 8.8, 8.9, 8.17 |
+| Budget | – | 9.11 | 9.10 over budget | saved copy | 9.8, 9.12, 9.13 |
+| Chat | – | 10.9 | 10.7 | 10.7 | the message shows |
+| Help | – | – | – | 12.23 | 12.20 |
 
 **Works without internet:** all days, addresses, tickets with codes, and saved maps. **Needs internet:** payments, search and live votes.
 
 **Sheets that save and close.** Filters (5.5), change vote (6.2), move a stop (7.30), mute messages (11.7) and file pickers (12.17) close and return to the screen below, then show a `Toast`. Suggested texts: "3 places found", "Vote changed", "Stop moved to 13:45", "Messages from Kenji are muted", "File added". Undo is offered where it is possible.
 
-**Dark mode** follows the phone setting. Every color token has both values, so no screen needs its own dark code. 16 screens are drawn in dark as examples.
+**Dark mode** follows the phone setting, and 12.26 Appearance can fix it to light or dark. Every color token has both values, so no screen needs its own dark code. 16 screens are drawn in dark as examples.
 
 ## 6. Components
 
-All 39 are on the [Components page](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=11-3). Icons are 80 Phosphor icons, so the app can use `phosphor-react-native`.
+All 42 are on the [Components page](https://www.figma.com/design/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=11-3). Icons are 80 Phosphor icons, so the app can use `phosphor-react-native`.
 
 | Component | Props |
 |---|---|
 | Button | `type` primary, secondary, tertiary, error, warning. `state` default, hover, pressed, focus, disabled. `label`, `icon` |
 | Button/Small | `type` primary, secondary, tertiary. Same states |
+| Button/Round | `icon`, `selected`. State default, pressed. Sits on a photo |
 | Chip | `label`, `icon`, `selected` |
 | Input | `label`, `value`, `helper`. `state` default, focus, filled, error, disabled |
 | Search bar, Code digit, Stepper | `value`, state |
@@ -194,12 +212,13 @@ All 39 are on the [Components page](https://www.figma.com/design/2GXPRMNjRs6gipi
 | Station marker | `line`, `number`, `day` 1 to 5 |
 | Station sign | `japanese`, `name`, `date`, `previous`, `current`, `next`, `day` |
 | Route/Stop, Route/Leg | `name`, `time`, `detail`, `note`, `day`. `mode`, `text`, `day` |
-| Stamp | `place`, `kanji`, `date`, `ink` |
+| Stamp, Stamp landing | `place`, `kanji`, `date`, `ink`. Landing adds the movement |
 | Ticket | `name`, `japanese`, `when`, `price`, `count`, `unit` |
 | Card/Destination | `image`, `name`, `detail` |
 | Message | `name`, `text`, `side` in or out |
 | Banner | `kind` info, success, warning, error. `title`, `detail` |
 | Toast | `kind` done or problem. `text`, `action` |
+| Paying dots | none, runs until the result is known |
 | Empty state, Loading row, Progress | `icon`, `title`, `text`. Step 1 to 4 |
 | Top bar, Tab bar | `title`, `subtitle`, icons. `active` |
 | Web/Header, Web/Header small, Web/Footer, Web/Footer small, Store button | `page`, `menu` open or closed, `size`, `store` |
@@ -216,7 +235,22 @@ Do not build **Status bar**, **Home indicator** and **Keyboard**. They stand in 
 - Let text grow with the phone setting, up to 200 percent. Rows grow taller and do not cut text.
 - Screen readers: read a station marker as "Day 2, stop 3". Read a stamp as "Paid" or "Visited, Nov 2026". Read prices with the currency name.
 - Announce toasts and banners. Turn off movement when the phone asks for less motion.
-- Only loading rows, sheets, the stamp and the toast move. Sheets take 250 ms. The stamp lands once, in 300 ms, with a light vibration *(proposed)*.
+
+**Movement.** Movement shows what changed. It never makes people wait.
+
+| What | How | Time |
+|---|---|---|
+| Forward, Back | slide from or to the right, curve `cubic-bezier(.32, .72, 0, 1)` | 400 ms, 350 ms |
+| Tabs, changes in place | fade | 150 ms |
+| New task | rises, then drops away | 400 ms, 300 ms |
+| Sheet | fades in. In code, slide it up *(proposed)* | 200 ms |
+| Short message | slides in from the bottom, leaves after 2 s | 300 ms |
+| Button | presses in | 100 ms |
+| Progress line in 3.1 to 3.4 | moves on to the next stop | with the screen |
+| Loading row, Paying dots | soft pulse, running dots | until done |
+| Stamp | waits, lifts, presses onto the page once, with a light vibration *(proposed)* | 250, 220 and 160 ms |
+
+With reduced motion, replace slides with a fade and show the stamp already landed.
 
 ## 8. Website
 
