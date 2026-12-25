@@ -28,7 +28,7 @@ Claude reads this at the start of each session. Keep it current.
 
 - [App in Figma, from sign up](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=38-1565&starting-point-node-id=38-1565&page-id=11-4&scaling=scale-down). This is the one to test. It runs from sign up to a finished trip without going back to the start.
 - Two more starting points: [a friend opens an invite link](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=40-2031&starting-point-node-id=40-2031&page-id=11-4&scaling=scale-down) and [someone who already uses the app](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=18-357&starting-point-node-id=18-357&page-id=11-4&scaling=scale-down).
-- [Click-through page with a Play button](https://claude.ai/artifact/3aiGQsfvVxB2aErsyAwykN) (private to the user). It plays one run of 73 steps, from sign up to signing back in, and says what the app remembers at each step.
+- [Click-through page with a Play button](https://claude.ai/artifact/3aiGQsfvVxB2aErsyAwykN) (private to the user). It plays one run of 74 steps with pictures from v1.2, from sign up to signing back in, and says what the app remembers at each step.
 - [Website in Figma](https://www.figma.com/proto/2GXPRMNjRs6gipi75OTIpS/Travel-Planning-App?node-id=22-2&starting-point-node-id=22-2&page-id=11-5&scaling=scale-down), with 12 starting points for the three sizes.
 - Test it by clicking the buttons on the phone screen. **The arrow keys and the arrows in Figma's bottom bar move by page order**, so they jump to screens that do not follow each other.
 - The top bar, tab bar and bottom buttons stay fixed while the page scrolls. Sheets open over the screen.
