@@ -152,3 +152,16 @@ Critique, accessibility check, fix, save a Figma version, update `PROJECT.md`.
 - **One source of truth:** if a value changes, change the token, not the screen.
 - **Keep code and Figma in sync:** after code changes, ask Claude to compare and update only what drifted.
 - **Log decisions** in `PROJECT.md` so every new session continues where the last one stopped.
+
+## 6. Fewer Figma approval prompts
+
+Two places decide whether Claude asks before it uses a Figma tool:
+
+1. **This repo:** `.claude/settings.json` allows 18 tools of the `Figma_b12850e8` server (the student account) for reading, inspecting, exporting and prototype work. Everything else keeps its normal check, such as making new files, uploading, generating images and the Weave tools.
+2. **The connector:** https://claude.ai/customize/connectors has its own setting for each tool, and it wins over the repo file. On 2026-12-25 `use_figma` was set to ask there. That one tool caused almost every prompt (235 one-time approvals). Only the account owner can change it.
+
+Good to know:
+
+- `use_figma` both reads and edits, and it can also delete. Allowing it means Claude can change any Figma file the student account can edit without asking first. Save a named version before big changes.
+- If the connector is removed and added again, its name can change. Then update the name in `.claude/settings.json`.
+- A new cloud session reads the file from the branch it starts on, and only when the session has this one repository.
