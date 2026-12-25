@@ -1,0 +1,107 @@
+{
+  "name": "tomotabi-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-community/netinfo": "12.0.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "expo": "~58.1.5",
+    "expo-asset": "~58.0.21",
+    "expo-camera": "~58.0.15",
+    "expo-clipboard": "~58.0.4",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-device": "~58.0.5",
+    "expo-document-picker": "~58.0.5",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-image": "~58.0.19",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.18",
+    "expo-local-authentication": "~58.0.3",
+    "expo-localization": "~58.0.5",
+    "expo-location": "~58.0.24",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "expo-updates": "~58.0.25",
+    "immer": "^11.2.26",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-keyboard-controller": "1.22.7",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "jest": "^29.7.0",
+    "jest-expo": "~58.0.18",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3"
+  },
+  "description": "Tomotabi, the group travel app. Expo, React Native, TypeScript.",
+  "scripts": {
+    "start": "expo start",
+    "phone": "expo start --go --tunnel",
+    "web": "expo start --web",
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "test": "jest",
+    "test:ci": "jest --ci --coverage",
+    "doctor": "expo-doctor",
+    "export:web": "expo export -p web --output-dir dist-web",
+    "export:native": "expo export -p ios -p android --output-dir dist",
+    "e2e": "playwright test",
+    "check": "npm run tokens:check && npm run typecheck && npm run lint && npm run test:ci"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "<rootDir>/src/**/*.test.{ts,tsx}"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^@assets/(.*)$": "<rootDir>/assets/$1"
+    },
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
+    ],
+    "collectCoverageFrom": [
+      "src/domain/**/*.ts",
+      "src/data/**/*.ts",
+      "!src/**/*.test.ts",
+      "!src/**/types.ts"
+    ],
+    "coverageThreshold": {
+      "./src/domain/": {
+        "lines": 90,
+        "functions": 90
+      }
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
