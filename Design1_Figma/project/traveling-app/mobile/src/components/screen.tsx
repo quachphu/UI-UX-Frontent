@@ -27,7 +27,15 @@ export function TabBar({ active }: { active: TabName }) {
       {tabs.map((t) => {
         const on = t.name === active;
         return (
-          <Press key={t.name} testID={`tab-${t.name}`} accessibilityRole="tab" accessibilityLabel={t.label} accessibilityState={{ selected: on }} onPress={() => openTab(t.name)} style={{ flex: 1, minHeight: 48, alignItems: 'center', gap: 2, paddingTop: 4 }}>
+          <Press
+            key={t.name}
+            testID={`tab-${t.name}`}
+            accessibilityRole="tab"
+            accessibilityLabel={t.label}
+            accessibilityState={{ selected: on }}
+            onPress={() => openTab(t.name)}
+            style={{ flex: 1, minHeight: 48, alignItems: 'center', gap: 2, paddingTop: 4 }}
+          >
             <Icon name={on ? t.on : t.icon} color={on ? 'iconInfo' : 'iconSecondary'} />
             <T v={on ? '12B' : '12M'} color={on ? 'textInfo' : 'textSecondary'} maxFontSizeMultiplier={1.3}>
               {t.label}

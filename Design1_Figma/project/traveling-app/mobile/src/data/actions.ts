@@ -8,12 +8,14 @@ import { friends } from './sample/people';
 import { destinations } from './sample/destinations';
 import { destinationVote, emptyDays, kanazawaDay, kyotoTrip, nikkoTrip, oldStamps, onTheRoad, privateChats, sampleNotices, summerTrip, type TripBundle } from './sample/trips';
 import { defaultPrefs, emptyData, emptyProfile, newDraft, type Data, type Draft, type State } from './state';
+import { settingsOf } from './cloud/wire';
 import { change, isSample, newId, now, read } from './store';
 
 const row = (value: object) => ({ ...value }) as Record<string, unknown>;
 const upsert = (table: string, value: object) => ({ kind: 'upsert' as const, table, row: row(value) });
 const remove = (table: string, match: object) => ({ kind: 'delete' as const, table, match: row(match) });
 const rpc = (fn: string, args: object) => ({ kind: 'rpc' as const, fn, args: row(args) });
+const saveSettings = (s: State) => (s.me ? [upsert('accounts', { personId: s.me, settings: settingsOf(s) })] : []);
 const iso = () => now().toISOString();
 
 // ---------------------------------------------------------------- Account
@@ -79,15 +81,27 @@ export function openSample() {
     s.data.messages.push(...dm.messages);
     s.data.stamps = oldStamps('me');
     s.data.notices = sampleNotices(at);
-    s.data.invites = [{ id: 'i-yuki', tripId: 'kyoto-spring', name: 'Yuki', role: 'traveler', status: 'waiting', createdAt: new Date(at.getTime() - 86_400_000).toISOString(), expiresAt: new Date(at.getTime() + 6 * 86_400_000).toISOString() }];
+    s.data.invites = [
+      { id: 'i-yuki', tripId: 'kyoto-spring', name: 'Yuki', role: 'traveler', status: 'waiting', createdAt: new Date(at.getTime() - 86_400_000).toISOString(), expiresAt: new Date(at.getTime() + 6 * 86_400_000).toISOString() },
+    ];
     s.profile = {
       ...emptyProfile(),
       email: 'mai@example.com',
-      saved: [{ id: 'kanazawa', at: at.toISOString() }, { id: 'coast', at: '2026-12-12T10:00:00.000Z' }, { id: 'museum', at: '2026-12-10T10:00:00.000Z' }],
-      cards: [{ id: 'c-visa', brand: 'Visa', last4: '4242', ends: '08 / 29' }, { id: 'c-mc', brand: 'Mastercard', last4: '8210', ends: '11 / 26' }],
+      saved: [
+        { id: 'kanazawa', at: at.toISOString() },
+        { id: 'coast', at: '2026-12-12T10:00:00.000Z' },
+        { id: 'museum', at: '2026-12-10T10:00:00.000Z' },
+      ],
+      cards: [
+        { id: 'c-visa', brand: 'Visa', last4: '4242', ends: '08 / 29' },
+        { id: 'c-mc', brand: 'Mastercard', last4: '8210', ends: '11 / 26' },
+      ],
       bank: { name: 'Kyoto Minami Bank', last4: '0917' },
       payout: 'bank',
-      documents: [{ id: 'd1', kind: 'passport', title: 'Passport', detail: 'Good until Aug 2031' }, { id: 'd2', kind: 'insurance', title: 'Travel insurance', detail: 'PDF, 2 pages' }],
+      documents: [
+        { id: 'd1', kind: 'passport', title: 'Passport', detail: 'Good until Aug 2031' },
+        { id: 'd2', kind: 'insurance', title: 'Travel insurance', detail: 'PDF, 2 pages' },
+      ],
     };
   });
 }
@@ -161,13 +175,25 @@ export function saveMe(patch: { name?: string; foodNeeds?: string[]; foodNote?: 
     },
     (s) => {
       const p = s.data.people[s.me!];
-      return p ? [upsert('profiles', { id: p.id, name: p.name, foodNeeds: p.foodNeeds, foodNote: p.foodNote ?? null })] : [];
+      return p ? [shareMe(s), ...saveSettings(s)] : [];
     },
   );
 }
 
-export const setPrefs = (fn: (p: State['prefs']) => void) => change((s) => fn(s.prefs));
-export const setProfile = (fn: (p: State['profile']) => void) => change((s) => fn(s.profile));
+/** What the groups see of me. Food needs only when I share them. */
+const shareMe = (s: State) => {
+  const p = s.data.people[s.me!]!;
+  return upsert('profiles', { id: p.id, name: p.name, foodNeeds: s.prefs.showFood ? p.foodNeeds : [], foodNote: s.prefs.showFood ? (p.foodNote ?? null) : null });
+};
+
+export function setPrefs(fn: (p: State['prefs']) => void) {
+  const before = read().prefs.showFood;
+  change(
+    (s) => fn(s.prefs),
+    (s) => (s.me && s.data.people[s.me] && s.prefs.showFood !== before ? [shareMe(s), ...saveSettings(s)] : saveSettings(s)),
+  );
+}
+export const setProfile = (fn: (p: State['profile']) => void) => change((s) => fn(s.profile), saveSettings);
 export const setDraft = (patch: Partial<Draft>) => change((s) => void Object.assign(s.draft, patch));
 
 /** Moves the sample clock to 09:41 on a day of the trip, so the travel day can be tried. */
@@ -186,6 +212,9 @@ export const resetClock = () => change((s) => void (s.clockShift = 0));
 
 const code = (name: string, start: string) => `${(name.toUpperCase().replace(/[^A-Z]/g, '') + 'TT').slice(0, 2)}${start.slice(5, 7)}${start.slice(8, 10)}`;
 
+/** A code nobody can guess, without letters that look alike. The server makes another one if it is taken. */
+const newCode = () => [...newId().replace(/-/g, '').slice(0, 12).matchAll(/../g)].map(([x]) => '23456789ABCDEFGHJKMNPQRSTUVWXYZ'[parseInt(x, 16) % 31]).join('');
+
 export function createTrip(): Id {
   const id = newId();
   const { draft, me } = read();
@@ -193,8 +222,21 @@ export function createTrip(): Id {
   const place = picked ? destinations[picked] : undefined;
   const dates = tripDays(draft.start, draft.end);
   const closes = `${addDays(localDate(now()), 21)}T14:59:00.000Z`;
-  const trip: Trip = { id, code: code(draft.name, draft.start), name: draft.name.trim(), ja: place?.ja ?? seasonKanji(draft.start), start: draft.start, end: draft.end, budgetEach: draft.budgetEach, warnAt: draft.warn ? 0.8 : null, status: picked ? 'planned' : 'choosing', destinationId: picked, photo: place?.photo ?? 'kanazawa', createdBy: me! };
-  const days = emptyDays(id, dates, place?.name, place?.ja);
+  const trip: Trip = {
+    id,
+    code: isSample() ? code(draft.name, draft.start) : newCode(),
+    name: draft.name.trim(),
+    ja: place?.ja ?? seasonKanji(draft.start),
+    start: draft.start,
+    end: draft.end,
+    budgetEach: draft.budgetEach,
+    warnAt: draft.warn ? 0.8 : null,
+    status: picked ? 'planned' : 'choosing',
+    destinationId: picked,
+    photo: place?.photo ?? 'kanazawa',
+    createdBy: me!,
+  };
+  const days = emptyDays(id, dates, place?.name, place?.ja).map((d) => (isSample() ? d : { ...d, id: newId() }));
   const vote = draft.choosing ? destinationVote(newId(), id, draft.places, closes) : null;
   change(
     (s) => {
@@ -213,7 +255,7 @@ export function createTrip(): Id {
 
 const seasonKanji = (d: string) => ['冬', '春', '夏', '秋'][Math.floor((Number(d.slice(5, 7)) % 12) / 3)]!;
 
-export type JoinResult = { ok: true; tripId: Id } | { ok: false; reason: 'unknown' | 'ended' };
+export type JoinResult = { ok: true; tripId: Id } | { ok: false; reason: 'unknown' | 'ended' | 'slow_down' | 'offline' };
 
 /** Sample codes: KY0403 works, OLD111 has ended. Real codes are checked on the server. */
 export function findSampleTrip(input: string): JoinResult {
@@ -360,7 +402,7 @@ export function addVoteOption(voteId: Id, destinationId: Id) {
       const v = s.data.votes.find((x) => x.id === voteId);
       if (v && !v.options.some((o) => o.id === destinationId)) v.options.push({ id: destinationId, label: destinationId, destinationId });
     },
-    (s) => s.data.votes.filter((v) => v.id === voteId).map((v) => upsert('votes', { id: voteId, options: v.options })),
+    () => [rpc('add_answer', { vote_id: voteId, option_id: destinationId })],
   );
 }
 
@@ -424,7 +466,18 @@ export function breakTie(voteId: Id, how: 'again' | 'cheaper' | 'organizers'): I
 
 export function startVote(chatId: Id, input: { question: string; answers: string[]; multiple: boolean; changesPlan: boolean; closesAt: string; dayId?: Id }): Id {
   const id = newId();
-  const vote: Vote = { id, tripId: chatId, kind: 'question', question: input.question.trim(), multiple: input.multiple, changesPlan: input.changesPlan, dayId: input.dayId, closesAt: input.closesAt, status: 'open', options: input.answers.map((label, i) => ({ id: `a${i + 1}`, label: label.trim(), startsAt: /\b([01]\d|2[0-3]):[0-5]\d\b/.exec(label)?.[0] })) };
+  const vote: Vote = {
+    id,
+    tripId: chatId,
+    kind: 'question',
+    question: input.question.trim(),
+    multiple: input.multiple,
+    changesPlan: input.changesPlan,
+    dayId: input.dayId,
+    closesAt: input.closesAt,
+    status: 'open',
+    options: input.answers.map((label, i) => ({ id: `a${i + 1}`, label: label.trim(), startsAt: /\b([01]\d|2[0-3]):[0-5]\d\b/.exec(label)?.[0] })),
+  };
   change(
     (s) => void s.data.votes.push(vote),
     () => [upsert('votes', vote)],
@@ -502,9 +555,32 @@ export function addStop(dayId: Id, placeId: Id, startsAt: string, minutes: numbe
   const spot = [...onTheWay, ...savedByGroup].find((x) => x.placeId === placeId);
   const p = places[placeId];
   const id = newId();
-  const stop: Stop = { id, dayId, position: 0, placeId: p ? placeId : undefined, title: custom?.title ?? p?.name ?? '', startsAt, minutes, detail: custom?.detail ?? `${p?.ja ?? ''}, ${minutes} min${spot?.price === 'Free' ? ', free' : ''}`, booked: false, at: spot?.at ?? { x: 232, y: 266 } };
+  const stop: Stop = {
+    id,
+    dayId,
+    position: 0,
+    placeId: p ? placeId : undefined,
+    title: custom?.title ?? p?.name ?? '',
+    startsAt,
+    minutes,
+    detail: custom?.detail ?? `${p?.ja ?? ''}, ${minutes} min${spot?.price === 'Free' ? ', free' : ''}`,
+    booked: false,
+    at: spot?.at ?? { x: 232, y: 266 },
+  };
   saveStops(dayId, placeByTime(stopsOf(dayId), stop));
+  if (p?.ticketNeeded && p.priceEach) holdTickets(id, dayId, p.priceEach);
   return id;
+}
+
+/** Everyone in the trip gets a ticket to pay. The server makes the real ones with its own price. */
+function holdTickets(stopId: Id, dayId: Id, price: Yen) {
+  change((s) => {
+    const day = s.data.days.find((d) => d.id === dayId);
+    if (!day) return;
+    for (const m of s.data.members)
+      if (m.tripId === day.tripId && m.role !== 'guest')
+        s.data.tickets.push({ id: newId(), stopId, tripId: day.tripId, personId: m.personId, price, paidBy: null, status: 'held', freeCancelUntil: addDays(day.date, -3), code: `TMT-${newCode()}` });
+  });
 }
 
 export function removeStop(id: Id): (() => void) | undefined {
@@ -519,10 +595,13 @@ export function moveStop(id: Id, toDayId: Id, startsAt: string) {
   const stop = read().data.stops.find((s) => s.id === id);
   if (!stop) return;
   const moved = { ...stop, dayId: toDayId, startsAt };
-  if (toDayId !== stop.dayId) {
-    saveStops(stop.dayId, without(stopsOf(stop.dayId), id));
-  }
-  saveStops(toDayId, placeByTime(stopsOf(toDayId), moved));
+  const from = without(stopsOf(stop.dayId), id);
+  // The new day first: the server then moves the stop with its tickets, and does not delete them.
+  const to = placeByTime(stopsOf(toDayId), moved);
+  if (toDayId === stop.dayId) return saveStops(toDayId, to);
+  change((s) => void (s.data.stops = s.data.stops.filter((x) => x.id !== id)));
+  saveStops(toDayId, to);
+  saveStops(stop.dayId, from);
 }
 
 export function suggestDay(dayId: Id) {
@@ -581,7 +660,19 @@ export function saveExpense(input: { id?: Id; tripId: Id; title: string; categor
   const shares = input.split === 'equal' ? splitEqually(input.amount, input.people, input.paidBy) : (input.shares ?? []);
   if (!sharesMatch(input.amount, shares)) throw new Error('The shares do not match the total.');
   const old = read().data.expenses.find((e) => e.id === id);
-  const e: Expense = { id, tripId: input.tripId, title: input.title.trim(), category: input.category, amount: input.amount, paidBy: input.paidBy, split: input.split, shares, at: old?.at ?? iso(), note: old?.note, receipt: input.receipt ?? old?.receipt };
+  const e: Expense = {
+    id,
+    tripId: input.tripId,
+    title: input.title.trim(),
+    category: input.category,
+    amount: input.amount,
+    paidBy: input.paidBy,
+    split: input.split,
+    shares,
+    at: old?.at ?? iso(),
+    note: old?.note,
+    receipt: input.receipt ?? old?.receipt,
+  };
   change(
     (s) => void (s.data.expenses = [...s.data.expenses.filter((x) => x.id !== id), e]),
     () => [rpc('save_expense', { expense: row(e) })],
@@ -619,13 +710,26 @@ export function ticketsPaid(stopId: Id, forIds: Id[], key: Id) {
   const mine = data.tickets.filter((t) => t.stopId === stopId && forIds.includes(t.personId) && t.status === 'held');
   const stop = data.stops.find((s) => s.id === stopId);
   if (!mine.length || !me || !stop) return;
-  change((s) => {
-    for (const t of s.data.tickets) if (mine.some((x) => x.id === t.id)) Object.assign(t, { status: 'paid', paidBy: me, payKey: key });
-    if (forIds.some((id) => id !== me) && !s.data.expenses.some((e) => e.id === key)) {
-      const amount = mine.reduce((sum, t) => sum + t.price, 0);
-      s.data.expenses.push({ id: key, tripId: mine[0]!.tripId, title: `${stop.title.replace(/^Kyoto Railway /, '')} tickets`, category: 'Tickets', amount, paidBy: me, split: 'equal', shares: mine.map((t) => ({ personId: t.personId, amount: t.price })), at: iso() });
-    }
-  });
+  change(
+    (s) => {
+      for (const t of s.data.tickets) if (mine.some((x) => x.id === t.id)) Object.assign(t, { status: 'paid', paidBy: me, payKey: key });
+      if (forIds.some((id) => id !== me) && !s.data.expenses.some((e) => e.id === key)) {
+        const amount = mine.reduce((sum, t) => sum + t.price, 0);
+        s.data.expenses.push({
+          id: key,
+          tripId: mine[0]!.tripId,
+          title: `${stop.title.replace(/^Kyoto Railway /, '')} tickets`,
+          category: 'Tickets',
+          amount,
+          paidBy: me,
+          split: 'equal',
+          shares: mine.map((t) => ({ personId: t.personId, amount: t.price })),
+          at: iso(),
+        });
+      }
+    },
+    () => [rpc('pay_tickets', { stop_id: stopId, for_ids: forIds, key })],
+  );
 }
 
 export const refundTicket = (ticketId: Id) =>
@@ -731,10 +835,13 @@ export const resend = (id: Id) =>
   );
 
 export const markRead = (chatId: Id) =>
-  change((s) => {
-    const c = s.data.chats.find((x) => x.id === chatId);
-    if (c) c.readAt = new Date(Math.max(now().getTime(), Date.now())).toISOString();
-  });
+  change(
+    (s) => {
+      const c = s.data.chats.find((x) => x.id === chatId);
+      if (c) c.readAt = new Date(Math.max(now().getTime(), Date.now())).toISOString();
+    },
+    () => [rpc('mark_read', { chat_id: chatId })],
+  );
 
 export function openChatWith(personId: Id): Id {
   const had = read().data.chats.find((c) => c.personId === personId);
@@ -747,7 +854,14 @@ export function openChatWith(personId: Id): Id {
   return id;
 }
 
-export const markNoticesRead = () => change((s) => s.data.notices.forEach((n) => void (n.read = true)));
+export function markNoticesRead() {
+  const fresh = read().data.notices.filter((n) => !n.read);
+  if (!fresh.length) return;
+  change(
+    (s) => s.data.notices.forEach((n) => void (n.read = true)),
+    () => fresh.map((n) => upsert('notices', { id: n.id, read: true })),
+  );
+}
 export const toggleSaved = (id: Id) =>
   setProfile((p) => {
     const i = p.saved.findIndex((x) => x.id === id);

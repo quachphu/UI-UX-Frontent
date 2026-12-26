@@ -55,10 +55,22 @@ export default function Results() {
       sheets={
         <Sheet open={sheet} onClose={() => setSheet(false)} title="Filters">
           <Group title="Budget for each person" gap={8}>
-            <ChipPicker label="Budget" wrap options={budgetOptions.map((b) => ({ value: String(b), label: b ? formatYen(b) : 'Any' }))} value={String(draft.budget)} onChange={(v) => setDraft({ ...draft, budget: v === 'null' ? null : Number(v) })} />
+            <ChipPicker
+              label="Budget"
+              wrap
+              options={budgetOptions.map((b) => ({ value: String(b), label: b ? formatYen(b) : 'Any' }))}
+              value={String(draft.budget)}
+              onChange={(v) => setDraft({ ...draft, budget: v === 'null' ? null : Number(v) })}
+            />
           </Group>
           <Group title="Time from Tokyo" gap={8}>
-            <ChipPicker label="Time from Tokyo" wrap options={times.map((m) => ({ value: String(m), label: m ? `Under ${m / 60} h` : 'Any' }))} value={String(draft.minutes)} onChange={(v) => setDraft({ ...draft, minutes: v === 'null' ? null : Number(v) })} />
+            <ChipPicker
+              label="Time from Tokyo"
+              wrap
+              options={times.map((m) => ({ value: String(m), label: m ? `Under ${m / 60} h` : 'Any' }))}
+              value={String(draft.minutes)}
+              onChange={(v) => setDraft({ ...draft, minutes: v === 'null' ? null : Number(v) })}
+            />
           </Group>
           <Group title="What you like" gap={8}>
             <ChipSet options={likes} values={draft.likes} onChange={(v) => setDraft({ ...draft, likes: v })} />

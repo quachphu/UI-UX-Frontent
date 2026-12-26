@@ -89,7 +89,14 @@ export default function TicketScreen() {
     <Screen
       testID="ticket"
       gap={24}
-      top={<TopBar title={t.all ? 'Your tickets' : 'Your ticket'} close onBack={() => backTo(back)} action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`${place.name}, ${formatDate(day.date)} from ${place.opens ?? stop.startsAt}. ${t.paid} of ${t.tickets.length} tickets are paid.`) }} />}
+      top={
+        <TopBar
+          title={t.all ? 'Your tickets' : 'Your ticket'}
+          close
+          onBack={() => backTo(back)}
+          action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`${place.name}, ${formatDate(day.date)} from ${place.opens ?? stop.startsAt}. ${t.paid} of ${t.tickets.length} tickets are paid.`) }}
+        />
+      }
       bottom={
         <>
           <Button label={`Back to day ${day.number}`} onPress={() => backTo(back)} />

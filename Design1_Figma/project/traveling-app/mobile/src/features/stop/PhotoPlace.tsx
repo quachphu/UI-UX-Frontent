@@ -119,7 +119,16 @@ export function PhotoPlace({ stop, day, trip, place }: { stop: Stop; day: Day; t
         </Group>
         <Col gap={12}>
           <T v="18B">{t.all ? 'Your tickets are ready' : mine ? 'Your ticket is ready' : 'You need a ticket'}</T>
-          <TicketCard name={place.name} ja={place.ja} when={`${formatDate(day.date)} from ${place.opens ?? stop.startsAt}`} price={formatYen(price)} count={String(count)} unit="people" stamp={mine ? { place: 'Kyoto', kanji: '済', date: 'Paid' } : undefined} onPress={canBuy ? () => go(mine ? `/tickets/${t.mine!.id}` : `/stops/${stop.id}/tickets`) : undefined} />
+          <TicketCard
+            name={place.name}
+            ja={place.ja}
+            when={`${formatDate(day.date)} from ${place.opens ?? stop.startsAt}`}
+            price={formatYen(price)}
+            count={String(count)}
+            unit="people"
+            stamp={mine ? { place: 'Kyoto', kanji: '済', date: 'Paid' } : undefined}
+            onPress={canBuy ? () => go(mine ? `/tickets/${t.mine!.id}` : `/stops/${stop.id}/tickets`) : undefined}
+          />
           {place.officialUrl && (
             <Press onPress={() => openLink(place.officialUrl!)} accessibilityRole="link" accessibilityLabel="Open the official ticket page" style={{ flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 44 }}>
               <Icon name="arrow-square-out" size={20} color="iconInfo" />

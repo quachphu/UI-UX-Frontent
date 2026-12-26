@@ -1,7 +1,7 @@
-import { Image } from 'expo-image';
-import { View } from 'react-native';
+import { View, Platform } from 'react-native';
 
 import { SmallButton } from '@/components/buttons';
+import { FileImage } from '@/components/FileImage';
 import { Avatar, Photo } from '@/components/trip';
 import { castVote } from '@/data/actions';
 import { photos } from '@/data/photos';
@@ -21,7 +21,6 @@ import type { Id, Message, MessageCard, Vote } from '@/domain/types';
 import { tally } from '@/domain/votes';
 import { openLink } from '@/lib/maps';
 import { go } from '@/lib/nav';
-import { Platform } from 'react-native';
 
 const box = { padding: 12, gap: 12, borderWidth: 1 } as const;
 
@@ -46,7 +45,8 @@ function VoteCard({ vote }: { vote: Vote }) {
   const winner = vote.options.find((o) => o.id === vote.winnerId);
   const closes = new Date(vote.closesAt);
   const soon = localDate(closes) === localDate(now) ? `at ${localTime(closes)}` : `on ${formatDate(localDate(closes))}`;
-  const state = vote.status === 'tied' ? 'It is a tie. Talk about it here' : winner ? `Decided: ${winner.label}` : !open ? 'Closed without votes' : closes.getTime() - now.getTime() > 20 * 86_400_000 ? 'Closes when all voted' : `Closes ${soon}`;
+  const state =
+    vote.status === 'tied' ? 'It is a tie. Talk about it here' : winner ? `Decided: ${winner.label}` : !open ? 'Closed without votes' : closes.getTime() - now.getTime() > 20 * 86_400_000 ? 'Closes when all voted' : `Closes ${soon}`;
   return (
     <Card style={[box, { borderColor: c.borderSecondary }]}>
       <T v="16B">{vote.question}</T>
@@ -54,7 +54,16 @@ function VoteCard({ vote }: { vote: Vote }) {
         const on = voters.includes(me);
         const best = winner?.id === option.id;
         return (
-          <Press key={option.id} scale={0.99} disabled={!may} onPress={() => castVote(vote.id, option.id)} accessibilityRole={vote.multiple ? 'checkbox' : 'radio'} accessibilityLabel={`${option.label}, ${voters.length} votes`} accessibilityState={{ checked: on }} style={{ gap: 4, minHeight: 44, justifyContent: 'center' }}>
+          <Press
+            key={option.id}
+            scale={0.99}
+            disabled={!may}
+            onPress={() => castVote(vote.id, option.id)}
+            accessibilityRole={vote.multiple ? 'checkbox' : 'radio'}
+            accessibilityLabel={`${option.label}, ${voters.length} votes`}
+            accessibilityState={{ checked: on }}
+            style={{ gap: 4, minHeight: 44, justifyContent: 'center' }}
+          >
             <Row justify="space-between" gap={8}>
               <T v={on || best ? '14B' : '14R'} style={{ flex: 1 }}>
                 {option.label}
@@ -83,7 +92,13 @@ function VoteCard({ vote }: { vote: Vote }) {
 function LinkCard({ icon, title, detail, onPress }: { icon: IconName; title: string; detail: string; onPress?: () => void }) {
   const { c } = useTheme();
   return (
-    <Press scale={0.99} disabled={!onPress} onPress={onPress} accessibilityLabel={`${title}. ${detail}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: radius.r16, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfacePrimary }}>
+    <Press
+      scale={0.99}
+      disabled={!onPress}
+      onPress={onPress}
+      accessibilityLabel={`${title}. ${detail}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: radius.r16, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfacePrimary }}
+    >
       <Icon name={icon} color="iconInfo" />
       <Col flex={1}>
         <T v="14B">{title}</T>
@@ -111,7 +126,10 @@ export function CardView({ card, from }: { card: MessageCard; from: Id }) {
     const day = data.days.find((d) => d.id === stop?.dayId);
     const p = placeOf(stop);
     if (!stop || !day) return <LinkCard icon="map-pin" title="This stop is gone" detail="It is not on the plan any more" />;
-    const price = p?.facts.find((f) => f.value.includes('¥'))?.value.replace('About ', '').replace(' each', '');
+    const price = p?.facts
+      .find((f) => f.value.includes('¥'))
+      ?.value.replace('About ', '')
+      .replace(' each', '');
     return (
       <Card style={[box, { borderColor: c.borderSecondary }]}>
         <Row gap={12}>
@@ -133,19 +151,36 @@ export function CardView({ card, from }: { card: MessageCard; from: Id }) {
   if (card.type === 'day') {
     const day = data.days.find((d) => d.id === card.dayId);
     const n = data.stops.filter((s) => s.dayId === card.dayId).length;
-    return day ? <LinkCard icon="path" title={`Day ${day.number}${day.area ? ` in ${day.area}` : ''}`} detail={`${formatDate(day.date)}, ${n} ${n === 1 ? 'stop' : 'stops'}`} onPress={() => go(`/trips/${day.tripId}/day/${day.number}`)} /> : null;
+    return day ? (
+      <LinkCard icon="path" title={`Day ${day.number}${day.area ? ` in ${day.area}` : ''}`} detail={`${formatDate(day.date)}, ${n} ${n === 1 ? 'stop' : 'stops'}`} onPress={() => go(`/trips/${day.tripId}/day/${day.number}`)} />
+    ) : null;
   }
   if (card.type === 'expense') {
     const e = data.expenses.find((x) => x.id === card.expenseId);
     if (!e) return <LinkCard icon="receipt" title="This expense is gone" detail="Someone deleted it" />;
     const share = e.shares.find((s) => s.personId === me)?.amount;
-    return <LinkCard icon="receipt" title={`${e.paidBy === me ? 'You' : person(data, e.paidBy).name} paid ${formatYen(e.amount)} for ${e.id === 'e-machiya' ? 'the machiya' : e.title}`} detail={share ? `Your share is ${formatYen(share)}` : 'You are not part of this'} onPress={() => go(`/expenses/${e.id}`)} />;
+    return (
+      <LinkCard
+        icon="receipt"
+        title={`${e.paidBy === me ? 'You' : person(data, e.paidBy).name} paid ${formatYen(e.amount)} for ${e.id === 'e-machiya' ? 'the machiya' : e.title}`}
+        detail={share ? `Your share is ${formatYen(share)}` : 'You are not part of this'}
+        onPress={() => go(`/expenses/${e.id}`)}
+      />
+    );
   }
-  if (card.type === 'photo') return <Image source={{ uri: card.uri }} accessibilityLabel={`Photo from ${name}`} contentFit="cover" style={{ width: '100%', maxWidth: 280, height: 210, borderRadius: radius.r16, backgroundColor: c.surfaceSecondaryHover }} />;
+  if (card.type === 'photo')
+    return <FileImage uri={card.uri} accessibilityLabel={`Photo from ${name}`} contentFit="cover" style={{ width: '100%', maxWidth: 280, height: 210, borderRadius: radius.r16, backgroundColor: c.surfaceSecondaryHover }} />;
   const until = new Date(card.until);
   const on = until > now;
   const place = `${card.lat},${card.lng}`;
-  return <LinkCard icon="navigation-arrow" title={on ? `${name === 'You' ? 'You share' : `${name} shares`} a location` : 'The location is not shared any more'} detail={on ? `Until ${localTime(until)}` : 'It stopped by itself'} onPress={on ? () => openLink(Platform.OS === 'ios' ? `https://maps.apple.com/?q=${encodeURIComponent(name)}&ll=${place}` : `https://www.google.com/maps/search/?api=1&query=${place}`) : undefined} />;
+  return (
+    <LinkCard
+      icon="navigation-arrow"
+      title={on ? `${name === 'You' ? 'You share' : `${name} shares`} a location` : 'The location is not shared any more'}
+      detail={on ? `Until ${localTime(until)}` : 'It stopped by itself'}
+      onPress={on ? () => openLink(Platform.OS === 'ios' ? `https://maps.apple.com/?q=${encodeURIComponent(name)}&ll=${place}` : `https://www.google.com/maps/search/?api=1&query=${place}`) : undefined}
+    />
+  );
 }
 
 /** One line for the list of chats. */

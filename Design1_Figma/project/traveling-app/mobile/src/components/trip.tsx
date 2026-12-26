@@ -20,7 +20,11 @@ const avatarText: Record<number, TextVariant> = { 24: '12B', 32: '12B', 40: '16B
 export function Avatar({ person, size = 40 }: { person: PersonLook; size?: 24 | 32 | 40 | 56 }) {
   const { c } = useTheme();
   return (
-    <View accessible accessibilityLabel={person.name} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: memberColor(c, person.slot), borderWidth: size < 56 ? 2 : 0, borderColor: c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}>
+    <View
+      accessible
+      accessibilityLabel={person.name}
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: memberColor(c, person.slot), borderWidth: size < 56 ? 2 : 0, borderColor: c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}
+    >
       <T v={avatarText[size]} accessibilityRole="none" maxFontSizeMultiplier={1.1}>
         {person.name.slice(0, 1).toUpperCase()}
       </T>
@@ -44,7 +48,11 @@ export function AvatarStack({ people, size = 32 }: { people: PersonLook[]; size?
 export function StationMarker({ top, bottom, day, label }: { top: string; bottom: string; day: number; label?: string }) {
   const { c } = useTheme();
   return (
-    <View accessible accessibilityLabel={label ?? `${top} ${bottom}`} style={{ width: 44, height: 44, borderRadius: radius.r12, borderWidth: 3, borderColor: lineColor(c, day), backgroundColor: c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}>
+    <View
+      accessible
+      accessibilityLabel={label ?? `${top} ${bottom}`}
+      style={{ width: 44, height: 44, borderRadius: radius.r12, borderWidth: 3, borderColor: lineColor(c, day), backgroundColor: c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}
+    >
       <T v="12B" maxFontSizeMultiplier={1} style={{ lineHeight: 15 }}>
         {top}
       </T>
@@ -77,7 +85,14 @@ export function StationSign({ ja, name, date, day, previous, current, next, onPr
   );
   return (
     <View style={{ borderRadius: radius.r8, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfacePrimary, overflow: 'hidden' }}>
-      <Press scale={0.99} disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${onPress ? 'Open ' : ''}${name}, ${date}`} style={{ alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16 }}>
+      <Press
+        scale={0.99}
+        disabled={!onPress}
+        onPress={onPress}
+        accessibilityRole={onPress ? 'button' : 'text'}
+        accessibilityLabel={`${onPress ? 'Open ' : ''}${name}, ${date}`}
+        style={{ alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16 }}
+      >
         <T color="textSecondary" v="16B">
           {ja}
         </T>
@@ -105,7 +120,25 @@ export type NoteTone = 'accent' | 'success' | 'plain';
 const noteColor = { accent: 'textAccent', success: 'textSuccess', plain: 'textSecondary' } as const;
 const noteIcon = { accent: 'iconAccent', success: 'iconSuccess', plain: 'iconSubtle' } as const;
 
-export function RouteStop({ day, stop, name, time, detail, note, last, onPress }: { day: number; stop: number; name: string; time: string; detail?: string; note?: { icon?: IconName; text: string; tone: NoteTone }; last?: boolean; onPress?: () => void }) {
+export function RouteStop({
+  day,
+  stop,
+  name,
+  time,
+  detail,
+  note,
+  last,
+  onPress,
+}: {
+  day: number;
+  stop: number;
+  name: string;
+  time: string;
+  detail?: string;
+  note?: { icon?: IconName; text: string; tone: NoteTone };
+  last?: boolean;
+  onPress?: () => void;
+}) {
   const { c } = useTheme();
   return (
     <Press scale={0.99} onPress={onPress} disabled={!onPress} accessibilityLabel={`Day ${day}, stop ${stop}. ${name}, ${time}. ${detail ?? ''} ${note?.text ?? ''}`} style={{ flexDirection: 'row', gap: 12 }}>
@@ -175,7 +208,12 @@ export function Stamp({ place, kanji, date, ink = 'shu', size = 96, label }: { p
   const line = c[inkLine[ink]];
   const small = { fontSize: 12 * k, lineHeight: 16 * k };
   return (
-    <View accessible accessibilityRole="image" accessibilityLabel={label ?? `Stamp: ${place}, ${date}`} style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 3 * k, borderColor: line, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] }}>
+    <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={label ?? `Stamp: ${place}, ${date}`}
+      style={{ width: size, height: size, borderRadius: size / 2, borderWidth: 3 * k, borderColor: line, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-6deg' }] }}
+    >
       <View style={{ position: 'absolute', width: 84 * k, height: 84 * k, borderRadius: 42 * k, borderWidth: Math.max(1, k), borderColor: line }} />
       <T v="12B" color={inkText[ink]} maxFontSizeMultiplier={1} numberOfLines={1} style={small}>
         {place}
@@ -224,11 +262,35 @@ export function StampLanding({ size = 192, style, ...stamp }: Parameters<typeof 
 }
 
 /** Paper ticket with a tear line. */
-export function TicketCard({ name, ja, when, price, count, unit, stamp, onPress }: { name: string; ja?: string; when: string; price: string; count?: string; unit?: string; stamp?: { place: string; kanji: string; date: string; land?: boolean }; onPress?: () => void }) {
+export function TicketCard({
+  name,
+  ja,
+  when,
+  price,
+  count,
+  unit,
+  stamp,
+  onPress,
+}: {
+  name: string;
+  ja?: string;
+  when: string;
+  price: string;
+  count?: string;
+  unit?: string;
+  stamp?: { place: string; kanji: string; date: string; land?: boolean };
+  onPress?: () => void;
+}) {
   const { c } = useTheme();
   const notch: ViewStyle = { position: 'absolute', right: 80, width: 16, height: 16, borderRadius: 8, backgroundColor: c.surfaceCanvas, borderWidth: 1, borderColor: c.borderSecondary };
   return (
-    <Press scale={0.99} disabled={!onPress} onPress={onPress} accessibilityLabel={`Ticket. ${name}, ${when}, ${price}${count ? `, ${count} ${unit}` : ''}${stamp ? ', paid' : ''}`} style={{ flexDirection: 'row', minHeight: 116, borderRadius: radius.r6, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfaceAccentSubtle, overflow: 'hidden' }}>
+    <Press
+      scale={0.99}
+      disabled={!onPress}
+      onPress={onPress}
+      accessibilityLabel={`Ticket. ${name}, ${when}, ${price}${count ? `, ${count} ${unit}` : ''}${stamp ? ', paid' : ''}`}
+      style={{ flexDirection: 'row', minHeight: 116, borderRadius: radius.r6, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfaceAccentSubtle, overflow: 'hidden' }}
+    >
       <Col flex={1} p={15} justify="space-between" gap={8}>
         <Col>
           <T v="16B">{name}</T>

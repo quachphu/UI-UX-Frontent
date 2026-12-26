@@ -3,11 +3,10 @@ import { EmptyState, Group, ListRow } from '@/components/rows';
 import { Screen, TopBar } from '@/components/screen';
 import { markNoticesRead } from '@/data/actions';
 import { useData, useNow } from '@/data/selectors';
-import { change } from '@/data/store';
+import { change, useStore } from '@/data/store';
 import { daysBetween, formatWhen, localDate } from '@/domain/dates';
 import type { Notice } from '@/domain/types';
 import { go, openTab } from '@/lib/nav';
-import { useStore } from '@/data/store';
 
 /** 4.4 and 4.9 */
 export default function Notifications() {

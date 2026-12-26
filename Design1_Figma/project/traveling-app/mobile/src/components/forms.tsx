@@ -53,7 +53,14 @@ export function ChipPicker<V extends string>({ options, value, onChange, wrap, l
       </Row>
     );
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="radiogroup" accessibilityLabel={label} style={{ marginHorizontal: -16, flexGrow: 0, flexShrink: 0 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, alignItems: 'center' }}>
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
+      style={{ marginHorizontal: -16, flexGrow: 0, flexShrink: 0 }}
+      contentContainerStyle={{ gap: 8, paddingHorizontal: 16, alignItems: 'center' }}
+    >
       {chips}
     </ScrollView>
   );
@@ -161,7 +168,17 @@ export function CodeInput({ value, onChange, letters, error, label, autoFocus = 
           return (
             <View
               key={i}
-              style={{ flex: 1, maxWidth: 52, height: 56, borderRadius: radius.r8, borderWidth: active || error ? 2 : 1, borderColor: error ? c.borderError : active ? c.borderActionPrimary : c.borderTertiary, backgroundColor: c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}
+              style={{
+                flex: 1,
+                maxWidth: 52,
+                height: 56,
+                borderRadius: radius.r8,
+                borderWidth: active || error ? 2 : 1,
+                borderColor: error ? c.borderError : active ? c.borderActionPrimary : c.borderTertiary,
+                backgroundColor: c.surfacePrimary,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
             >
               <T v="24B" accessibilityRole="none" color={error ? 'textError' : 'textPrimary'} maxFontSizeMultiplier={1.2}>
                 {value[i] ?? ''}
@@ -232,7 +249,15 @@ function Toggle({ on }: { on: boolean }) {
 
 export function SwitchRow({ title, detail, on, onChange, disabled }: { title: string; detail?: string; on: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   return (
-    <Press scale={1} disabled={disabled} accessibilityRole="switch" accessibilityLabel={detail ? `${title}. ${detail}` : title} accessibilityState={{ checked: on, disabled: !!disabled }} onPress={() => onChange(!on)} style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 12 }}>
+    <Press
+      scale={1}
+      disabled={disabled}
+      accessibilityRole="switch"
+      accessibilityLabel={detail ? `${title}. ${detail}` : title}
+      accessibilityState={{ checked: on, disabled: !!disabled }}
+      onPress={() => onChange(!on)}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 12 }}
+    >
       <Col gap={2} flex={1}>
         <T v="16B">{title}</T>
         {detail && (
@@ -270,7 +295,17 @@ export function Choice({ title, detail, trailing, selected, onPress, disabled }:
       accessibilityRole="radio"
       accessibilityLabel={[title, trailing, detail].filter(Boolean).join(', ')}
       accessibilityState={{ checked: selected, disabled: !!disabled }}
-      style={{ flexDirection: 'row', gap: 12, padding: selected ? 15 : 16, paddingVertical: selected ? 11 : 12, borderRadius: radius.r12, borderWidth: selected ? 2 : 1, borderColor: selected ? c.borderActionPrimary : c.borderSecondary, backgroundColor: c.surfacePrimary, opacity: disabled ? 0.5 : 1 }}
+      style={{
+        flexDirection: 'row',
+        gap: 12,
+        padding: selected ? 15 : 16,
+        paddingVertical: selected ? 11 : 12,
+        borderRadius: radius.r12,
+        borderWidth: selected ? 2 : 1,
+        borderColor: selected ? c.borderActionPrimary : c.borderSecondary,
+        backgroundColor: c.surfacePrimary,
+        opacity: disabled ? 0.5 : 1,
+      }}
     >
       <Radio on={selected} />
       <Col gap={2} flex={1}>

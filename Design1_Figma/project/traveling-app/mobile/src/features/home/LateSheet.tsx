@@ -47,7 +47,11 @@ export function LateSheet({ stopId, tripId, open, onClose }: { stopId?: string; 
           We move {name} to {toTime(toMinutes(stop.startsAt) + Number(minutes))}
         </T>
         <T v="14R" color={missed ? 'textError' : 'textSecondary'}>
-          {missed ? `You would miss ${missed.title} at ${missed.startsAt}. It is booked, so it does not move.` : after ? `${after.title} ${same ? 'still fits' : 'moves'} ${same ? 'at' : 'to'} ${after.startsAt}. Your group gets one message.` : 'Your group gets one message.'}
+          {missed
+            ? `You would miss ${missed.title} at ${missed.startsAt}. It is booked, so it does not move.`
+            : after
+              ? `${after.title} ${same ? 'still fits' : 'moves'} ${same ? 'at' : 'to'} ${after.startsAt}. Your group gets one message.`
+              : 'Your group gets one message.'}
         </T>
       </Card>
       <Button label="Tell the group" onPress={tell} />

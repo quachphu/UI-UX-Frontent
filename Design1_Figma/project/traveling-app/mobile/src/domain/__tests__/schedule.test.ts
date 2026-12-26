@@ -2,7 +2,18 @@ import { countdown, daysBetween, formatRange, formatShortRange, monthGrid, tripD
 import { bestRoute, checkFit, inOrder, leaveBy, nowAndNext, placeByTime, reorder, runLate } from '../schedule';
 import type { Place, Stop } from '../types';
 
-const s = (id: string, position: number, startsAt: string, minutes: number, x: number, y: number, more: Partial<Stop> = {}): Stop => ({ id, dayId: 'd', position, title: id, startsAt, minutes, detail: '', booked: false, at: { x, y }, ...more });
+const s = (id: string, position: number, startsAt: string, minutes: number, x: number, y: number, more: Partial<Stop> = {}): Stop => ({
+  id,
+  dayId: 'd',
+  position,
+  title: id,
+  startsAt,
+  minutes,
+  detail: '',
+  booked: false,
+  at: { x, y },
+  ...more,
+});
 const day2 = [
   s('kiyomizu', 1, '08:00', 90, 300, 370),
   s('sannenzaka', 2, '09:40', 40, 270, 290, { leg: { mode: 'walk', minutes: 8 } }),
@@ -12,7 +23,13 @@ const day2 = [
 ];
 const place = (more: Partial<Place>): Place => ({ id: 'p', name: 'Place', ja: '', tagline: '', icon: 'house', facts: [], why: '', kind: 'sight', ...more });
 
-test('the same order changes nothing', () => expect(reorder(day2, day2.map((x) => x.id))).toEqual(day2));
+test('the same order changes nothing', () =>
+  expect(
+    reorder(
+      day2,
+      day2.map((x) => x.id),
+    ),
+  ).toEqual(day2));
 
 test('a new order gets new times, and the booked dinner stays', () => {
   const next = reorder(day2, ['kiyomizu', 'soba', 'sannenzaka', 'kenninji', 'dinner']);

@@ -80,7 +80,15 @@ export default function NewVote() {
         </Row>
       )}
       <SwitchRow title="Pick more than one" detail="People can choose several answers" on={multiple} onChange={setMultiple} />
-      {days.length > 0 && <SwitchRow title="Change the plan by itself" detail={times ? 'The winner is the new start time of the day' : 'Works when every answer has a time, like 08:00'} on={plan && times && !multiple} disabled={!times || multiple} onChange={setPlan} />}
+      {days.length > 0 && (
+        <SwitchRow
+          title="Change the plan by itself"
+          detail={times ? 'The winner is the new start time of the day' : 'Works when every answer has a time, like 08:00'}
+          on={plan && times && !multiple}
+          disabled={!times || multiple}
+          onChange={setPlan}
+        />
+      )}
       {planned && (
         <Group title="Which day?" gap={8}>
           <ChipPicker label="Day" options={days.map((d) => ({ value: d.id, label: `Day ${d.number}` }))} value={day} onChange={setDay} />

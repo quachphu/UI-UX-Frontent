@@ -1,9 +1,9 @@
-import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { TextInput } from 'react-native';
 
 import { Button, SmallButton } from '@/components/buttons';
+import { FileImage } from '@/components/FileImage';
 import { ChipPicker, Choice, Input } from '@/components/forms';
 import { ListRow } from '@/components/rows';
 import { Screen, TopBar } from '@/components/screen';
@@ -108,10 +108,15 @@ export default function ExpenseForm() {
       <ChipPicker label="Type" options={kinds} value={kind} onChange={setKind} />
       <Col>
         <ListRow icon="user-circle" title={`Paid by ${payer}`} subtitle="Change who paid" onPress={() => setSheet('payer')} />
-        <ListRow icon="users" title={`Split between ${plural(shares.length || split.people.length, 'person', 'people')}`} subtitle={split.how === 'equal' ? `Equally${amount ? `, ${formatYen(each)} each` : ''}` : split.how === 'amount' ? 'By amount' : 'By person'} onPress={() => setSheet('split')} />
+        <ListRow
+          icon="users"
+          title={`Split between ${plural(shares.length || split.people.length, 'person', 'people')}`}
+          subtitle={split.how === 'equal' ? `Equally${amount ? `, ${formatYen(each)} each` : ''}` : split.how === 'amount' ? 'By amount' : 'By person'}
+          onPress={() => setSheet('split')}
+        />
       </Col>
       <Row gap={12}>
-        {receipt && <Image source={{ uri: receipt }} accessibilityLabel="Receipt" style={{ width: 56, height: 56, borderRadius: 8 }} />}
+        {receipt && <FileImage uri={receipt} accessibilityLabel="Receipt" style={{ width: 56, height: 56, borderRadius: 8 }} />}
         <SmallButton label={receipt ? 'Change the photo' : 'Add a photo of the receipt'} icon="camera" onPress={picker.open} />
       </Row>
     </Screen>

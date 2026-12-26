@@ -10,10 +10,35 @@ import { useTheme } from '@/design/theme';
 import { radius, type ColorName } from '@/design/tokens';
 import { Avatar, type PersonLook } from './trip';
 
-export function ListRow({ icon, title, subtitle, trailing, onPress, caret = true, leading, tone }: { icon?: IconName; title: string; subtitle?: string; trailing?: string; onPress?: () => void; caret?: boolean; leading?: ReactNode; tone?: 'error' }) {
+export function ListRow({
+  icon,
+  title,
+  subtitle,
+  trailing,
+  onPress,
+  caret = true,
+  leading,
+  tone,
+}: {
+  icon?: IconName;
+  title: string;
+  subtitle?: string;
+  trailing?: string;
+  onPress?: () => void;
+  caret?: boolean;
+  leading?: ReactNode;
+  tone?: 'error';
+}) {
   const { c } = useTheme();
   return (
-    <Press scale={0.99} onPress={onPress} disabled={!onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={[title, trailing, subtitle].filter(Boolean).join(', ')} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, minHeight: 64 }}>
+    <Press
+      scale={0.99}
+      onPress={onPress}
+      disabled={!onPress}
+      accessibilityRole={onPress ? 'button' : 'text'}
+      accessibilityLabel={[title, trailing, subtitle].filter(Boolean).join(', ')}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, minHeight: 64 }}
+    >
       {leading ??
         (icon && (
           <View style={{ width: 40, height: 40, borderRadius: radius.r8, backgroundColor: c.surfaceInfoSubtle, alignItems: 'center', justifyContent: 'center' }}>
@@ -206,7 +231,10 @@ export function Progress({ step, of = 4 }: { step: number; of?: number }) {
         const done = i + 1 < step;
         const now = i + 1 === step;
         return (
-          <View key={i} style={{ width: 24, height: 24, borderRadius: 8, borderWidth: 3, borderColor: done || now ? c.lineDay1 : c.borderSecondary, backgroundColor: done ? c.lineDay1 : c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}>
+          <View
+            key={i}
+            style={{ width: 24, height: 24, borderRadius: 8, borderWidth: 3, borderColor: done || now ? c.lineDay1 : c.borderSecondary, backgroundColor: done ? c.lineDay1 : c.surfacePrimary, alignItems: 'center', justifyContent: 'center' }}
+          >
             {done && <Icon name="check" size={14} color="iconOnAction" />}
           </View>
         );

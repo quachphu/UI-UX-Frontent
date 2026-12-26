@@ -80,7 +80,16 @@ export default function DestinationScreen() {
         <Sheet open={open} onClose={() => setOpen(false)} title={`Add ${d.name} to a trip`}>
           {trips.map((t) => {
             const vote = voteOf(t.id);
-            return <Choice key={t.id} title={t.name} detail={vote ? (vote.options.some((o) => o.id === id) ? 'Already in the open vote' : 'Goes into the open vote') : `${formatShortRange(t.start, t.end)}, already has a place`} disabled={!vote} selected={pick === t.id} onPress={() => setPick(t.id)} />;
+            return (
+              <Choice
+                key={t.id}
+                title={t.name}
+                detail={vote ? (vote.options.some((o) => o.id === id) ? 'Already in the open vote' : 'Goes into the open vote') : `${formatShortRange(t.start, t.end)}, already has a place`}
+                disabled={!vote}
+                selected={pick === t.id}
+                onPress={() => setPick(t.id)}
+              />
+            );
           })}
           {canAdd.length > 0 && <Button label={`Add to ${canAdd.find((t) => t.id === pick)?.name ?? 'the trip'}`} onPress={add} />}
           <Button type={canAdd.length ? 'tertiary' : 'primary'} label="Start a new trip" icon="plus" onPress={start} />

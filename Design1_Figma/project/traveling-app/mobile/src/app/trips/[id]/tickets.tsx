@@ -32,7 +32,16 @@ export default function MyTickets() {
           {toPay.map(({ day, stop, place, t }) => {
             const opens = addDays(day.date, -31);
             const due = t.tickets.length ? (place!.payBy ? `due ${shortMonth(place!.payBy)} ${dayOfMonth(place!.payBy)}` : 'open') : `booking opens ${shortMonth(opens)} ${dayOfMonth(opens)}`;
-            return <ListRow key={stop.id} icon={stop.id === 'kd4-museum' ? 'ticket' : place!.icon} title={place!.name} subtitle={`${formatDate(day.date)}, ${due}`} trailing={formatYen(place!.priceEach ?? 0)} onPress={() => go(`/stops/${stop.id}`)} />;
+            return (
+              <ListRow
+                key={stop.id}
+                icon={stop.id === 'kd4-museum' ? 'ticket' : place!.icon}
+                title={place!.name}
+                subtitle={`${formatDate(day.date)}, ${due}`}
+                trailing={formatYen(place!.priceEach ?? 0)}
+                onPress={() => go(`/stops/${stop.id}`)}
+              />
+            );
           })}
         </Group>
       )}

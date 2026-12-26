@@ -54,7 +54,15 @@ export default function Directions() {
       setOff(true);
     }
   };
-  const top = <TopBar title={off ? 'Directions' : `To ${name}`} subtitle={off || !before ? undefined : mode === 'walk' ? `${minutes} min on foot, ${far}` : `${minutes} min by ${mode}`} close fallback={`/stops/${id}`} action={off ? undefined : { icon: 'navigation-arrow', label: 'Use my location', onPress: () => void locate() }} />;
+  const top = (
+    <TopBar
+      title={off ? 'Directions' : `To ${name}`}
+      subtitle={off || !before ? undefined : mode === 'walk' ? `${minutes} min on foot, ${far}` : `${minutes} min by ${mode}`}
+      close
+      fallback={`/stops/${id}`}
+      action={off ? undefined : { icon: 'navigation-arrow', label: 'Use my location', onPress: () => void locate() }}
+    />
+  );
   if (off)
     return (
       <Screen top={top}>

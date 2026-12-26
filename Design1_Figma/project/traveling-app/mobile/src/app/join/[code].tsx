@@ -7,7 +7,7 @@ import { Screen, TopBar } from '@/components/screen';
 import { toast } from '@/components/Toast';
 import { AvatarStack, Photo } from '@/components/trip';
 import type { JoinResult } from '@/data/actions';
-import { findTrip, previewTrip, type TripPreview } from '@/data/join';
+import { findTrip, previewTrip, signInFirst, type TripPreview } from '@/data/join';
 import { photos } from '@/data/photos';
 import { change, useStore } from '@/data/store';
 import { formatRange } from '@/domain/dates';
@@ -21,15 +21,17 @@ export default function Invitation() {
   const { code = '' } = useLocalSearchParams<{ code: string }>();
   const me = useStore((s) => s.me);
   const [found, setFound] = useState<{ result: JoinResult; trip?: TripPreview }>();
+  const locked = signInFirst();
   useEffect(() => {
     let live = true;
     void (async () => {
+      if (locked) return setFound({ result: { ok: false, reason: 'unknown' } });
       const result = await findTrip(code);
       const trip = result.ok ? await previewTrip(code) : undefined;
       if (live) setFound({ result, trip });
     })();
     return () => void (live = false);
-  }, [code]);
+  }, [code, locked]);
   const join = () => {
     change((s) => void (s.pendingInvite = code.toUpperCase()));
     if (me) swap('/join/joining');
@@ -43,7 +45,19 @@ export default function Invitation() {
         <LoadingRow />
       </Screen>
     );
-  const { trip } = found;
+  const { trip, result } = found;
+  if (locked)
+    return (
+      <Screen top={top} bottom={<Button label="Continue" onPress={join} />}>
+        <EmptyState icon="users" title="A friend invited you" text="Sign in with your email first. Then the trip opens by itself." />
+      </Screen>
+    );
+  if (!trip && !result.ok && result.reason === 'offline')
+    return (
+      <Screen top={top}>
+        <EmptyState icon="wifi-slash" title="We could not open the invite" text="Check your internet, then open the invite again. It still works." />
+      </Screen>
+    );
   if (!trip)
     return (
       <Screen

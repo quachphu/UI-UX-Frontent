@@ -30,7 +30,23 @@ export function SortableList({ ids, onOrder, label, row }: Props) {
   );
 }
 
-function SortRow({ id, order, height, count, onOrder, label, children }: { id: string; order: SharedValue<string[]>; height: number; count: number; onOrder: (ids: string[]) => void; label: string; children: (handle: ReactNode) => ReactNode }) {
+function SortRow({
+  id,
+  order,
+  height,
+  count,
+  onOrder,
+  label,
+  children,
+}: {
+  id: string;
+  order: SharedValue<string[]>;
+  height: number;
+  count: number;
+  onOrder: (ids: string[]) => void;
+  label: string;
+  children: (handle: ReactNode) => ReactNode;
+}) {
   const reduced = useReducedMotion();
   const held = useSharedValue(false);
   const y = useSharedValue(order.get().indexOf(id) * height);
@@ -98,7 +114,5 @@ function SortRow({ id, order, height, count, onOrder, label, children }: { id: s
       </View>
     </GestureDetector>
   );
-  return (
-    <Animated.View style={[{ position: 'absolute', left: 0, right: 0, height, paddingBottom: 8, shadowColor: '#000', shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }, move]}>{children(handle)}</Animated.View>
-  );
+  return <Animated.View style={[{ position: 'absolute', left: 0, right: 0, height, paddingBottom: 8, shadowColor: '#000', shadowRadius: 12, shadowOffset: { width: 0, height: 4 } }, move]}>{children(handle)}</Animated.View>;
 }

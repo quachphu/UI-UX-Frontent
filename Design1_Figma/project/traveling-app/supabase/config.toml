@@ -1,0 +1,34 @@
+# Settings for the Supabase CLI. Commands: ../ARCHITECTURE.md, "Backend".
+project_id = "tomotabi"
+
+[api]
+enabled = true
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "tomotabi://"
+additional_redirect_urls = ["tomotabi://**", "exp://**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 600
+max_frequency = "60s"
+
+[auth.email.template.magic_link]
+subject = "{{ .Token }} is your Tomotabi code"
+content_path = "./supabase/templates/code.html"
+
+[auth.email.template.confirmation]
+subject = "{{ .Token }} is your Tomotabi code"
+content_path = "./supabase/templates/code.html"

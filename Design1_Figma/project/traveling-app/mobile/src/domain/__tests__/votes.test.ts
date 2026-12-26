@@ -6,7 +6,11 @@ const vote: Vote = { id: 'v', tripId: 't', kind: 'destination', question: '', mu
 const cast = (list: [string, string][]) => list.reduce<Ballot[]>((all, [p, o]) => castBallot(vote, all, p, o), []);
 
 test('one vote for each person, and it can change', () => {
-  const b = cast([['mai', 'nikko'], ['mai', 'kanazawa'], ['kenji', 'kanazawa']]);
+  const b = cast([
+    ['mai', 'nikko'],
+    ['mai', 'kanazawa'],
+    ['kenji', 'kanazawa'],
+  ]);
   expect(b).toHaveLength(2);
   expect(tally(vote, b)[0]).toMatchObject({ option: { id: 'kanazawa' }, voters: ['mai', 'kenji'] });
 });
@@ -22,8 +26,25 @@ test('several answers, when the vote allows it', () => {
   expect(castBallot(many, b, 'mai', 'nikko')).toHaveLength(1);
 });
 test('decided, tied and empty', () => {
-  expect(result(vote, cast([['a', 'nikko'], ['b', 'nikko'], ['c', 'kanazawa']]))).toMatchObject({ status: 'decided', winner: { id: 'nikko' } });
-  expect(result(vote, cast([['a', 'nikko'], ['c', 'kanazawa']]))).toMatchObject({ status: 'tied', options: [{ id: 'kanazawa' }, { id: 'nikko' }] });
+  expect(
+    result(
+      vote,
+      cast([
+        ['a', 'nikko'],
+        ['b', 'nikko'],
+        ['c', 'kanazawa'],
+      ]),
+    ),
+  ).toMatchObject({ status: 'decided', winner: { id: 'nikko' } });
+  expect(
+    result(
+      vote,
+      cast([
+        ['a', 'nikko'],
+        ['c', 'kanazawa'],
+      ]),
+    ),
+  ).toMatchObject({ status: 'tied', options: [{ id: 'kanazawa' }, { id: 'nikko' }] });
   expect(result(vote, [])).toEqual({ status: 'empty' });
   expect(removeBallots(cast([['a', 'nikko']]), 'v', 'a')).toEqual([]);
 });

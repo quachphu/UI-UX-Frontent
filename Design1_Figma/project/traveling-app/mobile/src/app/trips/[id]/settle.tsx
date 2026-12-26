@@ -84,7 +84,14 @@ export default function SettleUp() {
       </T>
       <Col>
         {transfers.map((t) => (
-          <TransferRow key={t.from + t.to} data={data} transfer={t} me={me} detail={why(t.to)} right={t.from === me ? <SmallButton type="primary" label={`Pay ${formatYen(t.amount)}`} onPress={() => go(`/settle/${t.to}?trip=${id}`)} /> : <T v="14B">{formatYen(t.amount)}</T>} />
+          <TransferRow
+            key={t.from + t.to}
+            data={data}
+            transfer={t}
+            me={me}
+            detail={why(t.to)}
+            right={t.from === me ? <SmallButton type="primary" label={`Pay ${formatYen(t.amount)}`} onPress={() => go(`/settle/${t.to}?trip=${id}`)} /> : <T v="14B">{formatYen(t.amount)}</T>}
+          />
         ))}
       </Col>
       <T v="14R" color="textTertiary">

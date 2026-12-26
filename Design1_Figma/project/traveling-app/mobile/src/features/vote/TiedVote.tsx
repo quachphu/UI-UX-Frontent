@@ -45,10 +45,20 @@ export function TiedVote({ view, vote }: { view: TripView; vote: Vote }) {
   };
   return (
     <Screen tab="plan" top={<TopBar title={trip.name} subtitle="Vote closed" />}>
-      <Banner kind="warning" title={`${numbers[tied.length] ?? tied.length} places have ${plural(each, 'vote')}`} detail={may ? `${joinNames(organizers)} ${organizers.length > 1 ? 'are organizers' : 'are the organizer'}, so you can decide.` : 'The organizers decide what happens now.'} />
+      <Banner
+        kind="warning"
+        title={`${numbers[tied.length] ?? tied.length} places have ${plural(each, 'vote')}`}
+        detail={may ? `${joinNames(organizers)} ${organizers.length > 1 ? 'are organizers' : 'are the organizer'}, so you can decide.` : 'The organizers decide what happens now.'}
+      />
       <T v="24B">How do you want to break the tie?</T>
       <Choice title="Vote again" detail={`Only ${joinNames(tied.map((d) => d.name))}, for 24 hours`} selected={how === 'again'} onPress={() => setHow('again')} disabled={!may} />
-      <Choice title="Pick the cheaper place" detail={byPrice[1] ? `${byPrice[0]!.name}, ${formatYen(byPrice[1].priceEach - byPrice[0]!.priceEach)} less each` : ''} selected={how === 'cheaper'} onPress={() => setHow('cheaper')} disabled={!may} />
+      <Choice
+        title="Pick the cheaper place"
+        detail={byPrice[1] ? `${byPrice[0]!.name}, ${formatYen(byPrice[1].priceEach - byPrice[0]!.priceEach)} less each` : ''}
+        selected={how === 'cheaper'}
+        onPress={() => setHow('cheaper')}
+        disabled={!may}
+      />
       <Choice title="Organizers decide" detail={`${joinNames(organizers)} ${organizers.length > 1 ? 'both have to agree' : 'choose'}`} selected={how === 'organizers'} onPress={() => setHow('organizers')} disabled={!may} />
       <AvatarStack people={people.filter((p) => votes.some((b) => b.personId === p.id))} />
       {absent.length > 0 && (

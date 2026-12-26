@@ -33,10 +33,30 @@ export default function NewCard() {
   return (
     <Screen top={<TopBar title="Add a card" close fallback="/profile/cards" />} bottom={<Button label="Save card" onPress={save} />}>
       {gateway.test && <Banner kind="info" title="This is a test" detail="Do not type a real card. Use 4242 4242 4242 4242, any later date and any code." />}
-      <Input label="Card number" value={number} onChangeText={(t) => setNumber(groupDigits(t))} keyboardType="number-pad" autoComplete="cc-number" textContentType="creditCardNumber" placeholder="1234 5678 9012 3456" error={tried && badNumber ? 'Check the number. One digit looks wrong' : undefined} />
+      <Input
+        label="Card number"
+        value={number}
+        onChangeText={(t) => setNumber(groupDigits(t))}
+        keyboardType="number-pad"
+        autoComplete="cc-number"
+        textContentType="creditCardNumber"
+        placeholder="1234 5678 9012 3456"
+        error={tried && badNumber ? 'Check the number. One digit looks wrong' : undefined}
+      />
       <Row gap={12} align="flex-start">
         <Input style={{ flex: 1 }} label="Ends" value={ends} onChangeText={(t) => setEnds(formatEnds(t))} keyboardType="number-pad" autoComplete="cc-exp" placeholder="08 / 29" error={tried && badEnds ? 'Use a later month' : undefined} />
-        <Input style={{ flex: 1 }} label="Code" value={code} onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" autoComplete="cc-csc" secureTextEntry placeholder="123" helper="3 digits on the back" error={tried && badCode ? 'Type the 3 digits' : undefined} />
+        <Input
+          style={{ flex: 1 }}
+          label="Code"
+          value={code}
+          onChangeText={(t) => setCode(t.replace(/\D/g, '').slice(0, 4))}
+          keyboardType="number-pad"
+          autoComplete="cc-csc"
+          secureTextEntry
+          placeholder="123"
+          helper="3 digits on the back"
+          error={tried && badCode ? 'Type the 3 digits' : undefined}
+        />
       </Row>
       <Row gap={8} align="flex-start">
         <Icon name="shield-check" size={20} color="iconSuccess" />

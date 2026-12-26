@@ -1,12 +1,10 @@
 import { useMemo, useSyncExternalStore } from 'react';
 
-import { daysBetween, localDate } from '@/domain/dates';
-import { balances, budgetState, settle, total } from '@/domain/money';
+import { daysBetween, dayOfMonth, formatDate, localDate, shortMonth } from '@/domain/dates';
+import { balances, budgetState, formatYen, settle, total } from '@/domain/money';
 import { inOrder } from '@/domain/schedule';
 import type { Checkout, Day, Id, Person, Place, Stop, Ticket, Trip } from '@/domain/types';
 import type { IconName } from '@/design/icon-paths';
-import { formatYen } from '@/domain/money';
-import { formatDate, shortMonth, dayOfMonth } from '@/domain/dates';
 import { places } from './sample/places';
 import { person, roleOf, type Data } from './state';
 import { now, useStore } from './store';
@@ -24,6 +22,8 @@ export function useNow(): Date {
   const shift = useStore((s) => s.clockShift);
   const t = useSyncExternalStore(
     (tell) => {
+      // A screen that opens later must not start with an old time.
+      if (Date.now() - stamp > 1000) stamp = Date.now();
       const timer = setInterval(() => {
         stamp = Date.now();
         tell();
@@ -33,7 +33,7 @@ export function useNow(): Date {
     () => stamp,
     () => stamp,
   );
-  return useMemo(() => new Date(Math.max(t, Date.now()) + shift), [t, shift]);
+  return useMemo(() => new Date(t + shift), [t, shift]);
 }
 
 export const placeOf = (stop: Stop | undefined): Place | undefined => (stop?.placeId ? places[stop.placeId] : undefined);
@@ -128,7 +128,13 @@ export function todos(data: Data, view: TripView, me: Id, openPayment?: Checkout
   for (const t of unpaidTickets(data, trip.id, me)) {
     const stop = data.stops.find((s) => s.id === t.stopId);
     const p = placeOf(stop);
-    if (stop) out.push({ icon: 'ticket', title: `Pay for your ${p?.id === 'museum' ? 'museum' : stop.title} ticket`, detail: `${formatYen(t.price)}, due ${p?.payBy ? `${shortMonth(p.payBy)} ${dayOfMonth(p.payBy)}` : formatDate(trip.start)}`, href: `/stops/${stop.id}` });
+    if (stop)
+      out.push({
+        icon: 'ticket',
+        title: `Pay for your ${p?.id === 'museum' ? 'museum' : stop.title} ticket`,
+        detail: `${formatYen(t.price)}, due ${p?.payBy ? `${shortMonth(p.payBy)} ${dayOfMonth(p.payBy)}` : formatDate(trip.start)}`,
+        href: `/stops/${stop.id}`,
+      });
   }
   const other = openTrips(data).find((t) => t.id !== trip.id && t.status === 'choosing');
   if (other) {
@@ -144,7 +150,11 @@ export function todos(data: Data, view: TripView, me: Id, openPayment?: Checkout
   const first = view.days[0];
   if (trip.status === 'planned' && first && trip.id !== 'kyoto-spring') {
     const has = data.stops.some((s) => s.dayId === first.id);
-    out.push(has ? { icon: 'path', title: `See day 1 in ${first.area}`, detail: first.summary || 'Your first day, planned together', href: `/trips/${trip.id}/day/1` } : { icon: 'path', title: `Plan day 1 in ${first.area}`, detail: 'Add a stop, or let us suggest a day', href: `/trips/${trip.id}/day/1` });
+    out.push(
+      has
+        ? { icon: 'path', title: `See day 1 in ${first.area}`, detail: first.summary || 'Your first day, planned together', href: `/trips/${trip.id}/day/1` }
+        : { icon: 'path', title: `Plan day 1 in ${first.area}`, detail: 'Add a stop, or let us suggest a day', href: `/trips/${trip.id}/day/1` },
+    );
   }
   if (trip.id !== 'kyoto-spring') out.push({ icon: 'wallet', title: 'Budget', detail: trip.budgetEach ? `${formatYen(trip.budgetEach)} each to spend` : 'Not set yet', href: `/trips/${trip.id}/budget` });
   return out;
@@ -167,5 +177,4 @@ export function unread(data: Data, chatId: Id, me: Id): number {
 }
 
 /** Trips that two people are both in, the newest first. */
-export const tripsWith = (data: Data, me: Id, personId: Id): Trip[] =>
-  data.trips.filter((t) => [me, personId].every((id) => data.members.some((m) => m.tripId === t.id && m.personId === id))).sort((a, b) => b.start.localeCompare(a.start));
+export const tripsWith = (data: Data, me: Id, personId: Id): Trip[] => data.trips.filter((t) => [me, personId].every((id) => data.members.some((m) => m.tripId === t.id && m.personId === id))).sort((a, b) => b.start.localeCompare(a.start));

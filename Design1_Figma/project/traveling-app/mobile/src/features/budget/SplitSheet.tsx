@@ -37,7 +37,19 @@ export function SplitSheet({ open, onClose, people, me, amount, paidBy, value, o
   const each = s.how === 'equal' && s.people.length ? Math.floor(amount / s.people.length) : 0;
   return (
     <Sheet open={open} onClose={onClose} title="Who shares this?" gap={12}>
-      <ChipPicker label="How to split" wrap options={[{ value: 'equal', label: 'Equally' }, { value: 'amount', label: 'By amount' }, { value: 'parts', label: 'By person' }] as const} value={s.how} onChange={(how) => setS({ ...s, how })} />
+      <ChipPicker
+        label="How to split"
+        wrap
+        options={
+          [
+            { value: 'equal', label: 'Equally' },
+            { value: 'amount', label: 'By amount' },
+            { value: 'parts', label: 'By person' },
+          ] as const
+        }
+        value={s.how}
+        onChange={(how) => setS({ ...s, how })}
+      />
       {s.how === 'parts' && (
         <T v="14R" color="textTertiary">
           Give someone 2 parts when they pay for two people.
@@ -63,7 +75,15 @@ export function SplitSheet({ open, onClose, people, me, amount, paidBy, value, o
           const row = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 } as const;
           if (s.how === 'equal')
             return (
-              <Press key={p.id} scale={1} accessibilityRole="checkbox" accessibilityLabel={`${name}, ${share ? formatYen(share) : 'not included'}`} accessibilityState={{ checked: on }} style={row} onPress={() => setS({ ...s, people: on ? s.people.filter((x) => x !== p.id) : people.map((x) => x.id).filter((x) => x === p.id || s.people.includes(x)) })}>
+              <Press
+                key={p.id}
+                scale={1}
+                accessibilityRole="checkbox"
+                accessibilityLabel={`${name}, ${share ? formatYen(share) : 'not included'}`}
+                accessibilityState={{ checked: on }}
+                style={row}
+                onPress={() => setS({ ...s, people: on ? s.people.filter((x) => x !== p.id) : people.map((x) => x.id).filter((x) => x === p.id || s.people.includes(x)) })}
+              >
                 {text}
                 <Checkbox on={on} />
               </Press>
@@ -79,17 +99,39 @@ export function SplitSheet({ open, onClose, people, me, amount, paidBy, value, o
                   placeholder="¥0"
                   placeholderTextColor={c.textTertiary}
                   keyboardType="number-pad"
-                  style={{ width: 112, minHeight: 44, borderWidth: 1, borderColor: c.borderTertiary, borderRadius: radius.r8, backgroundColor: c.surfacePrimary, color: c.textPrimary, fontFamily: fonts.B, fontSize: 16, textAlign: 'right', paddingHorizontal: 12 }}
+                  style={{
+                    width: 112,
+                    minHeight: 44,
+                    borderWidth: 1,
+                    borderColor: c.borderTertiary,
+                    borderRadius: radius.r8,
+                    backgroundColor: c.surfacePrimary,
+                    color: c.textPrimary,
+                    fontFamily: fonts.B,
+                    fontSize: 16,
+                    textAlign: 'right',
+                    paddingHorizontal: 12,
+                  }}
                 />
               ) : (
                 <Row gap={4}>
-                  <Press accessibilityLabel={`One part less for ${name}`} disabled={!parts} onPress={() => setS({ ...s, parts: { ...s.parts, [p.id]: parts - 1 } })} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: parts ? 1 : 0.4 }}>
+                  <Press
+                    accessibilityLabel={`One part less for ${name}`}
+                    disabled={!parts}
+                    onPress={() => setS({ ...s, parts: { ...s.parts, [p.id]: parts - 1 } })}
+                    style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', opacity: parts ? 1 : 0.4 }}
+                  >
                     <Icon name="minus" size={20} />
                   </Press>
                   <T v="16B" center style={{ minWidth: 20 }}>
                     {parts}
                   </T>
-                  <Press accessibilityLabel={`One part more for ${name}`} disabled={parts > 8} onPress={() => setS({ ...s, parts: { ...s.parts, [p.id]: parts + 1 } })} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+                  <Press
+                    accessibilityLabel={`One part more for ${name}`}
+                    disabled={parts > 8}
+                    onPress={() => setS({ ...s, parts: { ...s.parts, [p.id]: parts + 1 } })}
+                    style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+                  >
                     <Icon name="plus" size={20} />
                   </Press>
                 </Row>

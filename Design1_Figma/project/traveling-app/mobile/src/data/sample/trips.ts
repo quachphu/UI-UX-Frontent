@@ -22,12 +22,36 @@ const bus = (minutes: number): Leg => ({ mode: 'bus', minutes });
 type Row = [placeId: string | null, title: string | null, time: string, minutes: number, detail: string, x: number, y: number, leg?: Leg, more?: Partial<Stop>];
 
 const makeStops = (dayId: string, rows: Row[]): Stop[] =>
-  rows.map(([placeId, title, startsAt, minutes, detail, x, y, leg, more], i) => ({ id: `${dayId}-${placeId ?? i + 1}`, dayId, position: i + 1, placeId: placeId ?? undefined, title: title ?? places[placeId!]!.name, startsAt, minutes, detail, booked: false, at: { x, y }, leg, ...more }));
+  rows.map(([placeId, title, startsAt, minutes, detail, x, y, leg, more], i) => ({
+    id: `${dayId}-${placeId ?? i + 1}`,
+    dayId,
+    position: i + 1,
+    placeId: placeId ?? undefined,
+    title: title ?? places[placeId!]!.name,
+    startsAt,
+    minutes,
+    detail,
+    booked: false,
+    at: { x, y },
+    leg,
+    ...more,
+  }));
 const gate = (yen: string): Partial<Stop> => ({ note: { icon: 'ticket', text: `¥${yen} each at the gate`, tone: 'plain' } });
 const pick = (n: number): Partial<Stop> => ({ note: { icon: 'fork-knife', text: `Group pick, ${n} votes`, tone: 'success' } });
 
 const five = (me: string) => [me, 'kenji', 'priya', 'tomas', 'elise'];
-const equal = (id: string, tripId: string, title: string, category: Expense['category'], amount: number, paidBy: string, at: string, me: string, note?: string): Expense => ({ id, tripId, title, category, amount, paidBy, split: 'equal', shares: splitEqually(amount, five(me), paidBy), at, note });
+const equal = (id: string, tripId: string, title: string, category: Expense['category'], amount: number, paidBy: string, at: string, me: string, note?: string): Expense => ({
+  id,
+  tripId,
+  title,
+  category,
+  amount,
+  paidBy,
+  split: 'equal',
+  shares: splitEqually(amount, five(me), paidBy),
+  at,
+  note,
+});
 const say = (id: string, chatId: string, from: string, at: string, text?: string, card?: Message['card']): Message => ({ id, chatId, from, at, text, card, state: 'sent' });
 const ago = (now: Date, days: number, time: string) => {
   const d = new Date(now.getTime() - days * 86_400_000);
@@ -48,7 +72,21 @@ export function kyotoTrip(me: string, now: Date): TripBundle {
   const id = 'kyoto-spring';
   const day = (number: number, date: string, area: string, ja: string, summary: string): Day => ({ id: `kd${number}`, tripId: id, number, date, area, ja, summary });
   const role = (personId: string, r: Member['role']): Member => ({ tripId: id, personId, role: r, joinedAt: ago(now, 6, '10:00') });
-  const vote: Vote = { id: 'v-day2', tripId: id, kind: 'question', question: 'When do we start day 2?', multiple: false, changesPlan: true, dayId: 'kd2', closesAt: ahead(now, 1, '21:00'), status: 'open', options: [{ id: 'early', label: '08:00, before the crowds', startsAt: '08:00' }, { id: 'late', label: '10:00, slow morning', startsAt: '10:00' }] };
+  const vote: Vote = {
+    id: 'v-day2',
+    tripId: id,
+    kind: 'question',
+    question: 'When do we start day 2?',
+    multiple: false,
+    changesPlan: true,
+    dayId: 'kd2',
+    closesAt: ahead(now, 1, '21:00'),
+    status: 'open',
+    options: [
+      { id: 'early', label: '08:00, before the crowds', startsAt: '08:00' },
+      { id: 'late', label: '10:00, slow morning', startsAt: '10:00' },
+    ],
+  };
   return {
     trip: { id, code: 'KY0403', name: 'Kyoto in spring', ja: '京都', start: '2027-04-03', end: '2027-04-07', budgetEach: 90_000, warnAt: 0.8, status: 'planned', destinationId: 'kyoto', photo: 'kyoto', createdBy: 'kenji' },
     members: [role(me, 'organizer'), role('kenji', 'organizer'), role('priya', 'traveler'), role('tomas', 'traveler'), role('elise', 'traveler')],
@@ -101,7 +139,17 @@ export function kyotoTrip(me: string, now: Date): TripBundle {
       { voteId: vote.id, personId: 'tomas', optionId: 'early' },
       { voteId: vote.id, personId: 'elise', optionId: 'late' },
     ],
-    tickets: five(me).map((personId) => ({ id: `tk-museum-${personId}`, stopId: 'kd4-museum', tripId: id, personId, price: 1500, paidBy: personId === 'kenji' ? 'kenji' : null, status: personId === 'kenji' ? ('paid' as const) : ('held' as const), freeCancelUntil: '2027-03-30', code: `UMEKOJI-${personId.toUpperCase()}-0406` })),
+    tickets: five(me).map((personId) => ({
+      id: `tk-museum-${personId}`,
+      stopId: 'kd4-museum',
+      tripId: id,
+      personId,
+      price: 1500,
+      paidBy: personId === 'kenji' ? 'kenji' : null,
+      status: personId === 'kenji' ? ('paid' as const) : ('held' as const),
+      freeCancelUntil: '2027-03-30',
+      code: `UMEKOJI-${personId.toUpperCase()}-0406`,
+    })),
     expenses: [
       equal('e-machiya', id, 'Machiya stay, 4 nights', 'Stay', 168_000, 'kenji', ago(now, 4, '20:10'), me, 'Booking receipt | PDF, added by Kenji\n4 nights, Apr 3 to Apr 7 | Check in from 15:00'),
       equal('e-train', id, 'Shinkansen, 5 seats', 'Trains', 70_850, me, ago(now, 4, '20:30'), me),
@@ -136,11 +184,18 @@ export const onTheRoad = (me: string): Expense[] => {
 
 export function nikkoTrip(me: string, now: Date): TripBundle {
   const id = 'nikko-autumn';
-  const half = (amount: number) => [{ personId: me, amount }, { personId: 'tomas', amount }];
+  const half = (amount: number) => [
+    { personId: me, amount },
+    { personId: 'tomas', amount },
+  ];
   return {
     trip: { id, code: 'NK1114', name: 'Nikko in autumn', ja: '日光', start: '2026-11-14', end: '2026-11-15', budgetEach: 40_000, warnAt: 0.8, status: 'done', destinationId: 'nikko', photo: 'nikko', createdBy: 'tomas' },
     members: five(me).map((personId) => ({ tripId: id, personId, role: personId === 'tomas' ? 'organizer' : 'traveler', joinedAt: '2026-10-01T09:00:00.000Z' })),
-    days: [], stops: [], votes: [], ballots: [], tickets: [],
+    days: [],
+    stops: [],
+    votes: [],
+    ballots: [],
+    tickets: [],
     expenses: [
       { id: 'e-bus', tripId: id, title: 'Bus to Kegon Falls', category: 'Trains', amount: 2400, paidBy: 'tomas', split: 'amount', shares: half(1200), at: '2026-11-14T09:00:00.000Z' },
       { id: 'e-nikko', tripId: id, title: 'Lunch at the lake', category: 'Food', amount: 4000, paidBy: 'tomas', split: 'amount', shares: half(2000), at: '2026-11-14T12:00:00.000Z' },
@@ -158,15 +213,32 @@ export function summerTrip(me: string, now: Date): TripBundle {
     trip: { id, code: 'SU0723', name: 'Summer trip', ja: '夏', start: '2027-07-23', end: '2027-07-25', budgetEach: 80_000, warnAt: 0.8, status: 'choosing', destinationId: null, photo: 'kanazawa', createdBy: me },
     members: five(me).map((personId) => ({ tripId: id, personId, role: personId === me || personId === 'kenji' ? 'organizer' : 'traveler', joinedAt: ago(now, 5, '12:00') })),
     days: emptyDays(id, ['2027-07-23', '2027-07-24', '2027-07-25']),
-    stops: [], tickets: [], expenses: [], payments: [],
+    stops: [],
+    tickets: [],
+    expenses: [],
+    payments: [],
     votes: [vote],
     ballots: [me, 'kenji', 'priya'].map((personId) => ({ voteId: vote.id, personId, optionId: 'kanazawa' })).concat({ voteId: vote.id, personId: 'elise', optionId: 'naoshima' }),
     chat: { id, tripId: id, readAt: now.toISOString() },
-    messages: [say('s1', id, 'kenji', ago(now, 4, '10:02'), 'Where should we go in July?'), say('s2', id, me, ago(now, 4, '10:10'), 'I put 3 places up for a vote.'), say('s3', id, 'priya', ago(now, 4, '10:31'), 'Old streets and gardens for me, please.')],
+    messages: [
+      say('s1', id, 'kenji', ago(now, 4, '10:02'), 'Where should we go in July?'),
+      say('s2', id, me, ago(now, 4, '10:10'), 'I put 3 places up for a vote.'),
+      say('s3', id, 'priya', ago(now, 4, '10:31'), 'Old streets and gardens for me, please.'),
+    ],
   };
 }
 
-export const destinationVote = (id: string, tripId: string, ids: string[], closesAt: string): Vote => ({ id, tripId, kind: 'destination', question: 'Where should we go?', multiple: false, changesPlan: true, closesAt, status: 'open', options: ids.map((d) => ({ id: d, label: d, destinationId: d })) });
+export const destinationVote = (id: string, tripId: string, ids: string[], closesAt: string): Vote => ({
+  id,
+  tripId,
+  kind: 'destination',
+  question: 'Where should we go?',
+  multiple: false,
+  changesPlan: true,
+  closesAt,
+  status: 'open',
+  options: ids.map((d) => ({ id: d, label: d, destinationId: d })),
+});
 export const emptyDays = (tripId: string, dates: string[], area = '', ja = ''): Day[] => dates.map((date, i) => ({ id: `${tripId}-d${i + 1}`, tripId, number: i + 1, date, area, ja, summary: '' }));
 
 /** "Suggest a day for us" in Kanazawa: 7.8. */

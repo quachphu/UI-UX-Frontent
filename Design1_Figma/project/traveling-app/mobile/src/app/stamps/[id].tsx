@@ -31,10 +31,18 @@ export default function StampScreen() {
   const date = stamp.date.length > 4 ? formatStampDate(stamp.date) : stamp.date;
   const lines = [
     { label: 'Collected', value: at ? `${formatDate(localDate(at))}, ${at.getFullYear()} at ${localTime(at)}` : `In ${stamp.date}` },
-    ...(trip ? [{ label: 'Trip', value: `${trip.name}${day ? `, day ${day.number}` : ''}` }, { label: 'Stamp', value: `${mine.indexOf(stamp) + 1} of ${all} on this trip` }] : [{ label: 'Trip', value: 'Before Tomotabi' }]),
+    ...(trip
+      ? [
+          { label: 'Trip', value: `${trip.name}${day ? `, day ${day.number}` : ''}` },
+          { label: 'Stamp', value: `${mine.indexOf(stamp) + 1} of ${all} on this trip` },
+        ]
+      : [{ label: 'Trip', value: 'Before Tomotabi' }]),
   ];
   return (
-    <Screen testID="stamp" top={<TopBar title="Stamp" fallback="/profile" action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`I collected the stamp of ${place?.name ?? stamp.place} (${stamp.kanji}), ${date}.`) }} />}>
+    <Screen
+      testID="stamp"
+      top={<TopBar title="Stamp" fallback="/profile" action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`I collected the stamp of ${place?.name ?? stamp.place} (${stamp.kanji}), ${date}.`) }} />}
+    >
       <Col gap={24} align="center" style={{ paddingVertical: 24 }}>
         <Stamp size={192} place={stamp.place} kanji={stamp.kanji} date={date} ink={stamp.ink} />
         <T v="24B" center>

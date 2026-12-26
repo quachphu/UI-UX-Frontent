@@ -11,6 +11,7 @@ import { cardName } from '@/data/payments';
 import { useData, useMe } from '@/data/selectors';
 import { useStore } from '@/data/store';
 import { signOutCloud } from '@/data/cloud/auth';
+import { flush } from '@/data/cloud/sync';
 import { Card, Col, Row } from '@/design/layout';
 import { Press } from '@/design/Press';
 import { T } from '@/design/Text';
@@ -30,6 +31,11 @@ export default function Profile() {
   const signedIn = useStore((s) => !!s.me);
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(false);
+  const leave = async () => {
+    await flush();
+    await signOutCloud();
+    signOut();
+  };
   if (!signedIn) return null;
   const { stamps } = data;
   const shown = all ? stamps : stamps.slice(0, FIRST);
@@ -49,8 +55,7 @@ export default function Profile() {
             label="Sign out"
             testID="sign-out"
             onPress={() => {
-              void signOutCloud();
-              signOut();
+              void leave();
             }}
           />
           <Button type="secondary" label="Stay signed in" onPress={() => setOpen(false)} />

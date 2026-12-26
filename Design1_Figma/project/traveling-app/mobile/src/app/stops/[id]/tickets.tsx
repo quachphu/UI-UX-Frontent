@@ -117,7 +117,21 @@ export default function GetTickets() {
                 <View>
                   <Avatar person={p} />
                   {on && (
-                    <View style={{ position: 'absolute', right: -4, bottom: -4, width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: c.surfaceCanvas, backgroundColor: paid ? c.surfaceSuccess : c.actionPrimary, alignItems: 'center', justifyContent: 'center' }}>
+                    <View
+                      style={{
+                        position: 'absolute',
+                        right: -4,
+                        bottom: -4,
+                        width: 20,
+                        height: 20,
+                        borderRadius: 10,
+                        borderWidth: 2,
+                        borderColor: c.surfaceCanvas,
+                        backgroundColor: paid ? c.surfaceSuccess : c.actionPrimary,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                    >
                       <Icon name="check" size={12} color="iconOnAction" />
                     </View>
                   )}

@@ -57,10 +57,27 @@ export default function AddStop() {
   const found = q.trim() ? searchPlaces(Object.values(places), q).filter(right) : [];
   const way = near ? onTheWay.map((x) => ({ ...x, p: places[x.placeId]! })).filter((x) => right(x.p) && safe(x.p)) : [];
   const saved = near ? savedByGroup.map((x) => ({ ...x, p: places[x.placeId]! })).filter((x) => right(x.p) && safe(x.p)) : [];
-  const others = !near ? Object.values(places).filter((p) => (view.trip.destinationId === 'kanazawa') === ['omicho', 'kenrokuen', 'higashichaya'].includes(p.id)).filter(right).filter(safe).slice(0, 6) : [];
+  const others = !near
+    ? Object.values(places)
+        .filter((p) => (view.trip.destinationId === 'kanazawa') === ['omicho', 'kenrokuen', 'higashichaya'].includes(p.id))
+        .filter(right)
+        .filter(safe)
+        .slice(0, 6)
+    : [];
 
   const name = own ? title.trim() : (picked?.name ?? '');
-  const draft = (startsAt: string): Stop => ({ id: 'new', dayId: day.id, position: 0, placeId: picked?.id, title: name, startsAt, minutes, detail: '', booked: false, at: spots.find((s) => s.placeId === picked?.id)?.at ?? { x: 232, y: 266 } });
+  const draft = (startsAt: string): Stop => ({
+    id: 'new',
+    dayId: day.id,
+    position: 0,
+    placeId: picked?.id,
+    title: name,
+    startsAt,
+    minutes,
+    detail: '',
+    booked: false,
+    at: spots.find((s) => s.placeId === picked?.id)?.at ?? { x: 232, y: 266 },
+  });
   const free = freeSlots(stops, draft('10:00'), own ? undefined : picked, weekday(day.date));
   const custom = slot === 'custom' || !free.length;
   const at = custom ? time : (slot ?? free[0]!.startsAt);
@@ -98,7 +115,13 @@ export default function AddStop() {
           </T>
           {own && <Input label="Name of the place" value={title} onChangeText={setTitle} maxLength={60} placeholder="Pottery shop" />}
           {free.map((s) => (
-            <Choice key={s.startsAt} title={s.after ? `After ${s.after.title.replace(/^Lunch at /, '')}, ${s.startsAt}` : `Start at ${s.startsAt}`} detail={s.extra ? `Adds ${s.extra} min on the way` : 'Fits into the free time'} selected={!custom && at === s.startsAt} onPress={() => setSlot(s.startsAt)} />
+            <Choice
+              key={s.startsAt}
+              title={s.after ? `After ${s.after.title.replace(/^Lunch at /, '')}, ${s.startsAt}` : `Start at ${s.startsAt}`}
+              detail={s.extra ? `Adds ${s.extra} min on the way` : 'Fits into the free time'}
+              selected={!custom && at === s.startsAt}
+              onPress={() => setSlot(s.startsAt)}
+            />
           ))}
           <Choice title="Another time" detail={free.length ? 'Choose it yourself' : 'We found no free time that fits by itself'} selected={custom} onPress={() => setSlot('custom')} />
           {custom && (
@@ -106,7 +129,13 @@ export default function AddStop() {
               <T v="14R" color="textSecondary">
                 Start time
               </T>
-              <Stepper value={time} lessLabel="15 minutes earlier" moreLabel="15 minutes later" onLess={() => setTime(toTime(Math.max(5 * 60, toMinutes(time) - 15)))} onMore={() => setTime(toTime(Math.min(23 * 60, toMinutes(time) + 15)))} />
+              <Stepper
+                value={time}
+                lessLabel="15 minutes earlier"
+                moreLabel="15 minutes later"
+                onLess={() => setTime(toTime(Math.max(5 * 60, toMinutes(time) - 15)))}
+                onMore={() => setTime(toTime(Math.min(23 * 60, toMinutes(time) + 15)))}
+              />
             </Card>
           )}
           <Card>

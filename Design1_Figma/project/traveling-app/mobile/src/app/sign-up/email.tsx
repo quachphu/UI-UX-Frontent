@@ -8,8 +8,6 @@ import { T } from '@/design/Text';
 import { validEmail } from '@/domain/email';
 import { go } from '@/lib/nav';
 
-
-
 /** 1.2 */
 export default function Email() {
   const [email, setEmail] = useState('');

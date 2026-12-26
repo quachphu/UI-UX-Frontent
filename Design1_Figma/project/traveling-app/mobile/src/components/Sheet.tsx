@@ -99,7 +99,10 @@ function SheetBody({ open, onClose, onGone, title, gap, children }: Props & { on
       <KeyboardAvoidingView behavior="padding" enabled={Platform.OS !== 'web'} pointerEvents="box-none" style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Animated.View
           onLayout={(e) => height.set(e.nativeEvent.layout.height)}
-          style={[{ width: '100%', maxWidth: 600, alignSelf: 'center', maxHeight: screen * 0.9, backgroundColor: c.surfaceCanvas, borderTopLeftRadius: radius.r24, borderTopRightRadius: radius.r24, paddingBottom: Math.max(insets.bottom, 16) }, move]}
+          style={[
+            { width: '100%', maxWidth: 600, alignSelf: 'center', maxHeight: screen * 0.9, backgroundColor: c.surfaceCanvas, borderTopLeftRadius: radius.r24, borderTopRightRadius: radius.r24, paddingBottom: Math.max(insets.bottom, 16) },
+            move,
+          ]}
         >
           <GestureDetector gesture={pan}>
             <View collapsable={false}>

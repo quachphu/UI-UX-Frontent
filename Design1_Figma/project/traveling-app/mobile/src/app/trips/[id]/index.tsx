@@ -31,7 +31,11 @@ export default function TripOverview() {
   const tickets = data.tickets.filter((t) => t.tripId === trip.id).length;
   const stay = data.stops.find((s) => dayIds.includes(s.dayId) && s.note?.icon === 'bed');
   return (
-    <Screen tab="plan" testID="trip" top={<TopBar title={trip.name} subtitle={`${formatDate(trip.start)} to ${formatDate(trip.end)}`} fallback="/plan" action={{ icon: 'gear', label: 'Trip settings', onPress: () => go(`/trips/${id}/settings`) }} />}>
+    <Screen
+      tab="plan"
+      testID="trip"
+      top={<TopBar title={trip.name} subtitle={`${formatDate(trip.start)} to ${formatDate(trip.end)}`} fallback="/plan" action={{ icon: 'gear', label: 'Trip settings', onPress: () => go(`/trips/${id}/settings`) }} />}
+    >
       <Photo source={photos[trip.photo]} height={120} />
       <Row justify="space-between" gap={8}>
         <Press onPress={() => go(`/trips/${id}/people`)} accessibilityLabel={`${plural(people.length, 'person', 'people')}. See people`} hitSlop={6} style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
@@ -43,7 +47,13 @@ export default function TripOverview() {
       {days.length > 0 && (
         <Group title="Days">
           {days.map((d) => (
-            <Press key={d.id} scale={0.99} accessibilityLabel={`Day ${d.number}, ${d.area}. ${d.summary}`} onPress={() => go(`/trips/${id}/day/${d.number}`)} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 }}>
+            <Press
+              key={d.id}
+              scale={0.99}
+              accessibilityLabel={`Day ${d.number}, ${d.area}. ${d.summary}`}
+              onPress={() => go(`/trips/${id}/day/${d.number}`)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10 }}
+            >
               <StationMarker day={d.number} top={shortMonth(d.date)} bottom={String(dayOfMonth(d.date))} />
               <Col flex={1}>
                 <Row gap={8}>

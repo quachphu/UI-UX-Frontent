@@ -25,11 +25,31 @@ import { go } from '@/lib/nav';
 import { joinNames, plural } from '@/lib/words';
 
 const labels: Record<string, { text: string; x: number; y: number; soft?: boolean }[]> = {
-  kd1: [{ text: 'Kyoto Station', x: 90, y: 488 }, { text: 'Shijo', x: 18, y: 366 }, { text: 'Yasaka Shrine', x: 214, y: 244 }],
-  kd2: [{ text: 'Kamo River', x: 112, y: 292, soft: true }, { text: 'Gion', x: 186, y: 140 }, { text: 'Pontocho', x: 8, y: 136 }, { text: 'Maruyama Park', x: 234, y: 80, soft: true }],
-  kd3: [{ text: 'Bamboo grove', x: 40, y: 146 }, { text: 'Hozu River', x: 272, y: 290 }, { text: 'Torokko Station', x: 232, y: 472 }],
-  kd4: [{ text: 'Kyoto Station', x: 276, y: 134 }, { text: 'Umekoji Park', x: 90, y: 362 }, { text: 'Toji', x: 300, y: 430 }],
-  kd5: [{ text: 'Nishiki Market', x: 88, y: 88 }, { text: 'Kyoto Station', x: 88, y: 448 }],
+  kd1: [
+    { text: 'Kyoto Station', x: 90, y: 488 },
+    { text: 'Shijo', x: 18, y: 366 },
+    { text: 'Yasaka Shrine', x: 214, y: 244 },
+  ],
+  kd2: [
+    { text: 'Kamo River', x: 112, y: 292, soft: true },
+    { text: 'Gion', x: 186, y: 140 },
+    { text: 'Pontocho', x: 8, y: 136 },
+    { text: 'Maruyama Park', x: 234, y: 80, soft: true },
+  ],
+  kd3: [
+    { text: 'Bamboo grove', x: 40, y: 146 },
+    { text: 'Hozu River', x: 272, y: 290 },
+    { text: 'Torokko Station', x: 232, y: 472 },
+  ],
+  kd4: [
+    { text: 'Kyoto Station', x: 276, y: 134 },
+    { text: 'Umekoji Park', x: 90, y: 362 },
+    { text: 'Toji', x: 300, y: 430 },
+  ],
+  kd5: [
+    { text: 'Nishiki Market', x: 88, y: 88 },
+    { text: 'Kyoto Station', x: 88, y: 448 },
+  ],
 };
 const hints: Record<string, { title?: string; text: string }> = {
   kd1: { title: '{km} km after the bus', text: 'Bags go to the machiya first, so you walk to dinner with free hands.' },
@@ -60,7 +80,14 @@ export function DayMap({ day, stops, trip, viewSwitch, onList, canEdit }: { day:
       fixed
       tab="plan"
       testID="day-map"
-      top={<TopBar title={day.area || trip.name} subtitle={`Day ${day.number}, ${formatDate(day.date)}`} onBack={onList} action={{ icon: 'arrow-square-out', label: 'Open in Maps', onPress: () => openInMaps(`${stops[0]!.title}, ${day.area}`) }} />}
+      top={
+        <TopBar
+          title={day.area || trip.name}
+          subtitle={`Day ${day.number}, ${formatDate(day.date)}`}
+          onBack={onList}
+          action={{ icon: 'arrow-square-out', label: 'Open in Maps', onPress: () => openInMaps(`${stops[0]!.title}, ${day.area}`) }}
+        />
+      }
     >
       <View style={{ flex: 1, minHeight: 200 }}>
         <MapView day={day.number} stops={stops} labels={labels[day.id]} onStop={(id) => go(`/stops/${id}`)} />

@@ -26,7 +26,10 @@ export default function Explore() {
   const vote = data.votes.find((v) => v.tripId === choosing?.id && v.kind === 'destination' && v.status === 'open');
   const budget = choosing?.budgetEach ?? 80_000;
   const shelves: { title: string; cards: Card[] }[] = [
-    { title: `Fits a ${formatYen(budget)} budget`, cards: destinationList.filter((d) => d.priceEach <= budget && d.id !== 'kyoto').map((d) => ({ name: d.name, detail: cardLine[d.id] ?? d.line, photo: d.photo, href: `/destinations/${d.id}` })) },
+    {
+      title: `Fits a ${formatYen(budget)} budget`,
+      cards: destinationList.filter((d) => d.priceEach <= budget && d.id !== 'kyoto').map((d) => ({ name: d.name, detail: cardLine[d.id] ?? d.line, photo: d.photo, href: `/destinations/${d.id}` })),
+    },
     {
       title: 'By the sea',
       cards: [
@@ -53,7 +56,14 @@ export default function Explore() {
         </Row>
         <SearchBar placeholder="Search places, food or areas" onPress={() => go('/explore/search')} />
       </Col>
-      {choosing && vote && <ListRow icon="users" title={`${choosing.name} vote is open`} subtitle={`${vote.options.length} places, closes ${shortMonth(vote.closesAt)} ${dayOfMonth(vote.closesAt.slice(0, 10))}`} onPress={() => go(`/trips/${choosing.id}/vote`)} />}
+      {choosing && vote && (
+        <ListRow
+          icon="users"
+          title={`${choosing.name} vote is open`}
+          subtitle={`${vote.options.length} places, closes ${shortMonth(vote.closesAt)} ${dayOfMonth(vote.closesAt.slice(0, 10))}`}
+          onPress={() => go(`/trips/${choosing.id}/vote`)}
+        />
+      )}
       {shelves.map(
         (s) =>
           s.cards.length > 0 && (

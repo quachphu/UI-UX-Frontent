@@ -8,6 +8,7 @@ import { Screen, TopBar } from '@/components/screen';
 import { toast } from '@/components/Toast';
 import { startAccount } from '@/data/actions';
 import { checkCode, cloudReady, sendCode } from '@/data/cloud/auth';
+import { arrive } from '@/data/cloud/sync';
 import { read } from '@/data/store';
 import { Row } from '@/design/layout';
 import { T } from '@/design/Text';
@@ -34,8 +35,13 @@ export default function Code() {
       startAccount(email);
     } else {
       const r = await checkCode(email, value);
-      if (!r.ok) return fail();
+      if (!r.ok) {
+        if (r.wrong) return fail();
+        setCode('');
+        return void toast(r.message ?? 'Try again', { problem: true });
+      }
       startAccount(email, 'cloud', r.id!);
+      await arrive();
     }
     swap(read().onboarded ? '/' : '/sign-up/name');
   };

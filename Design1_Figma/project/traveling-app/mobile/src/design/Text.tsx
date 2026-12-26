@@ -21,14 +21,7 @@ type Props = TextProps & { v?: TextVariant; color?: ColorName; center?: boolean;
 export function T({ v = '16R', color = 'textPrimary', tint, center, style, ...rest }: Props) {
   const { c } = useTheme();
   const large = Number(v.slice(0, -1)) >= 20;
-  return (
-    <RNText
-      maxFontSizeMultiplier={large ? 1.5 : 2}
-      accessibilityRole={large ? 'header' : undefined}
-      {...rest}
-      style={[textStyle(v), { color: tint ?? c[color] }, center && { textAlign: 'center' }, style]}
-    />
-  );
+  return <RNText maxFontSizeMultiplier={large ? 1.5 : 2} accessibilityRole={large ? 'header' : undefined} {...rest} style={[textStyle(v), { color: tint ?? c[color] }, center && { textAlign: 'center' }, style]} />;
 }
 
 /** The browser draws its own box around a field. Our fields have their own. */

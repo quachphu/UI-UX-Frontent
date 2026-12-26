@@ -7,6 +7,7 @@ import { ListRow } from '@/components/rows';
 import { Sheet } from '@/components/Sheet';
 import { toast } from '@/components/Toast';
 import { Avatar } from '@/components/trip';
+import { keepFile } from '@/data/files';
 import { useStore } from '@/data/store';
 
 export type Picked = { uri: string; name: string };
@@ -20,7 +21,7 @@ export function useFilePicker(onPick: (file: Picked) => void, opts: { files?: bo
     if (!allowed.granted) return toast('Turn on the camera in the phone settings', { problem: true });
     const r = camera ? await ImagePicker.launchCameraAsync({ quality: 0.7 }) : await ImagePicker.launchImageLibraryAsync({ quality: 0.7, mediaTypes: ['images'] });
     const a = r.canceled ? undefined : r.assets[0];
-    if (a) onPick({ uri: a.uri, name: a.fileName ?? 'Photo' });
+    if (a) onPick({ uri: keepFile(a.uri, a.fileName ?? 'photo.jpg'), name: a.fileName ?? 'Photo' });
   };
   const file = async () => {
     setOpen(false);
@@ -28,7 +29,7 @@ export function useFilePicker(onPick: (file: Picked) => void, opts: { files?: bo
     const a = r.canceled ? undefined : r.assets[0];
     if (!a) return;
     if ((a.size ?? 0) > 20 * 1024 * 1024) return toast('The file is larger than 20 MB', { problem: true });
-    onPick({ uri: a.uri, name: a.name });
+    onPick({ uri: keepFile(a.uri, a.name), name: a.name });
   };
   const sheet = (
     <Sheet open={open} onClose={() => setOpen(false)} title={opts.title ?? 'Add a photo or file'} gap={4}>

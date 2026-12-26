@@ -5,7 +5,6 @@ import { Input } from '@/components/forms';
 import { Screen, TopBar } from '@/components/screen';
 import { toast } from '@/components/Toast';
 import { saveMe } from '@/data/actions';
-import { keepFile } from '@/data/files';
 import { useMe } from '@/data/selectors';
 import { useStore } from '@/data/store';
 import { Col, Row } from '@/design/layout';
@@ -20,7 +19,7 @@ export default function Personal() {
   const [name, setName] = useState(me.name);
   const [phone, setPhone] = useState(profile.phone);
   const [birthday, setBirthday] = useState(profile.birthday);
-  const { sheet, open } = usePicture((uri) => saveMe({ photo: keepFile(uri, 'photo.jpg') }));
+  const { sheet, open } = usePicture((uri) => saveMe({ photo: uri }));
   const badDay = !!birthday && !/^(19|20)\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(birthday);
   const badPhone = !!phone && phone.replace(/\D/g, '').length < 7;
   return (
@@ -51,7 +50,16 @@ export default function Personal() {
       </Row>
       <Input label="Name" value={name} onChangeText={setName} maxLength={40} helper="What your groups call you" autoComplete="name-given" />
       <Input label="Email" value={profile.email} editable={false} helper="You sign in with this. Write to support to change it" />
-      <Input label="Phone" value={phone} onChangeText={setPhone} keyboardType="phone-pad" autoComplete="tel" placeholder="Add a phone number" helper="Only for restaurants when you book" error={badPhone ? 'This number is too short' : undefined} />
+      <Input
+        label="Phone"
+        value={phone}
+        onChangeText={setPhone}
+        keyboardType="phone-pad"
+        autoComplete="tel"
+        placeholder="Add a phone number"
+        helper="Only for restaurants when you book"
+        error={badPhone ? 'This number is too short' : undefined}
+      />
       <Input
         label="Birthday"
         value={birthday}

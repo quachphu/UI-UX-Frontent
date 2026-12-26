@@ -68,7 +68,13 @@ export default function Chats() {
     items.map(({ chat, title, last, n }) => {
       const line = preview(data, last, me, !!chat.personId);
       return (
-        <Press key={chat.id} scale={0.99} onPress={() => go(`/chats/${chat.id}`)} accessibilityLabel={`${title}. ${line}${n ? `. ${n} new` : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 64 }}>
+        <Press
+          key={chat.id}
+          scale={0.99}
+          onPress={() => go(`/chats/${chat.id}`)}
+          accessibilityLabel={`${title}. ${line}${n ? `. ${n} new` : ''}`}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 64 }}
+        >
           {mark(chat)}
           <Col flex={1}>
             <T v="16B">{title}</T>

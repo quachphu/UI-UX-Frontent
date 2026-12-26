@@ -10,7 +10,7 @@ import { Screen, TopBar } from '@/components/screen';
 import { Sheet } from '@/components/Sheet';
 import { toast } from '@/components/Toast';
 import { setProfile } from '@/data/actions';
-import { dropFile, keepFile } from '@/data/files';
+import { dropFile } from '@/data/files';
 import type { Profile } from '@/data/state';
 import { newId, useStore } from '@/data/store';
 import { Icon, type IconName } from '@/design/Icon';
@@ -40,7 +40,9 @@ export default function Documents() {
   const [phone, setPhone] = useState('');
   const picker = useFilePicker((f) => {
     const pdf = /\.pdf$/i.test(f.name);
-    setProfile((p) => void p.documents.push({ id: newId(), ...adding, title: adding.kind === 'other' ? f.name.replace(/\.\w+$/, '') : adding.title, detail: `${pdf ? 'PDF' : 'Photo'}, added ${formatDate(localDate(new Date()))}`, uri: keepFile(f.uri, f.name) }));
+    setProfile(
+      (p) => void p.documents.push({ id: newId(), ...adding, title: adding.kind === 'other' ? f.name.replace(/\.\w+$/, '') : adding.title, detail: `${pdf ? 'PDF' : 'Photo'}, added ${formatDate(localDate(new Date()))}`, uri: f.uri }),
+    );
     toast('Saved on this phone');
   });
   const add = (x: { kind: Doc['kind']; title: string }) => {
@@ -83,7 +85,19 @@ export default function Documents() {
                 This is a sample without a file.
               </T>
             )}
-            {shown?.kind === 'contact' && <Button label="Call" onPress={() => void Linking.openURL(`tel:${shown.detail.split(', ').at(-1)?.replace(/[^\d+]/g, '')}`)} />}
+            {shown?.kind === 'contact' && (
+              <Button
+                label="Call"
+                onPress={() =>
+                  void Linking.openURL(
+                    `tel:${shown.detail
+                      .split(', ')
+                      .at(-1)
+                      ?.replace(/[^\d+]/g, '')}`,
+                  )
+                }
+              />
+            )}
             {pdf && Platform.OS === 'ios' && <Button label="Open the PDF" icon="arrow-square-out" onPress={() => void Share.share({ url: shown!.uri! })} />}
             <Button
               type="secondary"

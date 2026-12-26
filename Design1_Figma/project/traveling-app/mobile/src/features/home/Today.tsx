@@ -67,7 +67,14 @@ export function Today({ view, me, onLate }: { view: TripView; me: string; onLate
       {later.length > 0 && (
         <Group title="Later today">
           {later.map((s) => (
-            <ListRow key={s.id} icon={placeOf(s)?.kind === 'food' ? 'fork-knife' : 'ticket'} title={s.title} subtitle={stopNote(data, s, me)?.text ?? placeOf(s)?.facts[0]?.value ?? s.detail} trailing={s.startsAt} onPress={() => go(`/stops/${s.id}`)} />
+            <ListRow
+              key={s.id}
+              icon={placeOf(s)?.kind === 'food' ? 'fork-knife' : 'ticket'}
+              title={s.title}
+              subtitle={stopNote(data, s, me)?.text ?? placeOf(s)?.facts[0]?.value ?? s.detail}
+              trailing={s.startsAt}
+              onPress={() => go(`/stops/${s.id}`)}
+            />
           ))}
         </Group>
       )}

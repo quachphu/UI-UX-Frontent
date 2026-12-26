@@ -3,13 +3,12 @@ import { useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/buttons';
 import { Choice } from '@/components/forms';
-import { ListRow } from '@/components/rows';
+import { ListRow, Line } from '@/components/rows';
 import { Sheet } from '@/components/Sheet';
 import { appleCard, cardEnded, cardEnds, cardName, gateway } from '@/data/payments';
 import { useStore } from '@/data/store';
 import { Card } from '@/design/layout';
 import { T } from '@/design/Text';
-import { Line } from '@/components/rows';
 import type { PayCard } from '@/domain/types';
 import { formatYen } from '@/domain/money';
 import { go } from '@/lib/nav';

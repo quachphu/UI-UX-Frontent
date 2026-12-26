@@ -43,7 +43,10 @@ export default function TripSettings() {
   const booked = data.stops.some((s) => dayIds.has(s.dayId) && s.booked);
   const debt = transfers.find((t) => t.from === me || t.to === me);
   const ticket = data.tickets.some((t) => t.tripId === id && t.personId === me && t.status === 'paid');
-  const mayGo = canLeave(data.members.filter((m) => m.tripId === id), me);
+  const mayGo = canLeave(
+    data.members.filter((m) => m.tripId === id),
+    me,
+  );
   const close = () => setSheet(undefined);
   const flip = (list: 'mutedTrips' | 'offlineTrips') => setPrefs((p) => void (p[list] = p[list].includes(id) ? p[list].filter((x) => x !== id) : [...p[list], id]));
   const newDates = range.start !== trip.start || range.end !== trip.end;
@@ -107,7 +110,13 @@ export default function TripSettings() {
             {!mayGo ? (
               <Banner kind="warning" title="You are the only organizer" detail="Make someone else an organizer first, under People and roles." />
             ) : (
-              debt && <Banner kind="warning" title={debt.to === me ? `${person(data, debt.from).name} still owes you ${formatYen(debt.amount)}` : `You still owe ${person(data, debt.to).name} ${formatYen(debt.amount)}`} detail="You can leave now and settle later." />
+              debt && (
+                <Banner
+                  kind="warning"
+                  title={debt.to === me ? `${person(data, debt.from).name} still owes you ${formatYen(debt.amount)}` : `You still owe ${person(data, debt.to).name} ${formatYen(debt.amount)}`}
+                  detail="You can leave now and settle later."
+                />
+              )
             )}
             <T v="14R" color="textSecondary">
               {people.length === 1 ? 'Nobody else is on this trip, so it is deleted.' : `${ticket ? 'Ask for a refund of your ticket first, if you want one. ' : ''}Your votes stay, and the group keeps the plan.`}

@@ -150,7 +150,13 @@ export default function PersonScreen() {
       />
       <Group title="Trips together">
         {together.map((t) => (
-          <ListRow key={t.id} icon="suitcase-rolling" title={t.name} subtitle={t.status === 'done' ? `${shortMonth(t.start)} ${t.start.slice(0, 4)}` : `${formatShortRange(t.start, t.end)}, ${t.start.slice(0, 4)}`} onPress={() => go(`/trips/${t.id}`)} />
+          <ListRow
+            key={t.id}
+            icon="suitcase-rolling"
+            title={t.name}
+            subtitle={t.status === 'done' ? `${shortMonth(t.start)} ${t.start.slice(0, 4)}` : `${formatShortRange(t.start, t.end)}, ${t.start.slice(0, 4)}`}
+            onPress={() => go(`/trips/${t.id}`)}
+          />
         ))}
       </Group>
     </Screen>

@@ -129,7 +129,8 @@ export type Checkout = {
   state: 'working' | 'unknown';
 } & ({ kind: 'tickets'; stopId: Id; forIds: Id[] } | { kind: 'settle'; tripId: Id; to: Id });
 
-export type MessageCard = { type: 'vote'; voteId: Id } | { type: 'stop'; stopId: Id } | { type: 'day'; dayId: Id } | { type: 'expense'; expenseId: Id } | { type: 'location'; until: string; lat: number; lng: number } | { type: 'photo'; uri: string };
+export type MessageCard =
+  { type: 'vote'; voteId: Id } | { type: 'stop'; stopId: Id } | { type: 'day'; dayId: Id } | { type: 'expense'; expenseId: Id } | { type: 'location'; until: string; lat: number; lng: number } | { type: 'photo'; uri: string };
 export type Message = { id: Id; chatId: Id; from: Id; text?: string; card?: MessageCard; at: string; state: 'waiting' | 'sent' | 'failed' };
 /** A trip chat has the id of its trip. A chat between two people has a personId. */
 export type Chat = { id: Id; tripId?: Id; personId?: Id; readAt?: string; muted?: boolean };

@@ -29,7 +29,7 @@ export const cardName = (card: PayCard) => (card.last4 ? `${card.brand} ending i
 export const cardEnds = (card: PayCard) => {
   const [m, y] = card.ends.split('/').map((x) => x.trim());
   return `${months[Number(m) - 1]?.slice(0, 3) ?? ''} 20${y}`;
-}
+};
 
 export const cardEnded = (card: PayCard, today: Date) => {
   const [m, y] = card.ends.split('/').map((x) => Number(x.trim()));

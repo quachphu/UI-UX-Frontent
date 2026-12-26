@@ -31,7 +31,7 @@ import { go } from '@/lib/nav';
 import { report } from '@/lib/report';
 import { plural } from '@/lib/words';
 
-type Row = { key: string; day?: string; m?: Message; first?: boolean; seen?: boolean };
+type Item = { key: string; day?: string; m?: Message; first?: boolean; seen?: boolean };
 
 function Bubble({ m, mine, name }: { m: Message; mine: boolean; name?: string }) {
   const { c } = useTheme();
@@ -43,7 +43,17 @@ function Bubble({ m, mine, name }: { m: Message; mine: boolean; name?: string })
         </T>
       )}
       {m.text && (
-        <View style={{ maxWidth: '85%', paddingVertical: 8, paddingHorizontal: 12, borderRadius: radius.r16, borderTopLeftRadius: mine ? radius.r16 : radius.r4, borderBottomRightRadius: mine ? radius.r4 : radius.r16, backgroundColor: mine ? c.actionPrimary : c.surfacePrimary }}>
+        <View
+          style={{
+            maxWidth: '85%',
+            paddingVertical: 8,
+            paddingHorizontal: 12,
+            borderRadius: radius.r16,
+            borderTopLeftRadius: mine ? radius.r16 : radius.r4,
+            borderBottomRightRadius: mine ? radius.r4 : radius.r16,
+            backgroundColor: mine ? c.actionPrimary : c.surfacePrimary,
+          }}
+        >
           <T color={mine ? 'textOnAction' : 'textPrimary'} selectable>
             {m.text}
           </T>
@@ -106,7 +116,7 @@ export default function ChatScreen() {
   }, [chat?.tripId]);
   const today = localDate(now);
   const rows = useMemo(() => {
-    const out: Row[] = [];
+    const out: Item[] = [];
     let day = '';
     let before = '';
     messages.forEach((m, i) => {
@@ -154,14 +164,25 @@ export default function ChatScreen() {
     }
   };
   const days = trip ? daysOf(data, trip.id) : [];
-  const stops = days.flatMap((d) => stopsOfDay(data, d.id).filter((s) => s.placeId).map((s) => ({ d, s })));
+  const stops = days.flatMap((d) =>
+    stopsOfDay(data, d.id)
+      .filter((s) => s.placeId)
+      .map((s) => ({ d, s })),
+  );
   const wishes = savedPlaces.map((s) => places[s.id]).filter((p) => !!p);
   const subtitle = !online ? 'You are offline' : trip ? plural(tripPeople(data, trip.id, me).length, 'person', 'people') : `${plural(tripsWith(data, me, chat.personId!).length, 'trip')} together`;
   return (
     <Screen
       fixed
       testID="chat"
-      top={<TopBar title={title} subtitle={subtitle} fallback="/chat" action={trip ? { icon: 'map-trifold', label: 'Open the plan', onPress: () => go(`/trips/${trip.id}`) } : { icon: 'user-circle', label: `See ${title}`, onPress: () => go(`/people/${chat.personId}`) }} />}
+      top={
+        <TopBar
+          title={title}
+          subtitle={subtitle}
+          fallback="/chat"
+          action={trip ? { icon: 'map-trifold', label: 'Open the plan', onPress: () => go(`/trips/${trip.id}`) } : { icon: 'user-circle', label: `See ${title}`, onPress: () => go(`/people/${chat.personId}`) }}
+        />
+      }
       bottom={
         mayWrite ? (
           <Row gap={4} align="flex-end" style={{ marginHorizontal: -8, marginVertical: -4 }}>
@@ -179,7 +200,20 @@ export default function ChatScreen() {
               onSubmitEditing={submit}
               submitBehavior="submit"
               returnKeyType="send"
-              style={{ flex: 1, minHeight: 44, maxHeight: 120, borderRadius: 22, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 11, backgroundColor: c.surfaceSecondary, color: c.textPrimary, fontFamily: fonts.R, fontSize: 16, ...noOutline }}
+              style={{
+                flex: 1,
+                minHeight: 44,
+                maxHeight: 120,
+                borderRadius: 22,
+                paddingHorizontal: 16,
+                paddingTop: 11,
+                paddingBottom: 11,
+                backgroundColor: c.surfaceSecondary,
+                color: c.textPrimary,
+                fontFamily: fonts.R,
+                fontSize: 16,
+                ...noOutline,
+              }}
             />
             <IconButton icon="paper-plane-right" label="Send" testID="send" disabled={!text.trim()} onPress={submit} />
           </Row>
@@ -231,19 +265,21 @@ export default function ChatScreen() {
             {stops.map(({ d, s }) => (
               <ListRow key={s.id} icon={places[s.placeId!]?.icon ?? 'map-pin'} title={places[s.placeId!]?.name ?? s.title} subtitle={`Day ${d.number}, ${s.startsAt}`} caret={false} onPress={() => share({ type: 'stop', stopId: s.id })} />
             ))}
-            {wishes.filter((p) => !stops.some(({ s }) => s.placeId === p.id)).map((p) => (
-              <ListRow
-                key={p.id}
-                icon={p.icon}
-                title={p.name}
-                subtitle="From your saved places"
-                caret={false}
-                onPress={() => {
-                  setSheet(undefined);
-                  send(id, `What about ${p.name} (${p.ja})? ${p.tagline}.`, undefined, online);
-                }}
-              />
-            ))}
+            {wishes
+              .filter((p) => !stops.some(({ s }) => s.placeId === p.id))
+              .map((p) => (
+                <ListRow
+                  key={p.id}
+                  icon={p.icon}
+                  title={p.name}
+                  subtitle="From your saved places"
+                  caret={false}
+                  onPress={() => {
+                    setSheet(undefined);
+                    send(id, `What about ${p.name} (${p.ja})? ${p.tagline}.`, undefined, online);
+                  }}
+                />
+              ))}
             {!stops.length && !wishes.length && <T color="textSecondary">Add a stop to the plan first.</T>}
           </Sheet>
           <Sheet open={sheet === 'day'} onClose={() => setSheet(undefined)} title="Share a day" gap={0}>

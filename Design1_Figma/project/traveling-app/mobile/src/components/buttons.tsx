@@ -54,11 +54,7 @@ export function SmallButton({ label, type = 'secondary', icon, disabled, style, 
       {...rest}
       disabled={disabled}
       pressedStyle={look.down && { backgroundColor: c[look.down] }}
-      style={[
-        { minHeight: 36, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.r8, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
-        look.bg && { backgroundColor: c[look.bg] },
-        style,
-      ]}
+      style={[{ minHeight: 36, paddingVertical: 8, paddingHorizontal: 16, borderRadius: radius.r8, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' }, look.bg && { backgroundColor: c[look.bg] }, style]}
     >
       {icon && <Icon name={icon} size={16} color={look.icon} />}
       <T v="14B" color={disabled ? 'textPrimaryDisabled' : look.text}>
@@ -72,12 +68,7 @@ export function SmallButton({ label, type = 'secondary', icon, disabled, style, 
 export function RoundButton({ icon, label, ...rest }: Omit<PressProps, 'children'> & { icon: IconName; label: string }) {
   const { c } = useTheme();
   return (
-    <Press
-      accessibilityLabel={label}
-      {...rest}
-      scale={0.92}
-      style={[{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }, rest.style]}
-    >
+    <Press accessibilityLabel={label} {...rest} scale={0.92} style={[{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }, rest.style]}>
       <Icon name={icon} tint={icon.endsWith('-fill') ? c.surfaceAccent : c.iconOnImage} />
     </Press>
   );

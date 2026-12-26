@@ -41,7 +41,17 @@ export default function People() {
     const text = role !== 'organizer' && p.foodNeeds[0] ? `${p.foodNeeds[0]}, ${does}` : does;
     return text[0]!.toUpperCase() + text.slice(1);
   };
-  const rows = (role: Role) => as(role).map((p) => <PersonRow key={p.id} person={p} title={p.id === me ? 'You' : p.name} detail={line(p, role)} right={p.id === me ? undefined : <Icon name="caret-right" size={16} color="iconSubtle" />} onPress={p.id === me ? () => go('/profile/personal') : () => go(`/people/${p.id}?trip=${id}`)} />);
+  const rows = (role: Role) =>
+    as(role).map((p) => (
+      <PersonRow
+        key={p.id}
+        person={p}
+        title={p.id === me ? 'You' : p.name}
+        detail={line(p, role)}
+        right={p.id === me ? undefined : <Icon name="caret-right" size={16} color="iconSubtle" />}
+        onPress={p.id === me ? () => go('/profile/personal') : () => go(`/people/${p.id}?trip=${id}`)}
+      />
+    ));
   const since = (i: Invite) => {
     const n = daysBetween(localDate(new Date(i.createdAt)), today);
     return n <= 0 ? 'Invited today' : n === 1 ? 'Invited yesterday' : `Invited ${n} days ago`;

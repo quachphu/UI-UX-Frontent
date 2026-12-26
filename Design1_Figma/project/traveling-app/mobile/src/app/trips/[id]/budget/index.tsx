@@ -38,7 +38,11 @@ export default function Budget() {
   if (!expenses.length)
     return (
       <Screen tab="plan" testID="budget" top={top}>
-        <EmptyState icon="wallet" title={trip.budgetEach ? `${formatYen(trip.budgetEach)} each to spend` : 'No budget yet'} text={`Add the first thing you pay for. We split it ${plural(people.length, 'way')} and keep track of who owes what.`}>
+        <EmptyState
+          icon="wallet"
+          title={trip.budgetEach ? `${formatYen(trip.budgetEach)} each to spend` : 'No budget yet'}
+          text={`Add the first thing you pay for. We split it ${plural(people.length, 'way')} and keep track of who owes what.`}
+        >
           <Col gap={8}>
             <Button label="Add an expense" icon="plus" onPress={add} />
             {change && <Button type="tertiary" label={trip.budgetEach ? 'Change the budget' : 'Set a budget'} onPress={() => go(`/trips/${id}/budget/edit`)} />}
@@ -53,13 +57,7 @@ export default function Budget() {
   const meal = ahead.filter((x) => x.place?.kind === 'food' && x.cost > 1000).sort((a, b) => b.cost - a.cost)[0];
   const optional = ahead.filter((x) => x.place?.ticketNeeded && !data.tickets.some((t) => t.stopId === x.stop.id && t.status === 'paid')).sort((a, b) => b.cost - a.cost)[0];
   return (
-    <Screen
-      tab="plan"
-      testID="budget"
-      gap={24}
-      top={top}
-      sheets={transfer && <RemindSheet key={`${transfer.from}${transfer.amount}`} trip={trip} transfer={transfer} open={open} onClose={() => setOpen(false)} />}
-    >
+    <Screen tab="plan" testID="budget" gap={24} top={top} sheets={transfer && <RemindSheet key={`${transfer.from}${transfer.amount}`} trip={trip} transfer={transfer} open={open} onClose={() => setOpen(false)} />}>
       {over && <Banner kind="warning" title={`You are ${formatYen(budget.overEach)} each over budget`} detail="Everything you paid together is more than you planned." />}
       {budget.state === 'warn' && <Banner kind="warning" title={`You used ${Math.round((budget.spentEach / budget.budgetEach!) * 100)} percent of the budget`} detail={`${formatYen(budget.leftForGroup)} is left for the group.`} />}
       <Col gap={12}>
@@ -126,7 +124,14 @@ export default function Budget() {
       </Group>
       <Col>
         <Button label="Add an expense" icon="plus" onPress={add} />
-        {change && <ListRow icon="pencil-simple" title="Edit the budget" subtitle={trip.budgetEach ? `${formatYen(trip.budgetEach)} each${trip.warnAt ? `, warn at ${trip.warnAt * 100} percent` : ''}` : 'Not set yet'} onPress={() => go(`/trips/${id}/budget/edit`)} />}
+        {change && (
+          <ListRow
+            icon="pencil-simple"
+            title="Edit the budget"
+            subtitle={trip.budgetEach ? `${formatYen(trip.budgetEach)} each${trip.warnAt ? `, warn at ${trip.warnAt * 100} percent` : ''}` : 'Not set yet'}
+            onPress={() => go(`/trips/${id}/budget/edit`)}
+          />
+        )}
       </Col>
     </Screen>
   );

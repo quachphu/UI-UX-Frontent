@@ -36,17 +36,19 @@ export function MapPlace({ stop, day, trip, place }: { stop: Stop; day: Day; tri
     go(`/chats/${trip.id}`);
     toast('Shared with the group');
   };
-  const lines = [
-    { label: 'On your plan', value: `Day ${day.number}, stop ${stop.position}` },
-    { label: 'Starts at', value: stop.startsAt },
-    ...(place?.facts ?? []),
-    { label: 'Plan for', value: formatMinutes(stop.minutes) },
-  ];
+  const lines = [{ label: 'On your plan', value: `Day ${day.number}, stop ${stop.position}` }, { label: 'Starts at', value: stop.startsAt }, ...(place?.facts ?? []), { label: 'Plan for', value: formatMinutes(stop.minutes) }];
   return (
     <Screen
       bleed
       testID="stop"
-      top={<TopBar title={name} subtitle={place?.ja} fallback={`/trips/${trip.id}/day/${day.number}`} action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`${name}${place ? ` (${place.ja})` : ''}, day ${day.number} at ${stop.startsAt}`) }} />}
+      top={
+        <TopBar
+          title={name}
+          subtitle={place?.ja}
+          fallback={`/trips/${trip.id}/day/${day.number}`}
+          action={{ icon: 'share-network', label: 'Share', onPress: () => void shareText(`${name}${place ? ` (${place.ja})` : ''}, day ${day.number} at ${stop.startsAt}`) }}
+        />
+      }
       bottom={
         <Row gap={8}>
           <Button style={{ flex: 1 }} label="Directions" icon="navigation-arrow" onPress={() => go(`/stops/${stop.id}/directions`)} />

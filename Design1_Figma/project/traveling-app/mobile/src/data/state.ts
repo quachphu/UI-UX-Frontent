@@ -54,7 +54,9 @@ export type Prefs = {
 };
 
 /** A change that still has to reach the server. */
-export type Op = { id: Id; at: string; tries: number } & ({ kind: 'upsert'; table: string; row: Record<string, unknown> } | { kind: 'delete'; table: string; match: Record<string, unknown> } | { kind: 'rpc'; fn: string; args: Record<string, unknown> });
+export type Op = { id: Id; at: string; tries: number } & (
+  { kind: 'upsert'; table: string; row: Record<string, unknown> } | { kind: 'delete'; table: string; match: Record<string, unknown> } | { kind: 'rpc'; fn: string; args: Record<string, unknown> }
+);
 
 export type Draft = { name: string; choosing: boolean; places: Id[]; start: string; end: string; budgetEach: Yen | null; splitEqually: boolean; warn: boolean; voteDates: boolean };
 
@@ -96,7 +98,20 @@ export const defaultPrefs = (): Prefs => ({
 });
 export const newDraft = (): Draft => ({ name: '', choosing: true, places: ['kanazawa', 'naoshima', 'nikko'], start: '', end: '', budgetEach: 80_000, splitEqually: true, warn: true, voteDates: false });
 
-export const initialState = (): State => ({ mode: 'sample', me: null, onboarded: false, pendingInvite: null, data: emptyData(), profile: emptyProfile(), prefs: defaultPrefs(), draft: newDraft(), clockShift: 0, outbox: [], checkout: null, vault: {} });
+export const initialState = (): State => ({
+  mode: 'sample',
+  me: null,
+  onboarded: false,
+  pendingInvite: null,
+  data: emptyData(),
+  profile: emptyProfile(),
+  prefs: defaultPrefs(),
+  draft: newDraft(),
+  clockShift: 0,
+  outbox: [],
+  checkout: null,
+  vault: {},
+});
 
 export const person = (data: Data, id: Id): Person => data.people[id] ?? friends[id] ?? { id, name: 'Former traveler', slot: 1, foodNeeds: [] };
 export const roleOf = (data: Data, tripId: Id, personId: Id | null): Role | undefined => data.members.find((m) => m.tripId === tripId && m.personId === personId)?.role;

@@ -27,7 +27,10 @@ export async function planLeaveReminders(tripId: string, days: Day[], stopsOf: (
       const date = new Date(`${day.date}T${leaveBy(stop)}:00`);
       // iOS keeps at most 64 planned messages for an app.
       if (date <= now || count >= 40) continue;
-      await Notifications.scheduleNotificationAsync({ content: { title: `Next is ${stop.title}`, body: `Leave now to be there at ${stop.startsAt}.`, data: { tripId, href: `/stops/${stop.id}` } }, trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date } });
+      await Notifications.scheduleNotificationAsync({
+        content: { title: `Next is ${stop.title}`, body: `Leave now to be there at ${stop.startsAt}.`, data: { tripId, href: `/stops/${stop.id}` } },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+      });
       count++;
     }
   return count;

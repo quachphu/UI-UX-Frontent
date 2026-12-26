@@ -34,7 +34,8 @@ export default function Trips() {
     const n = daysBetween(today, t.start);
     return n > 1 ? `${n} days` : countdown(n);
   };
-  const detail = (t: Trip) => `${formatShortRange(t.start, t.end)}, ${t.status === 'choosing' ? 'choosing a place' : t.id === 'kyoto-spring' ? plural(data.members.filter((m) => m.tripId === t.id).length, 'person', 'people') : `in ${destinations[t.destinationId ?? '']?.name ?? 'Japan'}`}`;
+  const detail = (t: Trip) =>
+    `${formatShortRange(t.start, t.end)}, ${t.status === 'choosing' ? 'choosing a place' : t.id === 'kyoto-spring' ? plural(data.members.filter((m) => m.tripId === t.id).length, 'person', 'people') : `in ${destinations[t.destinationId ?? '']?.name ?? 'Japan'}`}`;
   return (
     <Screen tab="plan" testID="plan" top={<TopBar title="Your trips" noBack action={{ icon: 'plus', label: 'Start a trip', onPress: () => go('/trips/new/where') }} />}>
       {!trips.length && !done.length && (
@@ -43,7 +44,14 @@ export default function Trips() {
         </EmptyState>
       )}
       {trips.map((t) => (
-        <Press key={t.id} testID={`trip-${t.id}`} scale={0.99} accessibilityLabel={`${t.name}, ${detail(t)}, ${label(t)}`} onPress={() => go(t.status === 'choosing' ? `/trips/${t.id}/vote` : `/trips/${t.id}`)} style={{ gap: 8, padding: 8, borderRadius: radius.r16, backgroundColor: c.surfacePrimary }}>
+        <Press
+          key={t.id}
+          testID={`trip-${t.id}`}
+          scale={0.99}
+          accessibilityLabel={`${t.name}, ${detail(t)}, ${label(t)}`}
+          onPress={() => go(t.status === 'choosing' ? `/trips/${t.id}/vote` : `/trips/${t.id}`)}
+          style={{ gap: 8, padding: 8, borderRadius: radius.r16, backgroundColor: c.surfacePrimary }}
+        >
           <Photo source={photos[t.photo]} height={120} />
           <Row gap={8} p={8}>
             <Col flex={1}>
@@ -64,7 +72,16 @@ export default function Trips() {
             const v = tripView(data, t, me);
             const mine = v.transfers.find((x) => x.from === me);
             const owed = mine && debtTo(data, me, mine.to, t.id);
-            return <ListRow key={t.id} icon="suitcase-rolling" title={t.name} subtitle={`${months[Number(t.start.slice(5, 7)) - 1]!.slice(0, 3)} ${t.start.slice(0, 4)}, ${plural(v.people.length, 'person', 'people')}`} trailing={owed ? `${formatYen(owed.amount)} to pay` : 'Settled'} onPress={() => go(owed ? `/settle/${mine.to}?trip=${t.id}` : `/trips/${t.id}`)} />;
+            return (
+              <ListRow
+                key={t.id}
+                icon="suitcase-rolling"
+                title={t.name}
+                subtitle={`${months[Number(t.start.slice(5, 7)) - 1]!.slice(0, 3)} ${t.start.slice(0, 4)}, ${plural(v.people.length, 'person', 'people')}`}
+                trailing={owed ? `${formatYen(owed.amount)} to pay` : 'Settled'}
+                onPress={() => go(owed ? `/settle/${mine.to}?trip=${t.id}` : `/trips/${t.id}`)}
+              />
+            );
           })}
         </Group>
       )}

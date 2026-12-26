@@ -44,7 +44,11 @@ export default function Contact() {
           </>
         }
       >
-        <EmptyState icon="paper-plane-right" title={sample ? 'This is how it looks' : 'We got your message'} text={sample ? 'In the sample your message stays on this phone and nobody reads it. If you are in danger, call 110 or 119.' : `We answer ${email} within a day. If you are in danger, call 110 or 119.`} />
+        <EmptyState
+          icon="paper-plane-right"
+          title={sample ? 'This is how it looks' : 'We got your message'}
+          text={sample ? 'In the sample your message stays on this phone and nobody reads it. If you are in danger, call 110 or 119.' : `We answer ${email} within a day. If you are in danger, call 110 or 119.`}
+        />
       </Screen>
     );
   return (
@@ -66,7 +70,16 @@ export default function Contact() {
       <Group title="What is it about?" gap={8}>
         <ChipPicker label="What is it about?" wrap options={abouts} value={about} onChange={setAbout} />
       </Group>
-      <Input label="What happened?" value={text} onChangeText={setText} multiline maxLength={2000} placeholder="My card was refused twice" helper="Do not write card numbers here" error={card ? 'This looks like a card number. Please take it out' : tried && !text.trim() ? 'Tell us what happened' : undefined} />
+      <Input
+        label="What happened?"
+        value={text}
+        onChangeText={setText}
+        multiline
+        maxLength={2000}
+        placeholder="My card was refused twice"
+        helper="Do not write card numbers here"
+        error={card ? 'This looks like a card number. Please take it out' : tried && !text.trim() ? 'Tell us what happened' : undefined}
+      />
       <Input label="Email for the answer" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" autoComplete="email" error={tried && !validEmail(email) ? 'Check your email' : undefined} />
       <SwitchRow title="Send phone details" detail="App version and phone type" on={details} onChange={setDetails} />
     </Screen>

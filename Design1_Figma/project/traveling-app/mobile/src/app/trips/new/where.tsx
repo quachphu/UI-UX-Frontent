@@ -47,7 +47,12 @@ export default function Where() {
       <Progress step={1} />
       <T v="24B">Where are you going?</T>
       <Input label="Trip name" value={draft.name} onChangeText={(name) => setDraft({ name })} maxLength={40} placeholder="Summer trip" returnKeyType="done" />
-      <Choice title="Let the group vote" detail="Suggest places and pick one together" selected={draft.choosing} onPress={() => setDraft({ choosing: true, places: draft.places.length < 2 ? ['kanazawa', 'naoshima', 'nikko'] : draft.places })} />
+      <Choice
+        title="Let the group vote"
+        detail="Suggest places and pick one together"
+        selected={draft.choosing}
+        onPress={() => setDraft({ choosing: true, places: draft.places.length < 2 ? ['kanazawa', 'naoshima', 'nikko'] : draft.places })}
+      />
       <Choice title="I know the place" detail="Choose it now and start planning" selected={!draft.choosing} onPress={() => setDraft({ choosing: false, places: draft.places.slice(0, 1) })} />
       {draft.choosing ? (
         <>

@@ -30,7 +30,12 @@ export default function Review() {
         <ListRow icon="suitcase-rolling" title={draft.name} subtitle="Trip name" onPress={() => backTo('/trips/new/where')} />
         <ListRow icon="users" title={draft.choosing ? 'The group votes' : names[0]!} subtitle={draft.choosing ? joinNames(names) : 'Your place'} onPress={() => backTo('/trips/new/where')} />
         <ListRow icon="calendar-blank" title={formatRange(draft.start, draft.end)} subtitle={`${days} ${days === 1 ? 'day' : 'days'}, ${days - 1} ${days === 2 ? 'night' : 'nights'}`} onPress={() => backTo('/trips/new/dates')} />
-        <ListRow icon="wallet" title={draft.budgetEach ? `${formatYen(draft.budgetEach)} each` : 'Budget not set yet'} subtitle={draft.splitEqually ? 'Costs are split equally' : 'You choose the split for each expense'} onPress={() => backTo('/trips/new/budget')} />
+        <ListRow
+          icon="wallet"
+          title={draft.budgetEach ? `${formatYen(draft.budgetEach)} each` : 'Budget not set yet'}
+          subtitle={draft.splitEqually ? 'Costs are split equally' : 'You choose the split for each expense'}
+          onPress={() => backTo('/trips/new/budget')}
+        />
         <ListRow icon="currency-jpy" title="Japanese yen" subtitle="The money you plan in" />
       </Group>
       <T v="14R" color="textTertiary">

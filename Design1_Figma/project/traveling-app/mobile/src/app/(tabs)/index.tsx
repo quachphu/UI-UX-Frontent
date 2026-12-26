@@ -134,7 +134,12 @@ function After({ view }: { view: TripView }) {
       <Row flex={1} align="stretch" style={{ flexDirection: 'column', gap: 16 }}>
         <StationSign day={1} ja={trip.ja} name={trip.name} date={formatRange(trip.start, trip.end)} current="The trip is over" />
         <Group title="One thing left">
-          <ListRow icon="currency-jpy" title={transfers.length ? 'Settle up' : 'Everyone is even'} subtitle={transfers.length ? `${plural(transfers.length, 'payment')} and everyone is even` : 'Finish the trip and get your stamp'} onPress={() => go(`/trips/${trip.id}/settle`)} />
+          <ListRow
+            icon="currency-jpy"
+            title={transfers.length ? 'Settle up' : 'Everyone is even'}
+            subtitle={transfers.length ? `${plural(transfers.length, 'payment')} and everyone is even` : 'Finish the trip and get your stamp'}
+            onPress={() => go(`/trips/${trip.id}/settle`)}
+          />
         </Group>
       </Row>
     </Row>

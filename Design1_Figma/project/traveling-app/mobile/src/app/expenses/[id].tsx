@@ -1,8 +1,8 @@
-import { Image } from 'expo-image';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
 import { Button } from '@/components/buttons';
+import { FileImage } from '@/components/FileImage';
 import { Group, ListRow, PersonRow } from '@/components/rows';
 import { Screen, TopBar } from '@/components/screen';
 import { Sheet } from '@/components/Sheet';
@@ -46,7 +46,15 @@ export default function ExpenseScreen() {
   return (
     <Screen
       testID="expense"
-      top={<TopBar title="Expense" close={fresh === '1'} fallback={back} onBack={fresh === '1' ? () => backTo(back) : undefined} action={edit ? { icon: 'pencil-simple', label: 'Change', onPress: () => go(`/expenses/new?trip=${e.tripId}&id=${id}`) } : undefined} />}
+      top={
+        <TopBar
+          title="Expense"
+          close={fresh === '1'}
+          fallback={back}
+          onBack={fresh === '1' ? () => backTo(back) : undefined}
+          action={edit ? { icon: 'pencil-simple', label: 'Change', onPress: () => go(`/expenses/new?trip=${e.tripId}&id=${id}`) } : undefined}
+        />
+      }
       bottom={fresh === '1' && <Button label="Back to budget" onPress={() => backTo(back)} />}
       sheets={
         <Sheet open={open} onClose={() => setOpen(false)} title="Delete this expense?">
@@ -89,7 +97,7 @@ export default function ExpenseScreen() {
       </Card>
       {(e.receipt || e.note) && (
         <Group title="Attached" gap={8}>
-          {e.receipt && <Image source={{ uri: e.receipt }} accessibilityLabel="Receipt" contentFit="contain" style={{ width: '100%', height: 240, borderRadius: 12 }} />}
+          {e.receipt && <FileImage uri={e.receipt} accessibilityLabel="Receipt" contentFit="contain" style={{ width: '100%', height: 240, borderRadius: 12 }} />}
           {e.note?.split('\n').map((n) => {
             const [title = '', detail] = n.split(' | ');
             return <ListRow key={n} icon={/night/.test(n) ? 'bed' : 'receipt'} title={title} subtitle={detail} />;

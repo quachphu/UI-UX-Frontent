@@ -151,7 +151,10 @@ export function bestRoute(stops: readonly Stop[], places: Record<string, Place>,
     if (!left.length) {
       const queue = [...picked];
       const order = current.map((s, i) => (i === 0 || s.booked ? s : queue.shift()!));
-      const timed = reorder(current, order.map((s) => s.id));
+      const timed = reorder(
+        current,
+        order.map((s) => s.id),
+      );
       const saved = base - cost(timed);
       // Less than 5 minutes is not worth a new plan.
       if (saved >= 5 && saved > best.saved && open(timed)) best = { order: order.map((s) => s.id), saved, stops: timed };

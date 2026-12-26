@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
-import { Button, SmallButton } from '@/components/buttons';
+import { Button, SmallButton, IconButton } from '@/components/buttons';
 import { Group, PersonRow } from '@/components/rows';
 import { Screen, TopBar } from '@/components/screen';
 import { QrSheet } from '@/components/Qr';
@@ -15,7 +15,6 @@ import { T } from '@/design/Text';
 import { formatDate, formatStampDate } from '@/domain/dates';
 import { copy, inviteLink, shareInvite } from '@/lib/share';
 import { openTab, swap } from '@/lib/nav';
-import { IconButton } from '@/components/buttons';
 
 const before = [
   ['kenji', '2 trips together'],
@@ -67,7 +66,14 @@ export default function Done() {
           {before.map(([fid, detail]) => {
             const p = friends[fid]!;
             const done = invited(p.name);
-            return <PersonRow key={fid} person={p} detail={detail} right={<SmallButton type={done ? 'tertiary' : 'secondary'} icon={done ? 'check' : undefined} label={done ? 'Invited' : 'Invite'} disabled={done} onPress={() => invite(trip.id, p.name, 'traveler')} />} />;
+            return (
+              <PersonRow
+                key={fid}
+                person={p}
+                detail={detail}
+                right={<SmallButton type={done ? 'tertiary' : 'secondary'} icon={done ? 'check' : undefined} label={done ? 'Invited' : 'Invite'} disabled={done} onPress={() => invite(trip.id, p.name, 'traveler')} />}
+              />
+            );
           })}
         </Group>
       )}

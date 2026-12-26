@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -5,9 +6,11 @@ import { Button } from '@/components/buttons';
 import { Screen } from '@/components/screen';
 import { toast } from '@/components/Toast';
 import { Photo } from '@/components/trip';
-import { openSample } from '@/data/actions';
-import { cloudReady, signInWith } from '@/data/cloud/auth';
+import { openSample, startAccount } from '@/data/actions';
+import { cloudReady, providers, signInWith, type Provider } from '@/data/cloud/auth';
+import { arrive } from '@/data/cloud/sync';
 import { photos } from '@/data/photos';
+import { read } from '@/data/store';
 import { Col, Row } from '@/design/layout';
 import { T } from '@/design/Text';
 import { useTheme } from '@/design/theme';
@@ -17,14 +20,23 @@ import { go, swap } from '@/lib/nav';
 export default function Welcome() {
   const { c } = useTheme();
   const insets = useSafeAreaInsets();
+  const [busy, setBusy] = useState<Provider>();
   const sample = () => {
     openSample();
     swap('/');
   };
   const withAccount = async (provider: 'apple' | 'google') => {
     if (!cloudReady) return sample();
+    setBusy(provider);
     const r = await signInWith(provider);
-    if (!r.ok && r.message) toast(r.message, { problem: true });
+    if (!r.ok) {
+      setBusy(undefined);
+      if (r.message) toast(r.message, { problem: true });
+      return;
+    }
+    startAccount(r.email ?? '', 'cloud', r.id!);
+    await arrive();
+    swap(read().onboarded ? '/' : '/sign-up/name');
   };
   return (
     <Screen
@@ -33,8 +45,8 @@ export default function Welcome() {
       bottom={
         <>
           <Button label="Continue with email" icon="envelope-simple" onPress={() => go('/sign-up/email')} />
-          <Button type="secondary" label="Continue with Apple" icon="apple-logo" onPress={() => void withAccount('apple')} />
-          <Button type="secondary" label="Continue with Google" icon="google-logo" onPress={() => void withAccount('google')} />
+          {(!cloudReady || providers.includes('apple')) && <Button type="secondary" label="Continue with Apple" icon="apple-logo" busy={busy === 'apple'} onPress={() => void withAccount('apple')} />}
+          {(!cloudReady || providers.includes('google')) && <Button type="secondary" label="Continue with Google" icon="google-logo" busy={busy === 'google'} onPress={() => void withAccount('google')} />}
           {cloudReady && <Button type="secondary" label="Try a sample trip" icon="compass" onPress={sample} />}
           <Button type="tertiary" label="I have a trip code" onPress={() => go('/join/code')} />
         </>

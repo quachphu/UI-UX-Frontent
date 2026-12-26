@@ -37,7 +37,15 @@ export default function Bank() {
     >
       {gateway.test && <Banner kind="info" title="This is a test" detail="Do not type a real account number." />}
       <Input label="Bank" value={bank} onChangeText={setBank} maxLength={60} placeholder="Kyoto Minami Bank" />
-      <Input label="Account number" value={number} onChangeText={(t) => setNumber(t.replace(/\D/g, '').slice(0, 7))} keyboardType="number-pad" placeholder="0123456" helper="7 numbers, on your card or bank book" error={number && number.length < 7 ? `${7 - number.length} more` : undefined} />
+      <Input
+        label="Account number"
+        value={number}
+        onChangeText={(t) => setNumber(t.replace(/\D/g, '').slice(0, 7))}
+        keyboardType="number-pad"
+        placeholder="0123456"
+        helper="7 numbers, on your card or bank book"
+        error={number && number.length < 7 ? `${7 - number.length} more` : undefined}
+      />
       <Input label="Name on the account" value={name} onChangeText={(t) => setName(t.toUpperCase())} autoCapitalize="characters" maxLength={60} helper="In capital letters" />
     </Screen>
   );

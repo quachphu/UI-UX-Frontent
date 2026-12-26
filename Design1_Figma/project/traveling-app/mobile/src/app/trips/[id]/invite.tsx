@@ -134,7 +134,14 @@ export default function AddPeople() {
           {list.map((p) => {
             const open = data.invites.find((i) => i.tripId === id && i.name === p.name && i.status === 'waiting');
             const n = tripsWith(data, me, p.id).length;
-            return <PersonRow key={p.id} person={p} detail={open ? 'Invited, not here yet' : n ? `${plural(n, 'trip')} together` : (old[p.id] ?? '')} right={<SmallButton type={open ? 'tertiary' : 'secondary'} label={open ? 'Invited' : 'Add'} accessibilityLabel={`${open ? 'Invited' : 'Add'} ${p.name}`} disabled={!!open} onPress={() => add(p)} />} />;
+            return (
+              <PersonRow
+                key={p.id}
+                person={p}
+                detail={open ? 'Invited, not here yet' : n ? `${plural(n, 'trip')} together` : (old[p.id] ?? '')}
+                right={<SmallButton type={open ? 'tertiary' : 'secondary'} label={open ? 'Invited' : 'Add'} accessibilityLabel={`${open ? 'Invited' : 'Add'} ${p.name}`} disabled={!!open} onPress={() => add(p)} />}
+              />
+            );
           })}
         </Group>
       )}

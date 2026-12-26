@@ -2,7 +2,17 @@ import { balances, budgetState, byCategory, formatYen, parseYen, settle, sharesM
 import type { Expense } from '../types';
 
 const five = ['mai', 'kenji', 'priya', 'tomas', 'elise'];
-const paid = (paidBy: string, amount: number, category: Expense['category'] = 'Other'): Expense => ({ id: paidBy + amount, tripId: 't', title: '', category, amount, paidBy, split: 'equal', shares: splitEqually(amount, five, paidBy), at: '' });
+const paid = (paidBy: string, amount: number, category: Expense['category'] = 'Other'): Expense => ({
+  id: paidBy + amount,
+  tripId: 't',
+  title: '',
+  category,
+  amount,
+  paidBy,
+  split: 'equal',
+  shares: splitEqually(amount, five, paidBy),
+  at: '',
+});
 const kyoto = [paid('kenji', 168_000, 'Stay'), paid('mai', 70_850, 'Trains'), paid('priya', 25_000, 'Food'), paid('tomas', 6_150, 'Food')];
 
 test('the example in the build spec: screen 9.1', () => {
@@ -46,15 +56,28 @@ test('money never appears or disappears, whatever the amounts', () => {
     expect([...b.values()].reduce((x, y) => x + y, 0)).toBe(0);
     const moves = settle(b);
     expect(moves.length).toBeLessThanOrEqual(4);
-    const after = balances(list, moves.map((m, k) => ({ ...m, id: String(k), tripId: 't', method: 'cash', status: 'done', at: '' })));
+    const after = balances(
+      list,
+      moves.map((m, k) => ({ ...m, id: String(k), tripId: 't', method: 'cash', status: 'done', at: '' })),
+    );
     expect([...after.values()].every((v) => v === 0)).toBe(true);
   }
 });
 
 test('shares by hand have to match the total', () => {
-  expect(sharesMatch(100, [{ personId: 'a', amount: 60 }, { personId: 'b', amount: 40 }])).toBe(true);
+  expect(
+    sharesMatch(100, [
+      { personId: 'a', amount: 60 },
+      { personId: 'b', amount: 40 },
+    ]),
+  ).toBe(true);
   expect(sharesMatch(100, [{ personId: 'a', amount: 60 }])).toBe(false);
-  expect(sharesMatch(1, [{ personId: 'a', amount: 0.5 }, { personId: 'b', amount: 0.5 }])).toBe(false);
+  expect(
+    sharesMatch(1, [
+      { personId: 'a', amount: 0.5 },
+      { personId: 'b', amount: 0.5 },
+    ]),
+  ).toBe(false);
 });
 
 test('budget: fine, warning at 80 percent, over', () => {
@@ -66,7 +89,11 @@ test('budget: fine, warning at 80 percent, over', () => {
 });
 
 test('categories and formats', () => {
-  expect(byCategory(kyoto)).toEqual([{ label: 'Stay', amount: 168_000 }, { label: 'Trains', amount: 70_850 }, { label: 'Food', amount: 31_150 }]);
+  expect(byCategory(kyoto)).toEqual([
+    { label: 'Stay', amount: 168_000 },
+    { label: 'Trains', amount: 70_850 },
+    { label: 'Food', amount: 31_150 },
+  ]);
   expect(formatYen(168000)).toBe('¥168,000');
   expect(formatYen(-5)).toBe('−¥5');
   expect(parseYen('¥4,0a00')).toBe(4000);

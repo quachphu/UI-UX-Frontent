@@ -4,7 +4,8 @@ import { Button } from '@/components/buttons';
 import { CodeInput } from '@/components/forms';
 import { Banner } from '@/components/rows';
 import { Screen, TopBar } from '@/components/screen';
-import { findTrip } from '@/data/join';
+import { toast } from '@/components/Toast';
+import { findTrip, signInFirst } from '@/data/join';
 import { isSample } from '@/data/store';
 import { T } from '@/design/Text';
 import { go } from '@/lib/nav';
@@ -14,9 +15,12 @@ export default function TripCode() {
   const [code, setCode] = useState('');
   const [bad, setBad] = useState(false);
   const check = async (value: string) => {
+    if (signInFirst()) return go(`/join/${value}`);
     const r = await findTrip(value);
-    if (r.ok || r.reason === 'ended') go(`/join/${value}`);
-    else setBad(true);
+    if (r.ok || r.reason === 'ended') return go(`/join/${value}`);
+    if (r.reason === 'offline') return toast('We could not reach the server. Try again', { problem: true });
+    if (r.reason === 'slow_down') return toast('Too many wrong codes. Wait 15 minutes', { problem: true });
+    setBad(true);
   };
   return (
     <Screen top={<TopBar title="Join a trip" action={{ icon: 'qr-code', label: 'Scan a code', onPress: () => go('/join/scan') }} />}>

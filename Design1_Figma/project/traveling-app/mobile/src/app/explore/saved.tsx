@@ -31,7 +31,17 @@ export default function Saved() {
         const stop = data.stops.find((s) => s.placeId === id);
         const day = data.days.find((x) => x.id === stop?.dayId);
         const trip = data.trips.find((t) => t.id === day?.tripId);
-        return <Result key={id} image={photos[p.photo ?? 'kyoto']} name={p.name} ja={p.ja.slice(0, 4)} line={trip ? `On day ${day!.number} of ${trip.name}` : when(at)} foot={p.priceEach ? `${formatYen(p.priceEach)} each` : p.facts[0]?.value} onPress={() => go(stop ? `/stops/${stop.id}` : `/places/${id}`)} />;
+        return (
+          <Result
+            key={id}
+            image={photos[p.photo ?? 'kyoto']}
+            name={p.name}
+            ja={p.ja.slice(0, 4)}
+            line={trip ? `On day ${day!.number} of ${trip.name}` : when(at)}
+            foot={p.priceEach ? `${formatYen(p.priceEach)} each` : p.facts[0]?.value}
+            onPress={() => go(stop ? `/stops/${stop.id}` : `/places/${id}`)}
+          />
+        );
       })}
       {saved.length ? (
         <T v="14R" color="textTertiary">

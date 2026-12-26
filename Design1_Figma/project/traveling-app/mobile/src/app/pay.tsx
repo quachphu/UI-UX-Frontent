@@ -215,11 +215,22 @@ export default function Pay() {
       }
     >
       <Banner kind="error" title="Your card was not charged" detail={reason} />
-      {place && day && stop && <TicketCard name={place.name} ja={place.ja} when={`${formatDate(day.date)} from ${place.opens ?? stop.startsAt}`} price={formatYen(place.priceEach ?? 0)} count={String(data.tickets.filter((t) => t.stopId === stop.id).length)} unit="people" />}
+      {place && day && stop && (
+        <TicketCard
+          name={place.name}
+          ja={place.ja}
+          when={`${formatDate(day.date)} from ${place.opens ?? stop.startsAt}`}
+          price={formatYen(place.priceEach ?? 0)}
+          count={String(data.tickets.filter((t) => t.stopId === stop.id).length)}
+          unit="people"
+        />
+      )}
       <Card>
         <T v="16B">{it.kind === 'tickets' ? 'Your ticket is still on hold' : 'Nothing changed'}</T>
         <T v="14R" color="textSecondary">
-          {it.kind === 'tickets' ? `Nothing changed on the trip. The ticket stays on day ${day?.number}${place?.payBy ? ` and is due by ${shortMonth(place.payBy)} ${dayOfMonth(place.payBy)}` : ''}.` : `${person(data, it.to).name} did not get anything yet. You can try again now.`}
+          {it.kind === 'tickets'
+            ? `Nothing changed on the trip. The ticket stays on day ${day?.number}${place?.payBy ? ` and is due by ${shortMonth(place.payBy)} ${dayOfMonth(place.payBy)}` : ''}.`
+            : `${person(data, it.to).name} did not get anything yet. You can try again now.`}
         </T>
       </Card>
       <Group title="What you can do">

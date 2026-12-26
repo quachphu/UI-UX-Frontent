@@ -65,7 +65,16 @@ export function OpenVote({ view, vote }: { view: TripView; vote: Vote }) {
     const r = closeVote(vote.id);
     if (r === 'empty') toast('Nobody has voted yet', { problem: true });
   };
-  const voteButton = (id: string) => <SmallButton type={id === mine ? 'primary' : 'secondary'} icon={id === mine ? 'check' : undefined} label={id === mine ? 'Your vote' : 'Vote'} accessibilityLabel={id === mine ? `Your vote is ${destinations[id]!.name}. Change it` : `Vote for ${destinations[id]!.name}`} disabled={!mayVote} onPress={() => pick(id)} />;
+  const voteButton = (id: string) => (
+    <SmallButton
+      type={id === mine ? 'primary' : 'secondary'}
+      icon={id === mine ? 'check' : undefined}
+      label={id === mine ? 'Your vote' : 'Vote'}
+      accessibilityLabel={id === mine ? `Your vote is ${destinations[id]!.name}. Change it` : `Vote for ${destinations[id]!.name}`}
+      disabled={!mayVote}
+      onPress={() => pick(id)}
+    />
+  );
   const lead = visible[0];
   return (
     <Screen
@@ -80,7 +89,9 @@ export function OpenVote({ view, vote }: { view: TripView; vote: Vote }) {
             </T>
             {rows.map(({ option, voters }) => {
               const d = destinations[option.id];
-              return d && <Choice key={option.id} title={d.name} detail={`${voters.length ? plural(voters.length, 'vote') : 'No votes'}, ${formatYen(d.priceEach)} each`} selected={choice === option.id} onPress={() => setChoice(option.id)} />;
+              return (
+                d && <Choice key={option.id} title={d.name} detail={`${voters.length ? plural(voters.length, 'vote') : 'No votes'}, ${formatYen(d.priceEach)} each`} selected={choice === option.id} onPress={() => setChoice(option.id)} />
+              );
             })}
             <Button
               label={choice === mine ? 'Keep my vote' : `Vote for ${destinations[choice ?? '']?.name ?? ''}`}

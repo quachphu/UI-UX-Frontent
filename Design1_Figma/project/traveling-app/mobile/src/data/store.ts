@@ -36,6 +36,9 @@ export function change(fn: (s: State) => void, ops: (s: State) => NewOp[] = () =
     for (const op of ops(s)) {
       const plain = { ...op, id: newId(), at: new Date().toISOString(), tries: 0 } as Op;
       if (plain.kind === 'upsert' && isDraft(plain.row)) plain.row = current(plain.row) as Record<string, unknown>;
+      // Settings and "read" marks are sent whole, so only the newest one that waits is needed.
+      if (plain.kind === 'upsert' && plain.table === 'accounts') s.outbox = s.outbox.filter((x) => x.kind !== 'upsert' || x.table !== 'accounts' || x.tries > 0);
+      if (plain.kind === 'rpc' && plain.fn === 'mark_read') s.outbox = s.outbox.filter((x) => x.kind !== 'rpc' || x.fn !== 'mark_read' || x.args.chat_id !== plain.args.chat_id || x.tries > 0);
       s.outbox.push(plain);
     }
   });

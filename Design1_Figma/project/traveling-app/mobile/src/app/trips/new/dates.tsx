@@ -19,7 +19,10 @@ export default function Dates() {
   const days = draft.start ? daysBetween(draft.start, draft.end) + 1 : 0;
   const long = days > LONGEST;
   return (
-    <Screen top={<TopBar title="Start a trip" subtitle="Step 2 of 4" fallback="/trips/new/where" />} bottom={<Button label={days ? `Continue with ${days} ${days === 1 ? 'day' : 'days'}` : 'Pick your days'} disabled={!days || long} onPress={() => go('/trips/new/budget')} />}>
+    <Screen
+      top={<TopBar title="Start a trip" subtitle="Step 2 of 4" fallback="/trips/new/where" />}
+      bottom={<Button label={days ? `Continue with ${days} ${days === 1 ? 'day' : 'days'}` : 'Pick your days'} disabled={!days || long} onPress={() => go('/trips/new/budget')} />}
+    >
       <Progress step={2} />
       <T v="24B">When do you travel?</T>
       <ChipPicker
