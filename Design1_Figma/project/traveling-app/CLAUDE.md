@@ -52,5 +52,7 @@ The user describes ideas in plain language. Claude's job is to:
 - Name layers and components in `Category/Name` form (`Card/Destination`, `Route/Stop`).
 - Every screen needs its states: default, empty, loading, error.
 - Before writing code, read `SPEC.md` (behavior, data, money rules), `SCREENS.md` (all frames) and `navigation.json` (every link). Use `tokens.json`, and export it again if variables change in Figma.
+- The app is in `mobile/`, the server in `supabase/`. Read `ARCHITECTURE.md` first. Run `npm run check` in `mobile/` and `npm test` in `supabase/` before a commit.
+- A rule about money, votes, tickets or roles lives in two places: `mobile/src/domain` (fast answer) and `supabase/migrations` (the one that counts). Change both, with a test in each.
 - Rules marked *(proposed)* in `SPEC.md` need the user's yes before they are built.
 - Record each decision and each new frame link in `PROJECT.md`.

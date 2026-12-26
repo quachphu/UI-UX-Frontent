@@ -36,5 +36,9 @@ export async function checkConnection(): Promise<boolean> {
 }
 
 export function useWatchNetwork() {
-  useEffect(() => NetInfo.addEventListener((s) => update({ phone: s.isConnected !== false })), []);
+  useEffect(() => {
+    // Messages that still waited when the app was closed.
+    if (isOnline()) sendWaiting();
+    return NetInfo.addEventListener((s) => update({ phone: s.isConnected !== false }));
+  }, []);
 }

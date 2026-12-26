@@ -1,0 +1,91 @@
+# Checks the Tomotabi app and its database. Runs on every change, and before every release.
+name: Tomotabi checks
+
+on:
+  pull_request:
+    paths: ['Design1_Figma/project/traveling-app/**', '.github/workflows/tomotabi-*.yml']
+  push:
+    branches: ['claude/**']
+    paths: ['Design1_Figma/project/traveling-app/**', '.github/workflows/tomotabi-*.yml']
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: Design1_Figma/project/traveling-app/mobile
+
+env:
+  EXPO_NO_TELEMETRY: '1'
+
+jobs:
+  code:
+    name: Code and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: 'Design1_Figma/project/traveling-app/*/package-lock.json' }
+      - run: npm ci
+      # The sync tests use the database of ../supabase.
+      - run: npm ci
+        working-directory: Design1_Figma/project/traveling-app/supabase
+      - run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:ci
+
+  database:
+    name: Database rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Design1_Figma/project/traveling-app/supabase
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: Design1_Figma/project/traveling-app/supabase/package-lock.json }
+      - run: npm ci
+      - run: npm test
+
+  bundle:
+    name: Bundle for ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        platform: [ios, android]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: Design1_Figma/project/traveling-app/mobile/package-lock.json }
+      - run: npm ci
+      - run: npx expo export -p ${{ matrix.platform }} --output-dir dist
+
+  journeys:
+    name: Journeys in a browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: Design1_Figma/project/traveling-app/mobile/package-lock.json }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run export:web
+      - run: npm run e2e
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with: { name: journeys, path: Design1_Figma/project/traveling-app/mobile/playwright-report, retention-days: 7 }

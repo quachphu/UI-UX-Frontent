@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /Design1_Figma/project/traveling-app/mobile
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 5
+    groups:
+      small: { update-types: [minor, patch] }
+    ignore:
+      # Expo decides which versions work together: "npx expo install --fix".
+      - dependency-name: 'expo*'
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: 'react*'
+      - dependency-name: '@react-native*'
+      - dependency-name: 'jest*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: npm
+    directory: /Design1_Figma/project/traveling-app/supabase
+    schedule: { interval: monthly }

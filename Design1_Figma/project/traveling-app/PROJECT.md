@@ -4,14 +4,17 @@ Claude reads this at the start of each session. Keep it current.
 
 ## Status
 
-**Phase:** 4, the design is complete, Back works like a real app, and the Mobile page shows how every screen connects (2026-12-25)
-**Next step:** the user tests the prototype from sign up and decides the open points in [SPEC.md](SPEC.md#9-needs-a-decision-before-launch). Then the code starts, in the order given in SPEC.md, section 10.
+**Phase:** 5, the mobile app is built in code from the v1.2 design (2026-12-26)
+**Next step:** the user tries the app in Expo Go and says what feels wrong. Then a Supabase project, so friends can really join. How to start it: [mobile/README.md](mobile/README.md). Open points for launch: [ARCHITECTURE.md, section 11](ARCHITECTURE.md#11-what-is-not-real-yet) and [SPEC.md, section 9](SPEC.md#9-needs-a-decision-before-launch).
 
 | Part | Amount |
 |---|---|
 | App | 178 screens and sheets, 16 dark examples |
 | Website | 21 pages in 3 sizes and a phone menu, 64 frames |
 | Library | 42 components, 80 icons, light and dark tokens |
+| Mobile app | Expo SDK 58, every designed journey, sample trips built in, light and dark |
+| Server | 4 migrations, access rules on every table, 35 database tests. Not connected to a real project yet |
+| Checks | 64 unit and sync tests, 19 browser journeys, CI on every change |
 
 **Files:** [SCREENS.md](SCREENS.md) lists every screen with its link. [SPEC.md](SPEC.md) says how it behaves. [navigation.json](navigation.json) holds every button and where it leads, for code and AI. [tokens.json](tokens.json) holds the values.
 
@@ -190,6 +193,10 @@ Home, About, Press with 3 articles, Careers with 4 jobs, Job sent, Get the app, 
 | 2026-12-25 | Rows without a small arrow are information, not buttons | People should see what they can tap |
 | 2026-12-25 | One Figma section per journey, with arrows from the real button | People and AI can read the flow. The arrow name says the same in words |
 | 2026-12-24 | Screen 4.11 has a button that jumps to the travel day | The prototype needs a way to move time. Do not build it |
+| 2026-12-26 | Expo SDK 58, TypeScript, Supabase. Reasons in [ARCHITECTURE.md](ARCHITECTURE.md) | The user asked for a tech stack and system design. SDK 58 is what Expo Go opens |
+| 2026-12-26 | The app works without a server, on sample trips | The user can test every screen by hand today |
+| 2026-12-26 | Payments are test payments, and the app says so | Real money needs a company account at a payment provider |
+| 2026-12-26 | The rules marked *(proposed)* in SPEC.md are built as proposed | The user asked for the full build. Each one is easy to change in `domain` and in the migrations |
 
 ## Checks
 
@@ -231,3 +238,4 @@ App: run 2026-12-25, on the links and variables read back from Figma after the l
 | 2026-12-22 | v1.0 Full app and website, ready to build | 159 app screens, 64 website frames, route map, all links |
 | 2026-12-24 | v1.1 One connected app | App memory, bridge screens, standard movement, 169 app screens, overlaps fixed, new route map |
 | 2026-12-25 | v1.2 final, checked | Real Back history, 9 new screens (payment canceled, on the way, not confirmed, searching offline and more), sections with 158 arrows, motion, 178 screens, `navigation.json` |
+| 2026-12-26 | Mobile app 1.0.0, first build in code | Every journey, server rules, tests, CI/CD |

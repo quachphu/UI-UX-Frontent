@@ -17,5 +17,6 @@ module.exports = [
     files: ['src/domain/*.ts'],
     rules: { 'no-restricted-imports': ['error', { patterns: ['react*', 'expo*', '@/data/*', '@/components/*', '@/features/*', '@/app/*', '@/lib/*'] }] },
   },
+  { files: ['e2e/**/*.ts'], rules: { 'react-hooks/rules-of-hooks': 'off' } },
   { files: ['**/*.test.{ts,tsx}', 'jest.setup.ts'], languageOptions: { globals: require('globals').jest }, rules: { 'import/first': 'off', '@typescript-eslint/no-require-imports': 'off' } },
 ];

@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -24,6 +24,7 @@ import { plural } from '@/lib/words';
 
 /** 7.3 to 7.11 and 7.20 to 7.22: a day as a list or as a map. Swipe sideways for the next day. */
 export default function DayScreen() {
+  const navigation = useNavigation<{ setParams(p: Record<string, string | undefined>): void }>();
   const { id, n, map: startMap } = useLocalSearchParams<{ id: string; n: string; map?: string }>();
   const view = useTrip(id);
   const data = useData();
@@ -36,7 +37,8 @@ export default function DayScreen() {
   const stops = stopsOfDay(data, day.id);
   const previous = days.find((d) => d.number === number - 1);
   const next = days.find((d) => d.number === number + 1);
-  const turn = (to: number) => router.setParams({ n: String(to), map: undefined });
+  // Only this screen turns its page, also when another one opened in the meantime.
+  const turn = (to: number) => navigation.setParams({ n: String(to), map: undefined });
   const edit = can(role, 'editPlan') && trip.status !== 'done';
   const swap = (
     <Row gap={8} accessibilityRole="radiogroup">
