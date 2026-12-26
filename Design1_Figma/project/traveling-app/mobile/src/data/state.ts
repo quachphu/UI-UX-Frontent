@@ -48,12 +48,13 @@ export type Prefs = {
   offlineTrips: Id[];
   mutedTrips: Id[];
   tabletSignedIn: boolean;
+  searches: string[];
 };
 
 /** A change that still has to reach the server. */
 export type Op = { id: Id; at: string; tries: number } & ({ kind: 'upsert'; table: string; row: Record<string, unknown> } | { kind: 'delete'; table: string; match: Record<string, unknown> } | { kind: 'rpc'; fn: string; args: Record<string, unknown> });
 
-export type Draft = { name: string; choosing: boolean; places: Id[]; start: string; end: string; budgetEach: Yen | null; splitEqually: boolean; warn: boolean };
+export type Draft = { name: string; choosing: boolean; places: Id[]; start: string; end: string; budgetEach: Yen | null; splitEqually: boolean; warn: boolean; voteDates: boolean };
 
 export type State = {
   /** "sample" runs on this phone with invented friends. "cloud" uses a real account. */
@@ -88,8 +89,9 @@ export const defaultPrefs = (): Prefs => ({
   offlineTrips: ['kyoto-spring'],
   mutedTrips: [],
   tabletSignedIn: true,
+  searches: ['island ferry', 'gardens'],
 });
-export const newDraft = (): Draft => ({ name: '', choosing: true, places: ['kanazawa', 'naoshima', 'nikko'], start: '', end: '', budgetEach: 80_000, splitEqually: true, warn: true });
+export const newDraft = (): Draft => ({ name: '', choosing: true, places: ['kanazawa', 'naoshima', 'nikko'], start: '', end: '', budgetEach: 80_000, splitEqually: true, warn: true, voteDates: false });
 
 export const initialState = (): State => ({ mode: 'sample', me: null, onboarded: false, pendingInvite: null, data: emptyData(), profile: emptyProfile(), prefs: defaultPrefs(), draft: newDraft(), clockShift: 0, outbox: [], vault: {} });
 

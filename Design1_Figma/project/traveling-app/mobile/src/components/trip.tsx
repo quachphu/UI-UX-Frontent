@@ -60,7 +60,7 @@ export const StopMarker = ({ day, stop }: { day: number; stop: number }) => <Sta
 type SignSide = { label: string; onPress?: () => void };
 
 /** The big station sign, like the ones on a Japanese platform. */
-export function StationSign({ ja, name, date, day, previous, current, next }: { ja: string; name: string; date: string; day: number; previous?: SignSide; current?: string; next?: SignSide }) {
+export function StationSign({ ja, name, date, day, previous, current, next, onPress }: { ja: string; name: string; date: string; day: number; previous?: SignSide; current?: string; next?: SignSide; onPress?: () => void }) {
   const { c } = useTheme();
   const on = onBandColor(c, day);
   const side = (s: SignSide | undefined, icon: IconName, end?: boolean) => (
@@ -77,7 +77,7 @@ export function StationSign({ ja, name, date, day, previous, current, next }: { 
   );
   return (
     <View style={{ borderRadius: radius.r8, borderWidth: 1, borderColor: c.borderSecondary, backgroundColor: c.surfacePrimary, overflow: 'hidden' }}>
-      <Col align="center" style={{ paddingVertical: 12, paddingHorizontal: 16 }}>
+      <Press scale={0.99} disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? 'button' : 'text'} accessibilityLabel={`${onPress ? 'Open ' : ''}${name}, ${date}`} style={{ alignItems: 'center', paddingVertical: 12, paddingHorizontal: 16 }}>
         <T color="textSecondary" v="16B">
           {ja}
         </T>
@@ -87,15 +87,15 @@ export function StationSign({ ja, name, date, day, previous, current, next }: { 
         <T v="14R" color="textTertiary" center>
           {date}
         </T>
-      </Col>
+      </Press>
       <Row style={{ minHeight: 44, paddingHorizontal: 12, backgroundColor: bandColor(c, day) }}>
-        {previous || (current && next) ? side(previous, 'caret-left') : null}
+        {previous && side(previous, 'caret-left')}
         {current && (
-          <T v="14B" tint={on} center={!!(previous || next)}>
+          <T v="14B" tint={on} center={!!previous}>
             {current}
           </T>
         )}
-        {next || previous ? side(next, 'caret-right', true) : null}
+        {(next || previous) && side(next, 'caret-right', true)}
       </Row>
     </View>
   );

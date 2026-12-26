@@ -24,13 +24,20 @@ export const walkingKm = (stops: readonly Stop[]) => Math.round(walkingMinutes(s
  */
 export function reorder(stops: readonly Stop[], order: readonly string[]): Stop[] {
   const before = inOrder(stops);
+  // The way back takes as long as the way there.
+  const between = (a: Stop, b: Stop): Leg => {
+    const i = before.indexOf(a);
+    const j = before.indexOf(b);
+    const known = j === i + 1 ? b.leg : i === j + 1 ? a.leg : undefined;
+    return known ?? estimateLeg(a, b);
+  };
   const start = Math.min(...before.map((s) => toMinutes(s.startsAt)));
   const next = order.map((id) => before.find((s) => s.id === id)).filter((s): s is Stop => !!s);
   let clock = start;
   return next.map((s, i) => {
     const prev = next[i - 1];
     const wasPrev = before[before.indexOf(s) - 1];
-    const leg = prev ? (wasPrev === prev && s.leg ? s.leg : estimateLeg(prev, s)) : undefined;
+    const leg = prev ? between(prev, s) : undefined;
     const sameSpot = before[i] === s && (!prev || wasPrev === prev);
     const earliest = i ? upTo5(clock + (leg?.minutes ?? 0)) : clock;
     const own = toMinutes(s.startsAt);
@@ -146,11 +153,38 @@ export function bestRoute(stops: readonly Stop[], places: Record<string, Place>,
       const order = current.map((s, i) => (i === 0 || s.booked ? s : queue.shift()!));
       const timed = reorder(current, order.map((s) => s.id));
       const saved = base - cost(timed);
-      if (saved > best.saved && open(timed)) best = { order: order.map((s) => s.id), saved, stops: timed };
+      // Less than 5 minutes is not worth a new plan.
+      if (saved >= 5 && saved > best.saved && open(timed)) best = { order: order.map((s) => s.id), saved, stops: timed };
       return;
     }
     left.forEach((s, i) => walk([...left.slice(0, i), ...left.slice(i + 1)], [...picked, s]));
   };
   walk(free, []);
   return best;
+}
+
+/** Two stops at the same time, or a stop that starts before the group can be there. */
+export function clash(stops: readonly Stop[]): Stop | undefined {
+  const all = inOrder(stops);
+  return all.find((s, i) => i > 0 && toMinutes(s.startsAt) < endOf(all[i - 1]!));
+}
+
+export type Slot = { startsAt: Time; after?: Stop; extra: number };
+
+/** Free places in a day for a new stop, the ones with the least extra walking first. */
+export function freeSlots(stops: readonly Stop[], stop: Stop, place: Place | undefined, weekdayOfDay: number): Slot[] {
+  const all = inOrder(stops);
+  if (!all.length) return [{ startsAt: place?.opens && place.opens > '10:00' ? place.opens : '10:00', extra: 0 }];
+  const out: Slot[] = [];
+  all.forEach((prev, i) => {
+    const next = all[i + 1];
+    const go = estimateLeg(prev, stop);
+    const startsAt = toTime(Math.max(upTo5(endOf(prev) + go.minutes), place?.opens ? toMinutes(place.opens) : 0));
+    if (toMinutes(startsAt) + stop.minutes > 23 * 60) return;
+    const fits = checkFit({ ...stop, startsAt }, all, place, weekdayOfDay);
+    if (fits.ok) out.push({ startsAt, after: prev, extra: Math.max(0, go.minutes + (next ? estimateLeg(stop, next).minutes - (next.leg?.minutes ?? 0) : 0)) });
+  });
+  // After the last stop, often dinner, comes last in the list.
+  const last = all.at(-1);
+  return out.sort((a, b) => Number(a.after === last) - Number(b.after === last) || a.extra - b.extra).slice(0, 3);
 }

@@ -1,4 +1,4 @@
-import { addDays, localDate, tripDays } from '@/domain/dates';
+import { addDays, formatShortRange, localDate, tripDays } from '@/domain/dates';
 import { splitEqually, sharesMatch } from '@/domain/money';
 import { placeByTime, runLate, toMinutes, toTime, without } from '@/domain/schedule';
 import type { Category, Expense, Id, MessageCard, PayCard, Payment, Role, Share, Stop, Trip, Vote, Yen } from '@/domain/types';
@@ -205,6 +205,7 @@ export function createTrip(): Id {
     },
     () => [rpc('create_trip', { trip, days, vote })],
   );
+  if (draft.voteDates) startVote(id, { question: `Do these dates work: ${formatShortRange(draft.start, draft.end)}?`, answers: ['Yes', 'I need other dates'], multiple: false, changesPlan: false, closesAt: closes });
   return id;
 }
 

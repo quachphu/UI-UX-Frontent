@@ -20,3 +20,4 @@ expo-env.d.ts
 google-services.json
 GoogleService-Info.plist
 service-account.json
+dist-web/

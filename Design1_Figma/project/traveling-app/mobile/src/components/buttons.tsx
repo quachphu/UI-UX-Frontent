@@ -30,7 +30,7 @@ export function Button({ label, type = 'primary', icon, busy, disabled, style, .
       disabled={off}
       pressedStyle={look.down && { backgroundColor: c[look.down] }}
       style={[
-        { minHeight: 48, paddingVertical: 12, paddingHorizontal: 24, borderRadius: radius.r12, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
+        { minHeight: 48, paddingVertical: 12, paddingHorizontal: 12, borderRadius: radius.r12, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
         look.bg && { backgroundColor: c[off && look.off ? look.off : look.bg] },
         style,
       ]}
