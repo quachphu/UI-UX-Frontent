@@ -70,3 +70,14 @@ export function budgetState(expenses: readonly Expense[], people: number, budget
     state: overEach > 0 ? 'over' : warnAt && spentEach >= budgetEach * warnAt ? 'warn' : 'ok',
   };
 }
+
+/** Split by parts: two parts pay twice as much as one. Leftover yen go to the person who paid. */
+export function splitByParts(amount: Yen, parts: Readonly<Record<Id, number>>, paidBy: Id): Share[] {
+  const people = Object.entries(parts).filter(([, n]) => n > 0);
+  const all = people.reduce((sum, [, n]) => sum + n, 0);
+  if (!all) return [];
+  const shares = people.map(([personId, n]) => ({ personId, amount: Math.floor((amount * n) / all) }));
+  const taker = shares.find((s) => s.personId === paidBy) ?? shares[0]!;
+  taker.amount += amount - shares.reduce((sum, s) => sum + s.amount, 0);
+  return shares;
+}

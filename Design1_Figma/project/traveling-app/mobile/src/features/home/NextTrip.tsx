@@ -5,6 +5,7 @@ import { Group, ListRow } from '@/components/rows';
 import { AvatarStack, Photo, StationMarker, StationSign } from '@/components/trip';
 import { photos } from '@/data/photos';
 import { todos, useData, type TripView } from '@/data/selectors';
+import { useStore } from '@/data/store';
 import { Col, Row } from '@/design/layout';
 import { Press } from '@/design/Press';
 import { T } from '@/design/Text';
@@ -40,7 +41,8 @@ export function DayLine({ view }: { view: TripView }) {
 export function NextTrip({ view, other, onOther, me }: { view: TripView; other?: Trip; onOther: () => void; me: string }) {
   const data = useData();
   const { trip, people } = view;
-  const list = todos(data, view, me);
+  const openPayment = useStore((s) => (s.checkout?.state === 'unknown' ? s.checkout : null));
+  const list = todos(data, view, me, openPayment);
   return (
     <>
       <View>

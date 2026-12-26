@@ -41,6 +41,8 @@ export type Vote = {
   options: VoteOption[];
   multiple: boolean;
   changesPlan: boolean;
+  /** The day whose first stop moves when the vote changes the plan. */
+  dayId?: Id;
   closesAt: string;
   status: 'open' | 'decided' | 'tied';
   winnerId?: Id;
@@ -106,14 +108,28 @@ export type Ticket = {
   status: 'held' | 'paid' | 'refunded';
   freeCancelUntil: ISODate;
   code: string;
+  /** Payment that paid this ticket. A payment for the group has an expense with the same id. */
+  payKey?: Id;
 };
 
 export type Category = 'Stay' | 'Trains' | 'Food' | 'Tickets' | 'Other';
 export type Share = { personId: Id; amount: Yen };
-export type Expense = { id: Id; tripId: Id; title: string; category: Category; amount: Yen; paidBy: Id; split: 'equal' | 'amount'; shares: Share[]; at: string; note?: string };
+export type Expense = { id: Id; tripId: Id; title: string; category: Category; amount: Yen; paidBy: Id; split: 'equal' | 'amount'; shares: Share[]; at: string; note?: string; receipt?: string };
 export type Payment = { id: Id; tripId: Id; from: Id; to: Id; amount: Yen; method: 'card' | 'bank' | 'cash'; status: 'sent' | 'done'; at: string };
 
-export type MessageCard = { type: 'vote'; voteId: Id } | { type: 'stop'; stopId: Id } | { type: 'day'; dayId: Id } | { type: 'expense'; expenseId: Id } | { type: 'location'; until: string } | { type: 'photo'; uri: string };
+/** One payment, from the button to the result. It is saved, so an open payment is never forgotten. */
+export type Checkout = {
+  key: Id;
+  amount: Yen;
+  what: string;
+  method: 'card' | 'bank';
+  card?: PayCard;
+  /** The form to go back to. */
+  from: string;
+  state: 'working' | 'unknown';
+} & ({ kind: 'tickets'; stopId: Id; forIds: Id[] } | { kind: 'settle'; tripId: Id; to: Id });
+
+export type MessageCard = { type: 'vote'; voteId: Id } | { type: 'stop'; stopId: Id } | { type: 'day'; dayId: Id } | { type: 'expense'; expenseId: Id } | { type: 'location'; until: string; lat: number; lng: number } | { type: 'photo'; uri: string };
 export type Message = { id: Id; chatId: Id; from: Id; text?: string; card?: MessageCard; at: string; state: 'waiting' | 'sent' | 'failed' };
 /** A trip chat has the id of its trip. A chat between two people has a personId. */
 export type Chat = { id: Id; tripId?: Id; personId?: Id; readAt?: string; muted?: boolean };

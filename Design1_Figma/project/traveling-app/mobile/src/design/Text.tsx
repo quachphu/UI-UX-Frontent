@@ -30,3 +30,6 @@ export function T({ v = '16R', color = 'textPrimary', tint, center, style, ...re
     />
   );
 }
+
+/** The browser draws its own box around a field. Our fields have their own. */
+export const noOutline = { outlineStyle: 'none' as 'solid', outlineWidth: 0 };

@@ -188,3 +188,14 @@ export function freeSlots(stops: readonly Stop[], stop: Stop, place: Place | und
   const last = all.at(-1);
   return out.sort((a, b) => Number(a.after === last) - Number(b.after === last) || a.extra - b.extra).slice(0, 3);
 }
+
+/** The first stop starts at another time. The others move only as far as they have to. */
+export function startAt(stops: readonly Stop[], time: Time): Stop[] {
+  const all = inOrder(stops);
+  const first = all[0];
+  if (!first || first.booked) return all;
+  return reorder(
+    all.map((s) => (s === first ? { ...s, startsAt: time } : s)),
+    all.map((s) => s.id),
+  );
+}

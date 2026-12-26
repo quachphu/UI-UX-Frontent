@@ -6,7 +6,7 @@ import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { Icon, type IconName } from '@/design/Icon';
 import { Col, Row } from '@/design/layout';
 import { Press } from '@/design/Press';
-import { fonts, T } from '@/design/Text';
+import { fonts, noOutline, T } from '@/design/Text';
 import { useTheme } from '@/design/theme';
 import { radius } from '@/design/tokens';
 import { IconButton } from './buttons';
@@ -53,7 +53,7 @@ export function ChipPicker<V extends string>({ options, value, onChange, wrap, l
       </Row>
     );
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="radiogroup" accessibilityLabel={label} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} accessibilityRole="radiogroup" accessibilityLabel={label} style={{ marginHorizontal: -16, flexGrow: 0, flexShrink: 0 }} contentContainerStyle={{ gap: 8, paddingHorizontal: 16, alignItems: 'center' }}>
       {chips}
     </ScrollView>
   );
@@ -141,7 +141,7 @@ export function SearchBar({ value, onChange, placeholder, onPress, autoFocus, on
         returnKeyType="search"
         onSubmitEditing={onSubmit}
         autoCorrect={false}
-        style={{ flex: 1, minHeight: 44, color: c.textPrimary, fontFamily: fonts.R, fontSize: 16, outlineWidth: 0 }}
+        style={{ flex: 1, minHeight: 44, color: c.textPrimary, fontFamily: fonts.R, fontSize: 16, ...noOutline }}
       />
       {!!value && <IconButton icon="x" size={20} label="Clear" onPress={() => onChange?.('')} />}
     </View>

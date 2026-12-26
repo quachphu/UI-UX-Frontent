@@ -5,9 +5,10 @@ import { Input } from '@/components/forms';
 import { Screen, TopBar } from '@/components/screen';
 import { sendCode } from '@/data/cloud/auth';
 import { T } from '@/design/Text';
+import { validEmail } from '@/domain/email';
 import { go } from '@/lib/nav';
 
-const looksRight = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
 
 /** 1.2 */
 export default function Email() {
@@ -15,7 +16,7 @@ export default function Email() {
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
   const next = async () => {
-    if (!looksRight(email)) return setError('Check the address. It looks like name@example.com');
+    if (!validEmail(email)) return setError('Check the address. It looks like name@example.com');
     setBusy(true);
     const r = await sendCode(email.trim().toLowerCase());
     setBusy(false);

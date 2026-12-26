@@ -1,5 +1,5 @@
 import type { Appearance } from '@/design/theme';
-import type { Ballot, Chat, Day, Expense, Id, Invite, Member, Message, Notice, PayCard, Payment, Person, Role, Stamp, Stop, Ticket, Trip, Vote, Yen } from '@/domain/types';
+import type { Ballot, Chat, Checkout, Day, Expense, Id, Invite, Member, Message, Notice, PayCard, Payment, Person, Role, Stamp, Stop, Ticket, Trip, Vote, Yen } from '@/domain/types';
 import { friends } from './sample/people';
 
 /** Everything the signed in person can see. The tables on the server have the same names. */
@@ -30,8 +30,10 @@ export type Profile = {
   cards: PayCard[];
   bank: { name: string; last4: string } | null;
   payout: 'bank' | 'card' | 'trip';
-  documents: { id: Id; kind: 'passport' | 'insurance' | 'railpass' | 'contact' | 'other'; title: string; detail: string }[];
+  documents: { id: Id; kind: 'passport' | 'insurance' | 'railpass' | 'contact' | 'other'; title: string; detail: string; uri?: string }[];
   mutedPeople: Id[];
+  /** When a reminder was sent: "trip:person" to a time. */
+  reminded: Record<string, string>;
 };
 
 export type Prefs = {
@@ -69,12 +71,13 @@ export type State = {
   /** Sample trip only: how far the clock was moved, so the travel days can be tried. */
   clockShift: number;
   outbox: Op[];
+  checkout: Checkout | null;
   /** Accounts that signed out of the sample keep their trips here. */
   vault: Record<string, Pick<State, 'data' | 'profile' | 'clockShift' | 'me' | 'onboarded'>>;
 };
 
 export const emptyData = (): Data => ({ people: {}, trips: [], members: [], invites: [], votes: [], ballots: [], days: [], stops: [], tickets: [], expenses: [], payments: [], chats: [], messages: [], stamps: [], notices: [] });
-export const emptyProfile = (): Profile => ({ email: '', phone: '', birthday: '', photo: null, saved: [], cards: [], bank: null, payout: 'trip', documents: [], mutedPeople: [] });
+export const emptyProfile = (): Profile => ({ email: '', phone: '', birthday: '', photo: null, saved: [], cards: [], bank: null, payout: 'trip', documents: [], mutedPeople: [], reminded: {} });
 export const defaultPrefs = (): Prefs => ({
   appearance: 'system',
   language: 'en',
@@ -93,7 +96,7 @@ export const defaultPrefs = (): Prefs => ({
 });
 export const newDraft = (): Draft => ({ name: '', choosing: true, places: ['kanazawa', 'naoshima', 'nikko'], start: '', end: '', budgetEach: 80_000, splitEqually: true, warn: true, voteDates: false });
 
-export const initialState = (): State => ({ mode: 'sample', me: null, onboarded: false, pendingInvite: null, data: emptyData(), profile: emptyProfile(), prefs: defaultPrefs(), draft: newDraft(), clockShift: 0, outbox: [], vault: {} });
+export const initialState = (): State => ({ mode: 'sample', me: null, onboarded: false, pendingInvite: null, data: emptyData(), profile: emptyProfile(), prefs: defaultPrefs(), draft: newDraft(), clockShift: 0, outbox: [], checkout: null, vault: {} });
 
 export const person = (data: Data, id: Id): Person => data.people[id] ?? friends[id] ?? { id, name: 'Former traveler', slot: 1, foodNeeds: [] };
 export const roleOf = (data: Data, tripId: Id, personId: Id | null): Role | undefined => data.members.find((m) => m.tripId === tripId && m.personId === personId)?.role;
